@@ -93,3 +93,14 @@ addLessons(11, [
   L('u11-l3', 'Longer lines', [g('rebuild', [5, 8], 5)]),
   L('u11-l4', 'Boss: Spot the Edit', [g('spot-edit', [6, 8], 6, { lives: 3 }), g('rebuild', [6, 8], 2)]),
 ]);
+
+// Unit 12 · Listen inside a piece
+addLessons(12, [
+  L('u12-l1', 'Ballad crate', [g('crate-ballad', [1, 3], 4, { guided: 1 })]),
+  L('u12-l2', 'Pop crate', [g('crate-pop', [2, 4], 4)]),
+  L('u12-l3', 'Blues crate', [g('crate-blues', [3, 5], 4)]),
+  L('u12-l4', 'Classical crate', [g('crate-classical', [3, 6], 4)]),
+  L('u12-l5', 'Gospel crate', [g('crate-gospel', [4, 7], 4)]),
+  L('u12-l6', 'Jazz crate', [g('crate-jazz', [5, 8], 4)]),
+  L('u12-l7', 'Lo-fi crate', [g('crate-lofi', [5, 8], 3), g('crate-digger', [6, 8], 3)]),
+]);

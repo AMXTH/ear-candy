@@ -1,0 +1,9 @@
+import { registerGame } from '../registry';
+import { crateGenerate, crateJudge } from './logic';
+import { CrateGadget } from './Gadget';
+import { STYLES, STYLE_IDS } from '../../pieces/styles';
+
+registerGame({ id: 'crate-digger', name: 'Crate Digger', body: 'graphite', icon: 'tape', maxLevel: 8, gap: 0.6, generate: crateGenerate('any'), judge: crateJudge, Gadget: CrateGadget });
+for (const s of STYLE_IDS) {
+  registerGame({ id: `crate-${s}`, name: `${STYLES[s].name} crate`, body: 'graphite', icon: 'tape', maxLevel: 8, gap: 0.6, generate: crateGenerate(s), judge: crateJudge, Gadget: CrateGadget });
+}
