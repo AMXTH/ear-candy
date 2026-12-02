@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ear Candy Design Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, hobby gear: calm, tactile, few words
+   IDEA a catalogue sheet for a family of hand-built audio gadgets, one per game
+   PICTURE each game rendered as a lit, shaded, textured object on its own plinth
+   COLOUR fixed: deep teal ground, cream and graphite bodies, signal red, amber, one violet for notation only
+   TYPE Archivo (condensed, device lettering) + Inter
+   LAYOUT hero device beside the thesis; then a gallery grid of objects; then tables */
+:root{color-scheme:dark;--bg:#16302e;--bg2:#1c3b38;--ink:#efe9dc;--mute:#a9bab4;--cream:#ece6d9;--red:#e5493a;--amber:#f2b632;--violet:#7a5cf0;--line:rgba(239,233,220,.14)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-stretch:85%;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,6vw,64px);font-weight:750;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:700;text-wrap:balance;margin-bottom:10px}
+h3{font-size:19px;font-weight:650;margin:14px 0 4px}
+p{margin:0 0 12px;max-width:68ch}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:18px;color:var(--ink);opacity:.92}
+.mute{color:var(--mute)}
+.nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:22px}
+.nav a{color:var(--ink);opacity:.8;text-decoration:none;border-bottom:1px solid var(--line);padding:6px 0}
+.nav a:hover{opacity:1;border-color:var(--amber)}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.hero .stage{height:clamp(380px,44vw,520px)}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.alt{background:var(--bg2)}
+/* noise texture shared by every body */
+.grain::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:.5;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+/* gallery */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:28px 24px;margin-top:28px}
+.card{display:flex;flex-direction:column}
+.stage{position:relative;height:300px;border-radius:18px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(120% 90% at 30% 15%,#2a4c48,#183532 70%);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.stage.stone{background:radial-gradient(120% 90% at 30% 15%,#e9e5dd,#cfc9be 75%)}
+.stage.ink{background:radial-gradient(120% 90% at 30% 15%,#2f3437,#1a1d1f 75%)}
+.stage.paper{background:radial-gradient(120% 90% at 30% 15%,#fbfaf7,#e9e6df 80%)}
+.unit{font:600 13px Inter,sans-serif;color:var(--amber)}
+.card p{font-size:15px;color:var(--mute);margin:0}
+/* device bodies: light from top-left */
+.dev{position:relative;border-radius:22px;padding:14px;background:linear-gradient(158deg,#f6f2ea 0%,#e4ddcf 55%,#d3cbbb 100%);box-shadow:inset 0 1.5px 0 #fff,inset 0 -4px 0 rgba(120,108,88,.35),inset 2px 0 0 rgba(255,255,255,.5),0 1px 1px rgba(0,0,0,.3),0 10px 14px -6px rgba(0,0,0,.45),0 34px 40px -22px rgba(0,0,0,.6)}
+.dev.dk{background:linear-gradient(158deg,#3a4044 0%,#25292c 55%,#1b1e20 100%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.14),inset 0 -4px 0 rgba(0,0,0,.45),0 1px 1px rgba(0,0,0,.5),0 10px 14px -6px rgba(0,0,0,.6),0 34px 40px -22px rgba(0,0,0,.75)}
+.dev.yl{background:linear-gradient(158deg,#ffd257 0%,#f4bd2d 60%,#dea41c 100%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.6),inset 0 -4px 0 rgba(140,90,0,.35),0 10px 14px -6px rgba(0,0,0,.4),0 34px 40px -22px rgba(0,0,0,.55)}
+.scr{position:relative;border-radius:10px;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px),radial-gradient(130% 100% at 30% 0%,#24282a,#0b0c0d 70%);box-shadow:inset 0 3px 8px rgba(0,0,0,.95),inset 0 0 0 1px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.55);overflow:hidden}
+.dk .scr{box-shadow:inset 0 3px 8px rgba(0,0,0,.95),inset 0 0 0 1px #000,0 1px 0 rgba(255,255,255,.1)}
+.pad{position:relative;border-radius:10px;background:linear-gradient(170deg,#f2f0ea,#d6d2c8);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 rgba(0,0,0,.08),0 2px 0 #a8a294,0 5px 8px -2px rgba(0,0,0,.35);display:grid;place-items:center}
+.pad.gr{background:linear-gradient(170deg,#dfe5e3,#c3cbc8)}
+.pad.rd{background:linear-gradient(170deg,#f46a57,#d83d2c);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 0 rgba(0,0,0,.12),0 2px 0 #9e2a1d,0 6px 10px -2px rgba(160,40,20,.55)}
+.pad.bk{background:linear-gradient(170deg,#3b4044,#232629);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 2px 0 #0c0d0e,0 5px 8px -2px rgba(0,0,0,.6)}
+.pad.down{transform:translateY(2px);box-shadow:inset 0 1px 3px rgba(0,0,0,.25),0 0 0 #000}
+.knob{position:relative;border-radius:50%;background:radial-gradient(circle at 35% 28%,#6a7074,#2a2e31 55%,#151718 100%);box-shadow:0 1px 0 rgba(255,255,255,.1) inset,0 6px 10px -2px rgba(0,0,0,.6),0 0 0 3px rgba(0,0,0,.25)}
+.knob::after{content:"";position:absolute;left:50%;top:9%;width:3px;height:22%;margin-left:-1.5px;border-radius:2px;background:#f4efe4;transform-origin:50% 185%;transform:rotate(var(--r,0deg))}
+.knob.cr{background:radial-gradient(circle at 35% 28%,#fffdf8,#ddd6c8 55%,#b9b09f 100%)}
+.knob.cr::after{background:var(--red)}
+.led{width:8px;height:8px;border-radius:50%;background:#3a3f42;box-shadow:inset 0 1px 1px rgba(0,0,0,.6)}
+.led.on{background:radial-gradient(circle at 40% 35%,#fff3e0,var(--red) 60%);box-shadow:0 0 8px 2px rgba(229,73,58,.65)}
+.led.am{background:radial-gradient(circle at 40% 35%,#fff7dc,var(--amber) 60%);box-shadow:0 0 8px 2px rgba(242,182,50,.6)}
+.grille{height:16px;background:radial-gradient(circle,#2b2a27 1.1px,transparent 1.6px) 0 0/7px 7px;opacity:.75;border-radius:3px}
+.wave{display:flex;align-items:center;gap:2px;height:100%}
+.wave i{flex:1;background:#eee9dd;border-radius:1px;opacity:.9}
+.lcd{font:500 12px Archivo,sans-serif;font-stretch:80%;color:#e8e3d6;letter-spacing:.02em}
+.ico{width:18px;height:18px;fill:none;stroke:#3b3a36;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rd .ico,.bk .ico{stroke:#fff}
+/* swing */
+@keyframes swing{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+.arm{position:absolute;left:50%;bottom:18px;width:4px;height:120px;margin-left:-2px;background:linear-gradient(#f0ebe0,#bdb6a8);border-radius:2px;transform-origin:50% 100%;animation:swing 1s ease-in-out infinite alternate}
+.arm::before{content:"";position:absolute;left:-9px;top:30px;width:22px;height:14px;border-radius:4px;background:linear-gradient(#f46a57,#c8392a);box-shadow:0 3px 5px rgba(0,0,0,.5)}
+@media(prefers-reduced-motion:reduce){.arm{animation:none;transform:rotate(-18deg)}}
+/* tables */
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:18px}
+th{text-align:left;font:600 13px Inter,sans-serif;color:var(--mute);padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font:700 20px Archivo,sans-serif;font-stretch:85%;color:var(--amber);white-space:nowrap}
+td b{font-weight:600}
+.new{display:inline-block;font-size:12px;font-weight:600;color:#1b1e20;background:var(--amber);border-radius:4px;padding:0 6px;margin-left:4px;vertical-align:1px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 36px;margin-top:18px}
+.cols h3{margin-top:0}
+.cols p,.cols li{font-size:15.5px}
+ul{padding-left:18px;margin:0}
+li{margin-bottom:6px}
+.sw{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.sw div{width:86px}
+.sw span{display:block;height:54px;border-radius:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 10px -4px rgba(0,0,0,.5)}
+.sw small{display:block;font-size:13px;color:var(--mute);margin-top:6px}
+.q{border-left:3px solid var(--amber);padding:2px 0 2px 16px;margin:18px 0}
+.q b{display:block}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute)}}
+</style>
+</head>
+<body>
+
+<header class="band">
+ <div class="wrap hero">
+  <div>
+   <h1>Ear Candy: one deck, a shelf of gadgets</h1>
+   <p class="lede" style="margin-top:18px">Each game is its own little instrument with a single job and almost no words. Listening gadgets are lit, shaded hardware. Notation is ink on paper. The piano roll stays tucked away until the learner asks for it.</p>
+   <p class="mute">This is a design brief for the first build: 13 units of Listening and Notation, piano only, a tuning side path, and a notes tool for development. Every thumbnail below is drawn in code, so the same materials will carry into the app.</p>
+   <nav class="nav"><a href="#look">Look</a><a href="#games">Games</a><a href="#notation">Notation</a><a href="#curriculum">Curriculum</a><a href="#build">Build</a><a href="#questions">Questions</a></nav>
+  </div>
+  <div class="stage stone">
+   <!-- HOME DECK -->
+   <div class="dev grain" style="width:min(300px,78%)">
+    <div class="scr" style="height:190px;padding:14px 16px">
+     <div style="display:flex;justify-content:space-between;align-items:center"><span class="lcd" style="color:#9fd8a8">● 04</span><span style="display:flex;gap:4px"><i class="led am"></i><i class="led am"></i><i class="led am"></i><i class="led"></i><i class="led"></i></span></div>
+     <div class="wave" data-n="44" data-seed="7" style="height:88px;margin-top:14px"></div>
+     <div style="position:absolute;left:58%;top:40px;bottom:30px;width:2px;background:var(--red);box-shadow:0 0 6px var(--red)"></div>
+     <div class="lcd" style="position:absolute;bottom:12px;left:16px;font-size:26px;font-weight:300">Steps &amp; Skips</div>
+    </div>
+    <div class="grille" style="margin:12px 2px"></div>
+    <div style="display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:8px;height:92px">
+     <div class="pad rd"><svg class="ico" viewBox="0 0 24 24" style="width:28px;height:28px;fill:#fff;stroke:none"><path d="M8 5l11 7-11 7z"/></svg></div>
+     <div class="pad"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg></div>
+     <div class="pad gr"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 5v4"/></svg></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<section class="band alt" id="look">
+ <div class="wrap">
+  <h2>The look: real objects under one light</h2>
+  <p class="mute">Drawn from your references: the cream and red recorder, the white recorder, the orange and yellow panel, the turntable, the synth, and Music OS.</p>
+  <div class="cols">
+   <div><h3>Light and material</h3><ul>
+    <li>A single soft key light from the upper left. Every body gets a lit top edge, a darker underside lip, and two shadows: a tight contact shadow and a long soft one.</li>
+    <li>Fine grain on every surface, so nothing looks like a flat vector.</li>
+    <li>Screens are recessed black glass with faint scanlines and an inner shadow. They're the only place light comes from: waveforms, LEDs and the playhead glow.</li>
+    <li>Pads are rubber. They sink 2px when pressed, and the shadow collapses with them.</li></ul></div>
+   <div><h3>Words</h3><ul>
+    <li>Icons, light and sound do the explaining. A game teaches itself with a 3-second demo instead of instructions.</li>
+    <li>No more than 3 words on any control. Titles appear on the lesson map only.</li>
+    <li>Feedback is light and sound: a pad glows green-white, a tape wobbles, a meter swings. Text appears only in the review.</li></ul></div>
+   <div><h3>Palette</h3>
+    <div class="sw">
+     <div><span style="background:linear-gradient(158deg,#f6f2ea,#d3cbbb)"></span><small>Cream body</small></div>
+     <div><span style="background:linear-gradient(158deg,#3a4044,#1b1e20)"></span><small>Graphite body</small></div>
+     <div><span style="background:#0b0c0d"></span><small>Screen glass</small></div>
+     <div><span style="background:linear-gradient(#f46a57,#d83d2c)"></span><small>Signal red</small></div>
+     <div><span style="background:linear-gradient(#ffd257,#dea41c)"></span><small>Amber</small></div>
+     <div><span style="background:#7a5cf0"></span><small>Notation ink</small></div>
+    </div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="games">
+ <div class="wrap">
+  <h2>Listening games: a gadget for each skill</h2>
+  <p class="mute">Each game is played with your hands: flick, tap, draw, sort, scrub, drop. Multiple choice appears only now and then. Every game levels up on its own, so the same gadget can carry several units.</p>
+  <div class="grid">
+
+   <div class="card"><div class="stage ink">
+    <div class="dev dk grain" style="width:220px;display:grid;grid-template-columns:1fr 54px;gap:12px">
+     <div class="scr" style="height:200px">
+      <div style="position:absolute;left:14px;right:14px;top:122px;height:6px;border-radius:3px;background:#eee9dd;box-shadow:0 0 10px rgba(255,255,255,.5)"></div>
+      <div style="position:absolute;left:14px;right:14px;top:58px;height:6px;border-radius:3px;background:var(--amber);box-shadow:0 0 12px var(--amber)"></div>
+      <div style="position:absolute;left:14px;right:14px;top:122px;height:0;border-top:1px dashed rgba(255,255,255,.25)"></div>
+     </div>
+     <div style="position:relative;border-radius:27px;background:#101213;box-shadow:inset 0 2px 6px #000">
+      <div style="position:absolute;left:50%;top:10px;bottom:10px;width:3px;margin-left:-1.5px;background:#000"></div>
+      <div class="pad" style="position:absolute;left:5px;right:5px;top:40px;height:34px;border-radius:9px"></div>
+     </div>
+    </div></div>
+    <span class="unit">Unit 1 · High, low, same</span><h3>Lift</h3><p>A first sound lands as a bar. When the second plays, flick the fader up or down, or leave it level. The gaps get narrower each level until it's half steps.</p></div>
+
+   <div class="card"><div class="stage ink">
+    <div class="dev dk grain" style="width:230px;display:grid;grid-template-columns:repeat(4,1fr);gap:9px">
+     <div class="pad bk" style="height:44px"></div><div class="pad bk" style="height:44px;box-shadow:0 0 14px 2px rgba(242,182,50,.55),inset 0 1px 0 rgba(255,255,255,.2);background:linear-gradient(#6b5a2a,#3a3220)"></div><div class="pad bk" style="height:44px"></div><div class="pad bk" style="height:44px;opacity:.35"></div>
+     <div class="pad bk down" style="height:44px;background:linear-gradient(#e9e4d8,#c9c2b2)"></div><div class="pad bk" style="height:44px;opacity:.35"></div><div class="pad bk" style="height:44px"></div><div class="pad bk" style="height:44px;box-shadow:0 0 14px 2px rgba(242,182,50,.55),inset 0 1px 0 rgba(255,255,255,.2);background:linear-gradient(#6b5a2a,#3a3220)"></div>
+     <div class="pad bk" style="height:44px"></div><div class="pad bk" style="height:44px"></div><div class="pad bk" style="height:44px;opacity:.35"></div><div class="pad bk" style="height:44px"></div>
+    </div></div>
+    <span class="unit">Unit 1 and onward · Same or different</span><h3>Echo Match</h3><p>Memory pairs played by ear. Each pad hides a sound, and you match the twins. Later, the twins become the same shape, the same chord quality, or the same rhythm.</p></div>
+
+   <div class="card"><div class="stage stone">
+    <div class="dev grain" style="width:240px">
+     <div class="scr" style="height:170px">
+      <svg viewBox="0 0 220 170" style="position:absolute;inset:0;width:100%;height:100%">
+       <path d="M18 130 C60 125 70 60 110 55 S170 110 205 70" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="2" stroke-dasharray="3 6"/>
+       <path d="M18 128 C58 120 72 66 108 60 S150 92 168 98" fill="none" stroke="#e5493a" stroke-width="4" stroke-linecap="round" style="filter:drop-shadow(0 0 5px #e5493a)"/>
+       <circle cx="168" cy="98" r="9" fill="#fff" opacity=".9"/>
+      </svg>
+     </div>
+     <div class="grille" style="margin-top:12px"></div>
+    </div></div>
+    <span class="unit">Unit 2 · Follow the shape</span><h3>Contour</h3><p>Draw the melody you heard as a line on the screen. The real shape shows faintly afterward, and you're scored on how closely the two match. Find the Twin uses the same screen.</p></div>
+
+   <div class="card"><div class="stage stone">
+    <div class="dev grain" style="width:250px">
+     <div class="scr" style="height:96px;display:flex;justify-content:space-around;align-items:center">
+      <div style="width:64px;height:64px;border-radius:50%;background:repeating-conic-gradient(#1a1c1d 0 40deg,#e8e2d4 40deg 80deg);box-shadow:0 0 0 4px #2a2d2f,inset 0 0 0 18px #0b0c0d"></div>
+      <div style="width:64px;height:64px;border-radius:50%;background:repeating-conic-gradient(#1a1c1d 0 40deg,#e8e2d4 40deg 80deg);box-shadow:0 0 0 4px #2a2d2f,inset 0 0 0 22px #0b0c0d;transform:rotate(20deg)"></div>
+     </div>
+     <div style="display:flex;gap:3px;margin:12px 0;height:10px;align-items:end"><i style="flex:1;height:10px;background:var(--red);border-radius:2px"></i><i style="flex:.5;height:4px;background:#bdb5a5"></i><i style="flex:1;height:10px;background:var(--red);border-radius:2px"></i><i style="flex:1;height:10px;background:var(--red);border-radius:2px"></i><i style="flex:1.4;height:4px;background:#bdb5a5"></i><i style="flex:1;height:10px;background:#8a8476;border-radius:2px"></i></div>
+     <div class="pad rd" style="height:72px"></div>
+    </div></div>
+    <span class="unit">Unit 3 · Hear the beat</span><h3>Tap Tape</h3><p>Tap the rhythm back on one big pad. The tape strip shows each of your taps next to the original, so you can see when you rushed or dragged.</p></div>
+
+   <div class="card"><div class="stage ink">
+    <div class="dev dk grain" style="width:200px;height:240px">
+     <div class="scr" style="position:absolute;left:14px;right:14px;top:14px;bottom:56px"><div class="arm"></div></div>
+     <div style="position:absolute;left:0;right:0;bottom:20px;display:flex;justify-content:center;gap:22px"><i class="led"></i><i class="led on"></i><i class="led"></i></div>
+    </div></div>
+    <span class="unit">Unit 3 · Meter <span class="new">New</span></span><h3>Pendulum</h3><p>Feel the strong beat, then lock the swing to groups of 2, 3 or 4. This is where time signatures come in, as something you feel before you read it.</p></div>
+
+   <div class="card"><div class="stage" style="background:radial-gradient(120% 90% at 30% 15%,#f2ece2,#d9d1c4 75%)">
+    <div class="dev yl grain" style="width:150px;height:250px;padding:16px 22px">
+     <div style="position:absolute;left:50%;top:16px;bottom:16px;width:4px;margin-left:-2px;background:rgba(0,0,0,.25);border-radius:2px"></div>
+     <div id="rungs"></div>
+     <div class="knob" style="position:absolute;width:30px;height:30px;left:50%;margin-left:-15px;top:118px"></div>
+     <div style="position:absolute;width:30px;height:30px;left:50%;margin-left:-15px;top:52px;border-radius:50%;border:2px dashed rgba(0,0,0,.45)"></div>
+    </div></div>
+    <span class="unit">Unit 4 · Steps, skips, names</span><h3>Ladder</h3><p>The first note sits on a rung. Hop the puck to where the next one lands: one rung for a step, more for a skip, all the way for an octave. Note names show up as rung labels once they're taught.</p></div>
+
+   <div class="card"><div class="stage" style="background:radial-gradient(120% 90% at 30% 15%,#f2ece2,#d9d1c4 75%)">
+    <div class="dev grain" style="width:250px;padding:0;overflow:hidden">
+     <div style="background:linear-gradient(#f6c23e,#eaaa22);height:120px;position:relative">
+      <div class="knob" style="position:absolute;width:88px;height:88px;left:50%;top:16px;margin-left:-44px;--r:38deg;box-shadow:0 0 0 10px rgba(255,255,255,.25),0 8px 14px rgba(0,0,0,.45)"></div></div>
+     <div style="background:linear-gradient(#ef5a3c,#d9442b);height:46px;position:relative;display:flex;align-items:end;gap:5px;padding:0 14px 8px">
+      <span id="ticks" style="display:flex;gap:6px;align-items:end;width:100%"></span>
+      <div style="position:absolute;left:62%;top:4px;bottom:4px;width:10px;border-radius:3px;background:rgba(255,255,255,.55);box-shadow:0 0 0 1px rgba(255,255,255,.8)"></div></div>
+     <div style="padding:12px 14px;display:flex;gap:8px"><div class="pad" style="flex:1;height:34px"></div><div class="pad" style="flex:1;height:34px"></div></div>
+    </div></div>
+    <span class="unit">Unit 5 · Sharps and flats</span><h3>Spot the Edit</h3><p>One note in the phrase has moved a half step. Scrub through it with the big dial and stop on the culprit, then nudge it back into place.</p></div>
+
+   <div class="card"><div class="stage ink">
+    <div class="dev dk grain" style="width:220px">
+     <div class="scr" style="height:200px">
+      <div style="position:absolute;left:30px;width:110px;top:58px;height:16px;border-radius:5px;background:#eee9dd;box-shadow:0 0 10px rgba(255,255,255,.35)"></div>
+      <div style="position:absolute;left:68px;width:110px;top:96px;height:16px;border-radius:5px;background:var(--amber);box-shadow:0 0 14px var(--amber)"></div>
+      <div style="position:absolute;left:30px;width:110px;top:134px;height:16px;border-radius:5px;background:#eee9dd;box-shadow:0 0 10px rgba(255,255,255,.35)"></div>
+      <div style="position:absolute;left:30px;width:110px;top:96px;height:16px;border-radius:5px;border:1px dashed rgba(255,255,255,.3)"></div>
+     </div></div></div>
+    <span class="unit">Unit 6 · Notes together</span><h3>Unstack</h3><p>A chord shows up as a stack of glowing slabs. Pull out the one you were asked for: the top, the bottom, or the note that's missing.</p></div>
+
+   <div class="card"><div class="stage stone">
+    <div class="dev grain" style="width:250px;height:200px;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+     <div class="scr" style="display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,rgba(242,182,50,.55),#0b0c0d 62%)"><div style="width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff6d6,#f2b632 70%);box-shadow:0 0 22px 6px rgba(242,182,50,.6)"></div></div>
+     <div class="scr" style="display:grid;place-items:center"><div style="width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 70% 35%,#0b0c0d 45%,transparent 46%),radial-gradient(circle at 40% 40%,#cfd8f0,#6a7ca8 75%);opacity:.6"></div></div>
+     <div style="grid-column:1/3;display:flex;justify-content:center;gap:8px">
+      <div class="pad" style="width:46px;height:30px;transform:rotate(-6deg)"></div><div class="pad gr" style="width:46px;height:30px"></div><div class="pad" style="width:46px;height:30px;transform:rotate(4deg)"></div></div>
+    </div></div>
+    <span class="unit">Unit 7 · Major and minor</span><h3>Bright / Shade</h3><p>Chord tiles slide in against a clock. Throw each one to the sun lamp or the moon lamp. Streaks speed it up, and the review plays back each mistake beside the correct answer.</p></div>
+
+   <div class="card"><div class="stage ink">
+    <div class="dev dk grain" style="width:220px;height:220px;display:grid;place-items:center">
+     <div style="position:relative;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,#0b0c0d 0 30%,#15181a 31% 48%,#0b0c0d 49% 66%,#15181a 67%);box-shadow:inset 0 3px 8px #000">
+      <div class="pad" style="position:absolute;width:26px;height:26px;border-radius:50%;left:72px;top:6px"></div>
+      <div class="pad" style="position:absolute;width:26px;height:26px;border-radius:50%;left:128px;top:96px"></div>
+      <div class="pad rd" style="position:absolute;width:30px;height:30px;border-radius:50%;left:70px;top:70px"></div>
+      <div class="pad" style="position:absolute;width:26px;height:26px;border-radius:50%;left:16px;top:110px;box-shadow:0 0 14px 3px rgba(242,182,50,.7)"></div>
+     </div></div></div>
+    <span class="unit">Unit 8 · Chord root</span><h3>Anchor</h3><p>The chord's notes orbit a red anchor. Drag the anchor onto the note that grounds the chord. Later, the chord is turned upside down so the root is no longer the lowest note.</p></div>
+
+   <div class="card"><div class="stage stone">
+    <div class="dev grain" style="width:250px">
+     <div class="scr" style="height:170px">
+      <svg viewBox="0 0 220 170" style="position:absolute;inset:0;width:100%;height:100%">
+       <path d="M10 20 Q110 230 210 20" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="2"/>
+       <g fill="rgba(255,255,255,.4)"><circle cx="40" cy="78" r="3"/><circle cx="70" cy="112" r="3"/><circle cx="150" cy="112" r="3"/><circle cx="180" cy="78" r="3"/></g>
+       <circle cx="110" cy="124" r="6" fill="none" stroke="#f2b632" stroke-width="2"/>
+       <circle cx="58" cy="98" r="11" fill="#e5493a" style="filter:drop-shadow(0 0 6px #e5493a)"/>
+      </svg></div>
+     <div class="grille" style="margin-top:12px"></div>
+    </div></div>
+    <span class="unit">Unit 9 · Find home</span><h3>Gravity</h3><p>A phrase stops short and the ball hangs on the rim. Drop it into the slot that makes the phrase feel finished. In minor keys, home sits somewhere else in the bowl.</p></div>
+
+   <div class="card"><div class="stage ink">
+    <div class="dev dk grain" style="width:250px">
+     <div class="scr" style="height:80px"><div class="wave" data-n="40" data-seed="3" style="padding:12px"></div>
+      <div style="position:absolute;left:34%;top:0;bottom:0;width:2px;background:var(--amber);box-shadow:0 0 6px var(--amber)"></div><div style="position:absolute;left:71%;top:0;bottom:0;width:2px;background:var(--amber);box-shadow:0 0 6px var(--amber)"></div><div style="position:absolute;left:52%;top:0;bottom:0;width:2px;background:var(--red);box-shadow:0 0 6px var(--red)"></div></div>
+     <div style="display:flex;justify-content:space-around;margin-top:18px">
+      <div style="width:34px;height:60px;border-radius:8px;background:#0e1011;box-shadow:inset 0 2px 5px #000;position:relative"><div class="pad" style="position:absolute;left:5px;right:5px;top:5px;height:26px;border-radius:6px"></div></div>
+      <div style="width:34px;height:60px;border-radius:8px;background:#0e1011;box-shadow:inset 0 2px 5px #000;position:relative"><div class="pad rd" style="position:absolute;left:5px;right:5px;bottom:5px;height:26px;border-radius:6px"></div></div>
+      <div style="width:34px;height:60px;border-radius:8px;background:#0e1011;box-shadow:inset 0 2px 5px #000;position:relative"><div class="pad" style="position:absolute;left:5px;right:5px;top:5px;height:26px;border-radius:6px"></div></div>
+     </div></div></div>
+    <span class="unit">Unit 10 · Chord changes</span><h3>Switchboard</h3><p>The tune rolls by. Flip the switch the moment the harmony underneath changes. Later, a second switch marks endings that settle and endings that keep moving.</p></div>
+
+   <div class="card"><div class="stage stone">
+    <div class="dev grain" style="width:260px">
+     <div style="display:grid;grid-template-columns:repeat(8,1fr);gap:5px" id="seq"></div>
+     <div style="display:flex;gap:8px;margin-top:12px"><div class="pad rd" style="flex:1;height:40px"><svg class="ico" viewBox="0 0 24 24" style="fill:#fff;stroke:none"><path d="M8 5l11 7-11 7z"/></svg></div><div class="pad" style="flex:1;height:40px"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg></div></div>
+    </div></div>
+    <span class="unit">Unit 11 · Rebuild a phrase</span><h3>Rebuild</h3><p>An eight-step pad sequencer. Set the rhythm first, then the pitches, then play your version against the original. Spot the Edit returns here as a boss round.</p></div>
+
+   <div class="card"><div class="stage" style="background:radial-gradient(120% 90% at 30% 15%,#5a615f,#3a403f 75%)">
+    <div class="dev dk grain" style="width:250px;height:230px">
+     <div style="position:absolute;left:18px;top:20px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,#c7c2b6 0 12%,#e2ded5 13% 30%,#d8d3c8 31%);box-shadow:0 6px 12px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.6)"><div style="position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:#888"></div></div>
+     <div style="position:absolute;right:30px;top:18px;width:6px;height:130px;border-radius:3px;background:linear-gradient(90deg,#9c9990,#e9e6df,#9c9990);transform:rotate(18deg);transform-origin:top;box-shadow:2px 4px 6px rgba(0,0,0,.5)"></div>
+     <div style="position:absolute;right:16px;bottom:18px;display:flex;gap:8px"><div class="pad rd" style="width:24px;height:24px;border-radius:50%"></div><div class="pad rd" style="width:24px;height:24px;border-radius:50%"></div></div>
+     <div style="position:absolute;left:18px;bottom:20px;display:flex;gap:4px"><i style="width:10px;height:26px;background:#d9b36a;border-radius:2px"></i><i style="width:10px;height:26px;background:#8fa39a;border-radius:2px"></i><i style="width:10px;height:26px;background:#c96a52;border-radius:2px"></i><i style="width:10px;height:26px;background:#6c7aa0;border-radius:2px"></i><i style="width:10px;height:26px;background:#bdb7a8;border-radius:2px"></i></div>
+    </div></div>
+    <span class="unit">Unit 12 · Listen inside a piece</span><h3>Crate Digger</h3><p>Pull a record from a genre crate: ballad, blues, gospel, pop, jazz, classical, or lo-fi. Each one is an original piano piece. Follow the bass, catch the chord changes, and set the tonearm on the key.</p></div>
+
+   <div class="card"><div class="stage ink">
+    <div class="dev dk grain" style="width:250px">
+     <div class="scr" style="height:110px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:14px">
+      <div style="border-radius:6px;background:rgba(229,73,58,.2);box-shadow:inset 0 0 0 1px rgba(229,73,58,.6)"></div><div style="border-radius:6px;background:rgba(242,182,50,.18);box-shadow:inset 0 0 0 1px rgba(242,182,50,.6)"></div><div style="border-radius:6px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)"></div><div style="border-radius:6px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)"></div>
+     </div>
+     <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px"><span style="display:flex;gap:6px"><i class="led on"></i><i class="led on"></i><i class="led"></i></span><span class="lcd" style="font-size:22px">2,480</span></div>
+    </div></div>
+    <span class="unit">Unit 13 · Final projects</span><h3>Gauntlet</h3><p>Unfamiliar excerpts with every gadget in the mix: three lives, a growing multiplier, and a weekly run with a fixed set, so friends and family can compare scores.</p></div>
+
+   <div class="card"><div class="stage stone">
+    <div class="dev grain" style="width:250px;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center">
+     <div class="knob cr" style="width:110px;height:110px;--r:-28deg;justify-self:center;box-shadow:0 0 0 6px rgba(0,0,0,.06),0 10px 16px -4px rgba(0,0,0,.45),inset 0 1px 0 #fff"></div>
+     <div class="scr" style="height:110px;background:repeating-linear-gradient(0deg,#2a2d2f 0 9px,#111314 9px 11px);"></div>
+     <div class="pad gr" style="height:40px"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12h3l3-6 4 12 3-6h3"/></svg></div>
+     <div class="pad rd" style="height:40px"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div>
+    </div></div>
+    <span class="unit">Side path · Tuning</span><h3>Tune-Up</h3><p>A reference note and an out-of-tune piano string. Turn the dial until the wobble between them disappears. In challenges the meter stays shuttered until you submit, then opens to show how close you got.</p></div>
+
+   <div class="card"><div class="stage ink">
+    <div class="dev dk grain" style="width:260px;padding:10px">
+     <div style="display:flex;height:96px;border-radius:6px;overflow:hidden;box-shadow:inset 0 3px 6px rgba(0,0,0,.6)" id="keys"></div>
+    </div></div>
+    <span class="unit">Everywhere · Optional</span><h3>Piano Roll drawer</h3><p>Closed by default. It slides up in landscape to light keys as they sound, with a choice of ivory or all-black finish. In games it opens only for the review, never while you're answering.</p></div>
+
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="notation">
+ <div class="wrap hero" style="align-items:start">
+  <div class="stage paper" style="height:340px">
+   <svg viewBox="0 0 320 200" style="width:88%;height:auto">
+    <g stroke="#2a2a2a" stroke-width="1.2" opacity=".75"><path d="M20 60h280M20 76h280M20 92h280M20 108h280M20 124h280"/></g>
+    <text x="22" y="122" font-size="72" font-family="serif" fill="#2a2a2a">𝄞</text>
+    <g fill="#1d1d1d"><ellipse cx="110" cy="116" rx="8" ry="6" transform="rotate(-20 110 116)"/><ellipse cx="160" cy="100" rx="8" ry="6" transform="rotate(-20 160 100)"/></g>
+    <ellipse cx="210" cy="84" rx="8" ry="6" transform="rotate(-20 210 84)" fill="#7a5cf0"/>
+    <circle cx="210" cy="84" r="16" fill="none" stroke="#7a5cf0" stroke-opacity=".35" stroke-width="6"/>
+    <ellipse cx="260" cy="100" rx="8" ry="6" transform="rotate(-20 260 100)" fill="none" stroke="#7a5cf0" stroke-dasharray="3 3" stroke-width="1.6"/>
+    <path d="M110 160h150" stroke="#7a5cf0" stroke-width="3" stroke-linecap="round" opacity=".25"/><path d="M110 160h100" stroke="#7a5cf0" stroke-width="3" stroke-linecap="round"/>
+   </svg>
+  </div>
+  <div>
+   <h2>Notation is a different room: paper and ink</h2>
+   <p>Switching to Writing swaps the hardware for a bright, quiet sheet with one violet ink, as in your iPad reference. Same lessons and the same sounds, with different hands-on work: place, drag, erase, play back.</p>
+   <ul>
+    <li><b>Dots before staff.</b> Unit 1 places glowing dots higher, lower or level. Staff lines fade in only once that makes sense.</li>
+    <li><b>Hear, place, play, compare.</b> Every exercise ends with your version and the original playing side by side, and the mismatched notes ring.</li>
+    <li><b>Tool tray, not menus.</b> A small palette slides up from the bottom with notes, rests, accidentals and clefs, shown as symbols and never labeled.</li>
+    <li><b>Learn by listening, writing, or both.</b> Choose once at the start and change it any time. "Both" puts a matching writing exercise right after each listening game.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="curriculum">
+ <div class="wrap">
+  <h2>Curriculum: your 13 units, deepened</h2>
+  <p class="mute">The order and teaching distinctions are kept as written. Additions are marked. Each unit holds 4–6 lessons, and every lesson draws fresh rounds from generators, so nothing repeats word for word.</p>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th></th><th>Listening games</th><th>Notation</th></tr></thead>
+   <tbody>
+   <tr><td data-l="Unit">01</td><td data-l="Listening"><b>High, low, same.</b> Lift, Echo Match. Wide gaps narrow to half steps. Register changes, with the same pitch played high and low on the keyboard. <span class="new">Added</span></td><td data-l="Notation">Glowing dots placed higher, lower or level, then played back.</td></tr>
+   <tr><td data-l="Unit">02</td><td data-l="Listening"><b>Follow the shape.</b> Contour, Find the Twin, plus Echo Match with shapes.</td><td data-l="Notation">Small staff, lines and spaces, the treble landmark, fix the wrong note.</td></tr>
+   <tr><td data-l="Unit">03</td><td data-l="Listening"><b>Hear the beat.</b> Tap Tape, Rhythm Gaps, and Pendulum for 2, 3 and 4 meter, plus 6/8 feel as a bonus level. <span class="new">Added</span></td><td data-l="Notation">Notes and rests, quarter and eighth notes, barlines, time signatures.</td></tr>
+   <tr><td data-l="Unit">04</td><td data-l="Listening"><b>Steps, skips, names.</b> Ladder, Fill the Gap, plus Interval Pairs, which uses familiar song openings as hooks. <span class="new">Added</span></td><td data-l="Notation">A–G, middle C, treble and bass clefs, staff to keys, write from a given first note.</td></tr>
+   <tr><td data-l="Unit">05</td><td data-l="Listening"><b>Sharps and flats.</b> Spot the Edit, Half-Step Nudge.</td><td data-l="Notation">Accidentals, and C♯ and D♭ as one key with two roles.</td></tr>
+   <tr><td data-l="Unit">06</td><td data-l="Listening"><b>Notes together.</b> Unstack, Complete the Chord.</td><td data-l="Notation">Line to stack, then 2- and 3-note chords, inspected note by note.</td></tr>
+   <tr><td data-l="Unit">07</td><td data-l="Listening"><b>Major and minor.</b> Bright / Shade, and Flip, which plays one chord and asks which note changed. Then the chord on its own.</td><td data-l="Notation">Build a major triad, lower the third, repair a chord to match.</td></tr>
+   <tr><td data-l="Unit">08</td><td data-l="Listening"><b>Chord root.</b> Anchor, with inversions in later levels.</td><td data-l="Notation">Inversions, root and bass marked, chord names, grand staff.</td></tr>
+   <tr><td data-l="Unit">09</td><td data-l="Listening"><b>Find home.</b> Gravity, Scale Lanes comparing major and minor from one note, C major and A minor as relatives.</td><td data-l="Notation">Leave and return home, key signatures, transpose a phrase.</td></tr>
+   <tr><td data-l="Unit">10</td><td data-l="Listening"><b>Chord changes.</b> Switchboard, Settled or Moving, the home chord and the chords that pull back to it.</td><td data-l="Notation">Bass or chords under a melody, two endings.</td></tr>
+   <tr><td data-l="Unit">11</td><td data-l="Listening"><b>Rebuild a phrase.</b> Rebuild, Spot the Edit boss round.</td><td data-l="Notation">Transcribe in passes: rhythm, then pitches, then compare.</td></tr>
+   <tr><td data-l="Unit">12</td><td data-l="Listening"><b>Listen inside a piece.</b> Crate Digger with 7 original piano genre crates: follow the bass, catch changes, find the key. <span class="new">Added</span></td><td data-l="Notation">Follow on the grand staff, fill a missing bar, ties, dynamics, articulation.</td></tr>
+   <tr><td data-l="Unit">13</td><td data-l="Listening"><b>Final projects.</b> Gauntlet, unfamiliar excerpts, the weekly run.</td><td data-l="Notation">Transcribe, then write a 4–8 bar piece. Play, revise, save.</td></tr>
+   <tr><td data-l="Unit">+</td><td data-l="Listening"><b>Tuning side path.</b> Tune-Up, from wide to fine. Learners also hear the beating wobble as two pitches get close. <span class="new">Added</span></td><td data-l="Notation">Not applicable.</td></tr>
+   </tbody></table></div>
+ </div>
+</section>
+
+<section class="band alt" id="build">
+ <div class="wrap">
+  <h2>How it gets built</h2>
+  <div class="cols">
+   <div><h3>Depth beneath a simple surface</h3><ul>
+    <li><b>Generated rounds.</b> Every game builds its rounds from rules for key, register, gap size and tempo, so there are thousands of fresh rounds and every answer is musically correct.</li>
+    <li><b>Adaptive difficulty.</b> Each game tracks your accuracy and tightens or loosens its settings to keep you at about 80% correct.</li>
+    <li><b>Daily Mix.</b> The big red button on the deck builds today's session from new material, spaced review of anything you missed, and one tuning round.</li>
+    <li><b>Free play.</b> Any gadget you've unlocked can be played on its own, at any level you've reached.</li></ul></div>
+   <div><h3>Sound</h3><ul>
+    <li><b>Salamander Grand Piano.</b> A free, openly licensed Yamaha C5 recording with 16 velocity layers, credited in the app.</li>
+    <li><b>Phone-speaker tuning.</b> Early lessons stay in the middle register, and a gentle EQ keeps pitch differences clear on small speakers. Headphones get the full sound.</li>
+    <li><b>Reverb knob.</b> Off by default, with a dry-to-hall dial. Scored playback is always dry.</li>
+    <li><b>Genre pieces.</b> Composed in-app as piano arrangements, so every answer is known and nothing needs licensing.</li></ul></div>
+   <div><h3>Platform and your notes</h3><ul>
+    <li><b>Platform.</b> An installable web app built with React and Web Audio, hosted free on GitHub Pages. It opens on iPhone, Android and tablets, and can be added to the home screen. Progress is saved on the device.</li>
+    <li><b>Notes tab.</b> A small pencil on the edge of every screen. Each note records where you were: screen, unit, round and settings. Tag it as a bug, idea or question.</li>
+    <li><b>Getting notes to me.</b> "Send" files your notes as GitHub issues in the project repo. When you return, I read and work through them. A Copy button is there as a backup.</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="questions">
+ <div class="wrap">
+  <h2>Before I build: three questions</h2>
+  <div class="q"><b>1. The look.</b> <span class="mute">The brief mixes cream, graphite and amber gadgets on one shelf. Should Listening keep that variety, or would you rather each unit stay in one family?</span></div>
+  <div class="q"><b>2. Sending notes.</b> <span class="mute">Filing notes as GitHub issues means pasting a GitHub access token into the app once, on your own device. Is that OK, or would you prefer Copy and paste only?</span></div>
+  <div class="q"><b>3. Repo.</b> <span class="mute">Please create an empty repo, for example AMXTH/ear-candy, public or private. I'll attach it and push. GitHub Pages hosting needs the repo to be public, or a paid plan.</span></div>
+ </div>
+</section>
+
+<script>
+{
+ let s=11;const r=()=>(s=s*16807%2147483647)/2147483647;
+ document.querySelectorAll('.wave').forEach(w=>{s=+w.dataset.seed||5;const n=+w.dataset.n||40;w.innerHTML=Array.from({length:n},(_,i)=>{const env=Math.sin(Math.PI*i/n)*.7+.3;return '<i style="height:'+Math.max(6,Math.round(r()*100*env))+'%"></i>'}).join('')});
+ const rg=document.getElementById('rungs');if(rg)rg.innerHTML=Array.from({length:8},(_,i)=>'<div style="position:absolute;left:28px;right:28px;top:'+(26+i*28)+'px;height:3px;border-radius:2px;background:rgba(60,40,0,.35);box-shadow:0 1px 0 rgba(255,255,255,.4)"></div>').join('');
+ const tk=document.getElementById('ticks');if(tk)tk.innerHTML=Array.from({length:22},(_,i)=>'<i style="width:2px;height:'+(i%4?8:16)+'px;background:rgba(255,255,255,.75)"></i>').join('');
+ const sq=document.getElementById('seq');if(sq){const on=[1,0,1,1,0,1,0,1],h=[4,0,3,5,0,2,0,4];let o='';for(let row=0;row<5;row++)for(let c=0;c<8;c++){const lit=on[c]&&h[c]===5-row;o+='<div class="pad'+(lit?' rd':'')+'" style="height:22px;border-radius:5px'+(lit?'':';opacity:.85')+'"></div>'}sq.innerHTML=o}
+ const ks=document.getElementById('keys');if(ks){const lit=[0,2,4];let o='';for(let i=0;i<10;i++){const on=lit.includes(i);o+='<div style="flex:1;position:relative;background:'+(on?'linear-gradient(#fff4cf,#f2c75a)':'linear-gradient(#fbf9f3,#e4dfd3)')+';border-right:1px solid #b9b2a3;box-shadow:inset 0 -6px 0 rgba(0,0,0,.08)'+(on?',0 0 14px rgba(242,182,50,.6)':'')+'"></div>'}ks.innerHTML=o;[1,2,4,5,6,8,9].forEach(p=>{const b=document.createElement('div');b.style.cssText='position:absolute;top:10px;height:58px;width:16px;margin-left:-8px;left:calc(10px + '+p+' * (100% - 20px) / 10);border-radius:0 0 3px 3px;background:linear-gradient(#3a3f43,#141617);box-shadow:0 3px 4px rgba(0,0,0,.5),inset 0 -4px 0 rgba(255,255,255,.08)';ks.parentElement.style.position='relative';ks.parentElement.appendChild(b)})}
+}
+</script>
+</body>
+</html>
