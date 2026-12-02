@@ -12,6 +12,7 @@ import { Settings } from './ui/Settings';
 import { FreePlay, FreeGame } from './ui/FreePlay';
 import { MixPlayer } from './ui/MixPlayer';
 import { TunePage } from './ui/TunePage';
+import { NotationRoute } from './notation/NotationRoute';
 
 export default function App() {
   const route = useRoute();
@@ -25,6 +26,7 @@ export default function App() {
     case 'play': return <FreeGame key={route.game} id={route.game} />;
     case 'mix': return <MixPlayer />;
     case 'tune': return <TunePage />;
+    case 'notation': return <NotationRoute key={route.exercise} id={route.exercise} />;
     default: return <Deck />;
   }
 }
