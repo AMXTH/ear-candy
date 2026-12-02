@@ -17,6 +17,8 @@ type Props = {
   marks?: Diff[];
   good?: boolean;
   onTap?: (midi: number, staff: 'treble' | 'bass', x: number) => void;
+  /** Tap a written note (nearest by x). */
+  onNoteTap?: (index: number) => void;
   minHeight?: number;
 };
 
@@ -51,7 +53,7 @@ function makeNotes(items: { it: NItem; idx: number }[], s: Score, clef: 'treble'
 }
 
 /** Engraved staff on the hardware screen. */
-export function StaffView({ score, highlight, cursor, marks = [], good, onTap, minHeight }: Props) {
+export function StaffView({ score, highlight, cursor, marks = [], good, onTap, onNoteTap, minHeight }: Props) {
   const host = useRef<HTMLDivElement>(null);
   const [w, setW] = useState(320);
   const layout = useRef<Layout | null>(null);
@@ -156,10 +158,21 @@ export function StaffView({ score, highlight, cursor, marks = [], good, onTap, m
       ref={host}
       className="staffview"
       onPointerDown={(e) => {
-        if (!onTap || !layout.current) return;
+        if ((!onTap && !onNoteTap) || !layout.current) return;
         const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
         const y = e.clientY - r.top, x = e.clientX - r.left;
         const L = layout.current;
+        if (onNoteTap) {
+          let best = -1, dist = Infinity;
+          L.noteX.forEach((nx, i) => {
+            if (!score.items[i]?.pitches.length) return;
+            const d = Math.abs(nx + 6 - x);
+            if (d < dist) { dist = d; best = i; }
+          });
+          if (best >= 0 && dist < 40) onNoteTap(best);
+          return;
+        }
+        if (!onTap) return;
         const st = L.staves.reduce((best, s) => (Math.abs(y - (s.top + 2 * s.spacing)) < Math.abs(y - (best.top + 2 * best.spacing)) ? s : best));
         const pos = Math.round((y - st.top) / (st.spacing / 2));
         onTap(staffYToMidi(Math.max(-6, Math.min(14, pos)), st.staff), st.staff, x);

@@ -1,4 +1,4 @@
-import { addLessons, game as g, L } from './units';
+import { addLessons, game as g, ex, L, W } from './units';
 
 // Unit 1 · High, low, same
 addLessons(1, [
@@ -112,3 +112,21 @@ addLessons(13, [
   L('u13-l3', 'Ears on everything', [g('bright-shade', [7, 8], 4), g('anchor', [7, 8], 3), g('gravity', [7, 8], 3), g('switchboard', [6, 8], 2)]),
   L('u13-l4', 'Weekly run', [{ kind: 'gauntlet', rounds: 15, lives: 3, weekly: true }]),
 ]);
+
+// ---------- Notation (write track) ----------
+const N = (unit: number, rows: [string, string, [string, number, number][]][]) =>
+  addLessons(unit, rows.map(([id, title, steps]) => W(id, title, steps.map(([e, lv, c]) => ex(e, lv, c)))));
+
+N(1, [['u1-w1', 'Dots: up or down', [['dots-height', 1, 6]]], ['u1-w2', 'Dot shapes', [['dots-play', 1, 5]]], ['u1-w3', 'Closer dots', [['dots-height', 3, 5], ['dots-play', 3, 3]]]]);
+N(2, [['u2-w1', 'On the staff', [['place-three', 1, 5]]], ['u2-w2', 'Follow along', [['follow-along', 1, 5]]], ['u2-w3', 'Fix one', [['fix-one', 1, 5]]]]);
+N(3, [['u3-w1', 'Notes and rests', [['rhythm-write', 1, 5]]], ['u3-w2', 'Meters', [['count-meter', 1, 6], ['rhythm-write', 2, 3]]], ['u3-w3', 'Two bars', [['rhythm-write', 3, 4]]]]);
+N(4, [['u4-w1', 'Name it', [['name-notes', 1, 8]]], ['u4-w2', 'Staff to keys', [['staff-to-keys', 1, 8]]], ['u4-w3', 'Bass clef', [['name-notes', 3, 8]]], ['u4-w4', 'Write from the first', [['write-from-first', 1, 4]]]]);
+N(5, [['u5-w1', 'Accidentals', [['accidentals', 1, 5]]], ['u5-w2', 'Two names, one key', [['enharmonic', 1, 6]]], ['u5-w3', 'Altered lines', [['accidentals', 2, 4], ['write-from-first', 2, 2]]]]);
+N(6, [['u6-w1', 'Two at once', [['stack-two', 1, 5]]], ['u6-w2', 'Three at once', [['stack-three', 1, 5]]], ['u6-w3', 'Top of the stack', [['inspect-stack', 1, 6]]]]);
+N(7, [['u7-w1', 'Build major', [['build-major', 1, 5]]], ['u7-w2', 'Major to minor', [['lower-third', 1, 5]]], ['u7-w3', 'Repair', [['repair-chord', 1, 5]]]]);
+N(8, [['u8-w1', 'Inversions', [['inversions', 1, 5]]], ['u8-w2', 'Find the root', [['mark-root-bass', 1, 6]]], ['u8-w3', 'Grand staff', [['grand-staff-split', 1, 3]]]]);
+N(9, [['u9-w1', 'Read the key', [['key-signature', 1, 6]]], ['u9-w2', 'Move it', [['transpose', 1, 4]]], ['u9-w3', 'Come home', [['home-melody', 1, 3]]], ['u9-w4', 'More keys', [['key-signature', 3, 6]]]]);
+N(10, [['u10-w1', 'Add the bass', [['add-bass', 1, 4]]], ['u10-w2', 'Two endings', [['two-endings', 1, 4]]], ['u10-w3', 'Under the tune', [['add-bass', 2, 3], ['two-endings', 2, 2]]]]);
+N(11, [['u11-w1', 'Page vs sound', [['spot-the-edit-page', 1, 5]]], ['u11-w2', 'Transcribe', [['transcribe-passes', 1, 4]]], ['u11-w3', 'Two bars', [['transcribe-passes', 3, 3]]]]);
+N(12, [['u12-w1', 'Where did it stop?', [['follow-excerpt', 1, 5]]], ['u12-w2', 'Missing bar', [['fill-measure', 1, 3]]], ['u12-w3', 'Ties', [['marks', 1, 5]]]]);
+N(13, [['u13-w1', 'Final transcription', [['transcribe-final', 1, 3]]], ['u13-w2', 'Write a piece', [['compose', 1, 1]]]]);

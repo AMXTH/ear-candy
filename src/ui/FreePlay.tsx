@@ -6,11 +6,15 @@ import { RoundRunner } from '../games/core/RoundRunner';
 import { Pad, Icon, Knob, type IconName } from './hw';
 import { TopBar } from './TopBar';
 import { go } from '../routes';
+import { NOTATION } from '../notation/exercises';
+import { UNITS } from '../curriculum/units';
+import { isUnlocked } from '../curriculum/unlock';
 
 
 export function FreePlay() {
   const st = useApp();
   const ids = unlockedGames(st).filter((id) => GAMES[id]);
+  const writeIds = [...new Set(UNITS.flatMap((u) => u.lessons.filter((l) => l.track === 'write' && isUnlocked(l.id, st)).flatMap((l) => l.steps.flatMap((s) => (s.kind === 'notation' ? [s.exercise] : [])))))];
   return (
     <div className="page">
       <TopBar title="Free play" />
@@ -24,6 +28,20 @@ export function FreePlay() {
           </div>
         ))}
       </div>
+      {st.learnMode !== 'listen' && (
+        <div className="games" style={{ marginTop: 22 }}>
+          <div className="gtile">
+            <Pad label="Score Deck" tone="black" onPress={() => go({ name: 'notation', exercise: 'sandbox' })}><Icon name="pen" size={28} /></Pad>
+            <span>Score Deck</span>
+          </div>
+          {writeIds.filter((id) => NOTATION[id]).map((id) => (
+            <div className="gtile" key={id}>
+              <Pad label={NOTATION[id].name} tone="black" onPress={() => go({ name: 'notation', exercise: id })}><Icon name="pencil" size={24} /></Pad>
+              <span>{NOTATION[id].name}</span>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

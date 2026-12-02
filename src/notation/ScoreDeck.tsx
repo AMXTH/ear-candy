@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import './notation.css';
-import { Body, Screen } from '../ui/hw';
+import { Body, Screen, Pad } from '../ui/hw';
+import { KeyGlyph } from './glyphs';
 import { StaffView } from './render';
 import { DotsView } from './DotsView';
 import { Keypad, MiniKeys } from './Keypad';
@@ -27,9 +28,12 @@ type Props = {
   transport?: boolean;
   resetKey?: string;
   highlight?: number | null;
+  onNoteTap?: (index: number) => void;
+  /** Rhythm writing: a pad that inserts this pitch at the current duration. */
+  rhythmPitch?: number;
 };
 
-export function ScoreDeck({ score, onChange, keys = [], editable, target, marks, good, piano, placeOnStaff, dotsEdit, dotSlots, onDotPlace, transport = true, resetKey, highlight }: Props) {
+export function ScoreDeck({ score, onChange, keys = [], editable, target, marks, good, piano, placeOnStaff, dotsEdit, dotSlots, onDotPlace, transport = true, resetKey, highlight, onNoteTap, rhythmPitch }: Props) {
   const [ed, setEd] = useState<EditorState>(() => initEditor(score));
   const [head, setHead] = useState<number | null>(null);
   useEffect(() => setEd(initEditor(score)), [resetKey]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -51,6 +55,7 @@ export function ScoreDeck({ score, onChange, keys = [], editable, target, marks,
             cursor={editable ? ed.cursor : null}
             marks={marks}
             good={good}
+            onNoteTap={onNoteTap}
             onTap={
               editable && placeOnStaff
                 ? (m) => {
@@ -71,6 +76,11 @@ export function ScoreDeck({ score, onChange, keys = [], editable, target, marks,
             update(insertPitch(ed, m));
           }}
         />
+      )}
+      {editable && rhythmPitch !== undefined && (
+        <Pad label="Note" tone="red" style={{ height: 64 }} onPress={() => { sound(rhythmPitch); update(insertPitch(ed, rhythmPitch)); }}>
+          <KeyGlyph k={ed.dur} />
+        </Pad>
       )}
       {editable && keys.length > 0 && <Keypad keys={keys} dur={ed.dur} chord={ed.chord} onKey={(k) => update(applyKey(ed, k))} />}
     </Body>

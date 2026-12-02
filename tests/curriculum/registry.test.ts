@@ -38,3 +38,14 @@ describe('curriculum ↔ registry', () => {
     }
   });
 });
+
+import { NOTATION } from '../../src/notation/exercises';
+describe('curriculum ↔ notation', () => {
+  it('every notation step names a real exercise', () => {
+    const missing = UNITS.flatMap((u) => u.lessons.flatMap((l) => l.steps.flatMap((s) => (s.kind === 'notation' && !NOTATION[s.exercise] ? [`${l.id}:${s.exercise}`] : []))));
+    expect(missing).toEqual([]);
+  });
+  it('every unit has at least 2 writing lessons', () => {
+    UNITS.forEach((u) => expect(u.lessons.filter((l) => l.track === 'write').length, `unit ${u.n}`).toBeGreaterThanOrEqual(2));
+  });
+});
