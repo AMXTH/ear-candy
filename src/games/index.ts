@@ -9,3 +9,4 @@ import './stack';
 import './mood';
 import './anchor';
 import './home';
+import './changes';

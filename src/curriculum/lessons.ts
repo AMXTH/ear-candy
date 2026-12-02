@@ -77,3 +77,11 @@ addLessons(9, [
   L('u9-l4', 'Lanes in motion', [g('scale-lanes', [4, 8], 8)]),
   L('u9-l5', 'Shared notes', [g('gravity', [7, 8], 8)]),
 ]);
+
+// Unit 10 · Chord changes
+addLessons(10, [
+  L('u10-l1', 'Hear the change', [g('switchboard', [1, 3], 6, { guided: 1 })]),
+  L('u10-l2', 'Settled or moving', [g('settled', [1, 4], 8, { guided: 1 })]),
+  L('u10-l3', 'Faster changes', [g('switchboard', [3, 6], 6)]),
+  L('u10-l4', 'Endings', [g('settled', [4, 8], 6), g('switchboard', [6, 8], 4)]),
+]);

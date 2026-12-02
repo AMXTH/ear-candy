@@ -1,0 +1,14 @@
+.sb .scr { height: 110px; }
+.sb .ph { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--ec-red); box-shadow: 0 0 8px var(--ec-red); left: 0; }
+.sb .ph.run { animation: ph var(--t, 8s) linear forwards; }
+@keyframes ph { from { left: 0; } to { left: 100%; } }
+.sb .mk { position: absolute; top: 8px; bottom: 8px; width: 2px; margin-left: -1px; }
+.sb .mk.ch { background: var(--ec-amber); box-shadow: 0 0 8px var(--ec-amber); }
+.sb .mk.fl { top: 30px; bottom: 30px; width: 4px; margin-left: -2px; border-radius: 2px; background: #fff; }
+.sb .bigswitch { display: grid; grid-template-columns: 1fr 120px; gap: 14px; margin-top: 14px; align-items: stretch; }
+.sb .lever { position: relative; height: 140px; border-radius: 18px; border: 0; cursor: pointer; background: #0e1011; box-shadow: inset 0 3px 8px #000, 0 1px 0 rgba(255,255,255,.08); touch-action: manipulation; }
+.sb .lever .knobcap { position: absolute; left: 10px; right: 10px; height: 56px; border-radius: 12px; transition: top .08s ease; }
+.sb .lever:focus-visible { outline: 2px solid var(--ec-amber); outline-offset: 3px; }
+.sb .side { display: flex; flex-direction: column; gap: 10px; }
+.sb .side .hw-pad { flex: 1; }
+@media (prefers-reduced-motion: reduce) { .sb .ph.run { animation-duration: 0s; } }
