@@ -1,6 +1,7 @@
 export type GameStep = { kind: 'game'; game: string; level: [number, number]; rounds: number; guided?: number; lives?: number; seed?: number };
 export type NotationStep = { kind: 'notation'; exercise: string; level: number; count: number };
-export type Step = GameStep | NotationStep;
+export type GauntletStep = { kind: 'gauntlet'; rounds: number; lives: number; weekly?: boolean };
+export type Step = GameStep | NotationStep | GauntletStep;
 export type Track = 'listen' | 'write';
 export type Lesson = { id: string; title: string; track: Track; steps: Step[] };
 export type Unit = { n: number; title: string; lessons: Lesson[] };

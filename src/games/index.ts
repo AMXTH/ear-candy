@@ -12,3 +12,4 @@ import './home';
 import './changes';
 import './rebuild';
 import './crate';
+import './tune';

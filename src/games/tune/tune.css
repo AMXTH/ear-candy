@@ -1,0 +1,8 @@
+.tune .meter { height: 150px; display: grid; place-items: center; }
+.tune .shutter { position: absolute; inset: 0; z-index: 3; background: repeating-linear-gradient(0deg, #2a2d2f 0 10px, #141617 10px 12px); box-shadow: inset 0 2px 6px rgba(0,0,0,.8); transition: transform .45s cubic-bezier(.6,0,.3,1); transform-origin: top; }
+.tune .shutter.open { transform: scaleY(0); }
+.tune .row { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; margin-top: 14px; }
+.tune .pads { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tune .pads .hw-pad { height: 56px; }
+.tune .nm { position: absolute; top: 10px; left: 14px; font: 500 16px var(--ec-display); color: #9fd8a8; z-index: 2; }
+.tune .cents { position: absolute; bottom: 10px; right: 14px; font: 500 15px var(--ec-display); z-index: 2; }

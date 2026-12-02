@@ -11,6 +11,7 @@ import { LessonPlayer } from './ui/LessonPlayer';
 import { Settings } from './ui/Settings';
 import { FreePlay, FreeGame } from './ui/FreePlay';
 import { MixPlayer } from './ui/MixPlayer';
+import { TunePage } from './ui/TunePage';
 
 export default function App() {
   const route = useRoute();
@@ -23,6 +24,7 @@ export default function App() {
     case 'free': return <FreePlay />;
     case 'play': return <FreeGame key={route.game} id={route.game} />;
     case 'mix': return <MixPlayer />;
+    case 'tune': return <TunePage />;
     default: return <Deck />;
   }
 }

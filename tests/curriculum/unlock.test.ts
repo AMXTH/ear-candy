@@ -69,6 +69,3 @@ describe('lessonToRun', () => {
   });
 });
 
-describe('registry completeness', () => {
-  it.todo('every game step in UNITS exists in GAMES');
-});

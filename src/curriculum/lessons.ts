@@ -104,3 +104,11 @@ addLessons(12, [
   L('u12-l6', 'Jazz crate', [g('crate-jazz', [5, 8], 4)]),
   L('u12-l7', 'Lo-fi crate', [g('crate-lofi', [5, 8], 3), g('crate-digger', [6, 8], 3)]),
 ]);
+
+// Unit 13 · Final projects
+addLessons(13, [
+  L('u13-l1', 'Unfamiliar pieces', [g('crate-digger', [6, 8], 6)]),
+  L('u13-l2', 'Gauntlet', [{ kind: 'gauntlet', rounds: 12, lives: 3 }]),
+  L('u13-l3', 'Ears on everything', [g('bright-shade', [7, 8], 4), g('anchor', [7, 8], 3), g('gravity', [7, 8], 3), g('switchboard', [6, 8], 2)]),
+  L('u13-l4', 'Weekly run', [{ kind: 'gauntlet', rounds: 15, lives: 3, weekly: true }]),
+]);
