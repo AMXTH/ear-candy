@@ -51,3 +51,12 @@ addLessons(6, [
   L('u6-l3', 'Complete the chord', [g('complete-chord', [1, 4], 8, { guided: 1 })]),
   L('u6-l4', 'Inside the stack', [g('unstack', [6, 8], 5), g('complete-chord', [4, 8], 5)]),
 ]);
+
+// Unit 7 · Major and minor
+addLessons(7, [
+  L('u7-l1', 'One note changes', [g('flip', [1, 3], 8, { guided: 1 })]),
+  L('u7-l2', 'Bright or shade', [g('bright-shade', [1, 2], 10, { guided: 2 })]),
+  L('u7-l3', 'Any root', [g('bright-shade', [3, 4], 12, { lives: 3 })]),
+  L('u7-l4', 'Moods match', [g('echo-quality', [1, 4], 2), g('flip', [4, 6], 5)]),
+  L('u7-l5', 'Single chords', [g('bright-shade', [5, 8], 15, { lives: 3 })]),
+]);

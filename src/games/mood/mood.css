@@ -1,0 +1,18 @@
+.bs { display: flex; flex-direction: column; gap: 14px; }
+.bs .lamps2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.bs .lamp { height: 120px; border: 0; padding: 0; cursor: pointer; display: grid; place-items: center; }
+.bs .lamp:focus-visible { outline: 2px solid var(--ec-amber); outline-offset: 3px; }
+.bs .sun { width: 48px; height: 48px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fff6d6, #f2b632 70%); box-shadow: 0 0 22px 6px rgba(242,182,50,.55); }
+.bs .moon { width: 48px; height: 48px; border-radius: 50%; background: radial-gradient(circle at 70% 35%, #0b0c0d 44%, transparent 45%), radial-gradient(circle at 40% 40%, #dfe6f7, #7488b8 75%); box-shadow: 0 0 18px 4px rgba(122,150,210,.35); }
+.bs .glowsun { background: radial-gradient(circle at 50% 45%, rgba(242,182,50,.45), #0b0c0d 65%); }
+.bs .glowmoon { background: radial-gradient(circle at 50% 45%, rgba(122,150,210,.35), #0b0c0d 65%); }
+.bs .track { position: relative; height: 84px; border-radius: 16px; background: rgba(0,0,0,.08); box-shadow: inset 0 2px 5px rgba(0,0,0,.18); touch-action: none; }
+.bs .tile { position: absolute; top: 10px; left: 50%; width: 88px; height: 64px; margin-left: -44px; transition: transform .25s cubic-bezier(.3,1.3,.5,1); }
+.bs .tile.drag { transition: none; }
+.bs .clock { height: 6px; border-radius: 3px; background: rgba(0,0,0,.15); overflow: hidden; }
+.bs .clock i { display: block; height: 100%; background: var(--ec-red); transform-origin: left; animation: clock var(--t, 5s) linear forwards; }
+.bs .clock i.paused { animation-play-state: paused; }
+@keyframes clock { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+.voices { display: flex; flex-direction: column; gap: 10px; }
+.voices .hw-pad { height: 64px; }
+.voices .bar { width: 60%; height: 8px; border-radius: 4px; background: currentColor; opacity: .85; }
