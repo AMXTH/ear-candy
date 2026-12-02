@@ -8,3 +8,11 @@ addLessons(1, [
   L('u1-l4', 'Echo Match', [g('echo-match', [1, 4], 3)]),
   L('u1-l5', 'The Mix', [g('lift', [4, 8], 5), g('same-diff', [3, 8], 5), g('echo-match', [3, 6], 1)]),
 ]);
+
+// Unit 2 · Follow the shape
+addLessons(2, [
+  L('u2-l1', 'Draw it', [g('contour', [1, 3], 8, { guided: 2 })]),
+  L('u2-l2', 'Turns', [g('contour', [3, 6], 8)]),
+  L('u2-l3', 'Find the Twin', [g('find-twin', [1, 5], 8, { guided: 1 })]),
+  L('u2-l4', 'Shape pairs', [g('echo-shapes', [1, 6], 2), g('contour', [5, 8], 4), g('find-twin', [5, 8], 4)]),
+]);

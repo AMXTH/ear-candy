@@ -1,3 +1,4 @@
 // Each game registers itself on import.
 import './lift';
 import './echo';
+import './contour';
