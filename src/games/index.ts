@@ -7,3 +7,4 @@ import './ladder';
 import './edit';
 import './stack';
 import './mood';
+import './anchor';

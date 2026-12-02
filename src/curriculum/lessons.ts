@@ -60,3 +60,11 @@ addLessons(7, [
   L('u7-l4', 'Moods match', [g('echo-quality', [1, 4], 2), g('flip', [4, 6], 5)]),
   L('u7-l5', 'Single chords', [g('bright-shade', [5, 8], 15, { lives: 3 })]),
 ]);
+
+// Unit 8 · Chord root
+addLessons(8, [
+  L('u8-l1', 'Ground the chord', [g('anchor', [1, 3], 8, { guided: 1 })]),
+  L('u8-l2', 'Root on top', [g('anchor', [3, 5], 8)]),
+  L('u8-l3', 'Any shape', [g('anchor', [5, 8], 8)]),
+  L('u8-l4', 'Root and mood', [g('anchor', [6, 8], 5), g('bright-shade', [7, 8], 6, { lives: 3 })]),
+]);
