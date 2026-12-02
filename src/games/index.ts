@@ -5,3 +5,4 @@ import './contour';
 import './rhythm';
 import './ladder';
 import './edit';
+import './stack';

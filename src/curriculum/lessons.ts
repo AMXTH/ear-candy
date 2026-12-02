@@ -43,3 +43,11 @@ addLessons(5, [
   L('u5-l3', 'Spot the Edit', [g('spot-edit', [3, 6], 8)]),
   L('u5-l4', 'Edits and nudges', [g('spot-edit', [5, 8], 5), g('nudge', [5, 8], 5), g('lift', [7, 8], 4)]),
 ]);
+
+// Unit 6 · Notes together
+addLessons(6, [
+  L('u6-l1', 'Two at once', [g('unstack', [1, 3], 8, { guided: 1 })]),
+  L('u6-l2', 'Three at once', [g('unstack', [4, 6], 8)]),
+  L('u6-l3', 'Complete the chord', [g('complete-chord', [1, 4], 8, { guided: 1 })]),
+  L('u6-l4', 'Inside the stack', [g('unstack', [6, 8], 5), g('complete-chord', [4, 8], 5)]),
+]);
