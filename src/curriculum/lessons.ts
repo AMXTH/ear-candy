@@ -26,3 +26,12 @@ addLessons(3, [
   L('u3-l5', 'Two, three, four', [g('pendulum', [3, 6], 8)]),
   L('u3-l6', 'Groove mix', [g('tap-tape', [4, 8], 4), g('pendulum', [5, 8], 4), g('echo-rhythm', [2, 6], 1), g('rhythm-gaps', [5, 8], 3)]),
 ]);
+
+// Unit 4 · Steps, skips, names
+addLessons(4, [
+  L('u4-l1', 'Step or skip', [g('ladder', [1, 3], 8, { guided: 2 })]),
+  L('u4-l2', 'Fill the Gap', [g('fill-gap', [1, 3], 8, { guided: 1 })]),
+  L('u4-l3', 'Wider', [g('ladder', [3, 6], 8)]),
+  L('u4-l4', 'Interval Pairs', [g('interval-pairs', [1, 5], 2), g('fill-gap', [3, 6], 4)]),
+  L('u4-l5', 'Names on the rungs', [g('ladder', [5, 8], 6), g('fill-gap', [5, 8], 4)]),
+]);

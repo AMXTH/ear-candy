@@ -30,3 +30,9 @@ export function diatonicTriad(tonic: Midi, mode: Mode, degree: number): { root: 
 export function inScale(m: Midi, tonic: Midi, mode: Mode): boolean {
   return SCALE[mode].includes((((m - tonic) % 12) + 12) % 12);
 }
+
+/** Flat keys (F, Bb, Eb, Ab, Db, Gb majors and their relative minors) spell with flats. */
+export function spellingFor(tonic: Midi, mode: Mode): 'sharp' | 'flat' {
+  const majorPc = (((tonic + (mode === 'minor' ? 3 : 0)) % 12) + 12) % 12;
+  return [5, 10, 3, 8, 1, 6].includes(majorPc) ? 'flat' : 'sharp';
+}

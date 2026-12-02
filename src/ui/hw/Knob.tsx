@@ -21,7 +21,7 @@ export function Knob({ label, value, min, max, onChange, onRelease, size = 72, f
   const drag = useRef<{ y: number; x: number; v: number } | null>(null);
   const last = useRef(value);
   last.current = value;
-  const st = step ?? (max - min) / 100;
+  const st = step ?? (detents && detents > 1 ? (max - min) / (detents - 1) : (max - min) / 100);
   const set = (v: number) => {
     const s = snap(Math.min(max, Math.max(min, v)), min, max, detents);
     const r = Math.round(s * 1000) / 1000;

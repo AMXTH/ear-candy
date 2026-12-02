@@ -108,3 +108,17 @@ describe('progression', () => {
     }
   });
 });
+
+import { spellingFor } from '../../src/music/scale';
+describe('spellingFor', () => {
+  it('flat keys spell with flats', () => {
+    expect(spellingFor(65, 'major')).toBe('flat'); // F
+    expect(spellingFor(70, 'major')).toBe('flat'); // Bb
+    expect(spellingFor(62, 'minor')).toBe('flat'); // D minor (relative F)
+  });
+  it('sharp and natural keys spell with sharps', () => {
+    expect(spellingFor(62, 'major')).toBe('sharp'); // D
+    expect(spellingFor(60, 'major')).toBe('sharp');
+    expect(spellingFor(64, 'minor')).toBe('sharp'); // E minor
+  });
+});

@@ -50,3 +50,12 @@ describe('Switch', () => {
     expect(onToggle).toHaveBeenCalledWith(true);
   });
 });
+
+describe('Knob with detents', () => {
+  it('arrow keys move one detent', () => {
+    const onChange = vi.fn();
+    const { getByRole } = render(<Knob label="Level" value={1} min={1} max={8} detents={8} onChange={onChange} />);
+    fireEvent.keyDown(getByRole('slider'), { key: 'ArrowUp' });
+    expect(onChange).toHaveBeenCalledWith(2);
+  });
+});
