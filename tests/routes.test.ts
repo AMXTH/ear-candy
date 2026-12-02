@@ -12,6 +12,11 @@ describe('parseRoute', () => {
     expect(parseRoute('#/settings')).toEqual({ name: 'settings' });
     expect(parseRoute('#/gallery')).toEqual({ name: 'gallery' });
   });
+  it('daily mix, map, free play', () => {
+    expect(parseRoute('#/mix')).toEqual({ name: 'mix' });
+    expect(parseRoute('#/map')).toEqual({ name: 'map' });
+    expect(parseRoute('#/free')).toEqual({ name: 'free' });
+  });
   it('unknown falls back to deck', () => expect(parseRoute('#/nope')).toEqual({ name: 'deck' }));
   it('bad unit number falls back to deck', () => expect(parseRoute('#/unit/abc')).toEqual({ name: 'deck' }));
   it('round-trips through routeToHash', () => {

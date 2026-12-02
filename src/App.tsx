@@ -1,14 +1,27 @@
 import './ui/hw';
 import './ui/app.css';
+import './ui/shell.css';
+import './games';
 import { useRoute } from './routes';
 import { Gallery } from './ui/Gallery';
+import { Deck } from './ui/Deck';
+import { UnitMap, UnitView } from './ui/UnitMap';
+import { LessonPlayer } from './ui/LessonPlayer';
+import { Settings } from './ui/Settings';
+import { FreePlay, FreeGame } from './ui/FreePlay';
+import { MixPlayer } from './ui/MixPlayer';
 
 export default function App() {
   const route = useRoute();
   switch (route.name) {
-    case 'gallery':
-      return <Gallery />;
-    default:
-      return <main className="page">Ear Candy</main>;
+    case 'gallery': return <Gallery />;
+    case 'map': return <UnitMap />;
+    case 'unit': return <UnitView n={route.unit} />;
+    case 'lesson': return <LessonPlayer key={route.lessonId} lessonId={route.lessonId} />;
+    case 'settings': return <Settings />;
+    case 'free': return <FreePlay />;
+    case 'play': return <FreeGame key={route.game} id={route.game} />;
+    case 'mix': return <MixPlayer />;
+    default: return <Deck />;
   }
 }

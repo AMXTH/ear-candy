@@ -10,7 +10,8 @@ export type Route =
   | { name: 'settings' }
   | { name: 'gallery' }
   | { name: 'free' }
-  | { name: 'map' };
+  | { name: 'map' }
+  | { name: 'mix' };
 
 const SLUG = /^[a-z0-9-]+$/i;
 
@@ -35,6 +36,7 @@ export function parseRoute(hash: string): Route {
     case 'gallery':
     case 'free':
     case 'map':
+    case 'mix':
       return { name: head };
     default:
       return { name: 'deck' };
