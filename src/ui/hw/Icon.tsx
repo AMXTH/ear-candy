@@ -1,0 +1,48 @@
+export type IconName =
+  | 'play' | 'stop' | 'pause' | 'replay' | 'pen' | 'dial' | 'pencil' | 'check' | 'x' | 'map' | 'gear' | 'grid'
+  | 'back' | 'next' | 'up' | 'down' | 'level' | 'keys' | 'loop' | 'metro' | 'wave' | 'send' | 'copy' | 'trash'
+  | 'sun' | 'moon' | 'ear' | 'plus' | 'minus' | 'lock' | 'home' | 'tape' | 'star';
+
+const P: Record<IconName, JSX.Element> = {
+  play: <path d="M8 5l11 7-11 7z" fill="currentColor" stroke="none" />,
+  stop: <rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none" />,
+  pause: <path d="M8 5v14M16 5v14" />,
+  replay: <path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4" />,
+  pen: <path d="M4 20l4-1 11-11-3-3L5 16z" />,
+  dial: <><circle cx="12" cy="12" r="7" /><path d="M12 5v5" /></>,
+  pencil: <path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3" />,
+  check: <path d="M5 12l5 5 9-10" />,
+  x: <path d="M6 6l12 12M18 6L6 18" />,
+  map: <path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14" />,
+  gear: <><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" /></>,
+  grid: <path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" />,
+  back: <path d="M15 5l-7 7 7 7" />,
+  next: <path d="M9 5l7 7-7 7" />,
+  up: <path d="M6 15l6-6 6 6" />,
+  down: <path d="M6 9l6 6 6-6" />,
+  level: <path d="M5 12h14" />,
+  keys: <path d="M3 5h18v14H3zM8 5v8M13 5v8M18 5v8M8 13v6M13 13v6" />,
+  loop: <path d="M17 2l3 3-3 3M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3M20 13v2a4 4 0 0 1-4 4H4" />,
+  metro: <path d="M8 21h8l-2-17h-4zM12 14l5-9" />,
+  wave: <path d="M3 12h3l3-7 4 14 3-7h5" />,
+  send: <path d="M4 12l16-8-6 16-3-6z" />,
+  copy: <path d="M8 8h11v12H8zM5 16V4h11" />,
+  trash: <path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13" />,
+  sun: <><circle cx="12" cy="12" r="4" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" /></>,
+  moon: <path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z" />,
+  ear: <path d="M7 9a5 5 0 0 1 10 0c0 3-3 4-3 7a3 3 0 0 1-6 0M10 9a2 2 0 0 1 4 0" />,
+  plus: <path d="M12 5v14M5 12h14" />,
+  minus: <path d="M5 12h14" />,
+  lock: <><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></>,
+  home: <path d="M4 11l8-7 8 7M6 10v10h12V10" />,
+  tape: <><circle cx="7" cy="12" r="3" /><circle cx="17" cy="12" r="3" /><path d="M3 6h18v12H3z" /></>,
+  star: <path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" />,
+};
+
+export function Icon({ name, size = 20, className = '' }: { name: IconName; size?: number; className?: string }) {
+  return (
+    <svg className={`ico ${className}`} viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" style={{ width: size, height: size }}>
+      {P[name]}
+    </svg>
+  );
+}
