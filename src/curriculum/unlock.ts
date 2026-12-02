@@ -16,7 +16,10 @@ export function isUnitOpen(n: number, st: AppState, units: Unit[] = UNITS): bool
   if (st.settings.unlockAll || n <= 1) return true;
   const prev = units[n - 2];
   if (!prev) return false;
-  return isUnitOpen(n - 1, st, units) && prev.lessons.filter((l) => isDone(st, l.id)).length >= Math.min(3, prev.lessons.length);
+  // Any finished lesson counts; the bar is sized to the learner's own track.
+  const pool = lessonsFor(prev, st.learnMode);
+  const need = Math.min(3, (pool.length ? pool : prev.lessons).length);
+  return isUnitOpen(n - 1, st, units) && prev.lessons.filter((l) => isDone(st, l.id)).length >= need;
 }
 
 export function isUnlocked(lessonId: string, st: AppState, units: Unit[] = UNITS): boolean {

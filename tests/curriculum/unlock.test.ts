@@ -69,3 +69,20 @@ describe('lessonToRun', () => {
   });
 });
 
+
+describe('unit gating follows the learn mode', () => {
+  const U: Unit[] = [
+    { n: 1, title: 'a', lessons: [
+      { id: 'l1', title: '', track: 'listen', steps: [] }, { id: 'l2', title: '', track: 'listen', steps: [] }, { id: 'l3', title: '', track: 'listen', steps: [] },
+      { id: 'w1', title: '', track: 'write', steps: [] }, { id: 'w2', title: '', track: 'write', steps: [] },
+    ] },
+    { n: 2, title: 'b', lessons: [{ id: 'm1', title: '', track: 'listen', steps: [] }, { id: 'x1', title: '', track: 'write', steps: [] }] },
+  ];
+  it('write-only learners open the next unit after finishing the write lessons', () => {
+    expect(isUnlocked('x1', st({ learnMode: 'write', lessons: done('w1', 'w2') }), U)).toBe(true);
+  });
+  it('listen-only learners still need 3 lessons', () => {
+    expect(isUnlocked('m1', st({ learnMode: 'listen', lessons: done('l1', 'l2') }), U)).toBe(false);
+    expect(isUnlocked('m1', st({ learnMode: 'listen', lessons: done('l1', 'l2', 'l3') }), U)).toBe(true);
+  });
+});

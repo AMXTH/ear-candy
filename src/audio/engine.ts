@@ -298,7 +298,6 @@ export function getEngine(): AudioEngine {
     });
     const wake = () => void singleton?.ensureRunning();
     document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && wake());
-    window.addEventListener('pointerdown', wake, { capture: true });
   }
   return singleton;
 }
