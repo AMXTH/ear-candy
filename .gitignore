@@ -1,0 +1,6 @@
+node_modules
+dist
+public/samples/
+.superpowers/
+test-results/
+playwright-report/
