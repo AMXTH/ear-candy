@@ -2,6 +2,7 @@ import './ui/hw';
 import './ui/app.css';
 import './ui/shell.css';
 import './games';
+import './curriculum/lessons';
 import { useRoute } from './routes';
 import { Gallery } from './ui/Gallery';
 import { Deck } from './ui/Deck';

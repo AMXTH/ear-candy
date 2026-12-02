@@ -32,6 +32,7 @@ export function RoundRunner({ items, lives, demo, lessonId, onDone, onExit }: Pr
   const [result, setResult] = useState<Judgement | undefined>();
   const [roll, setRoll] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [sounding, setSounding] = useState<number | null>(null);
   const recordAnswer = useApp((s) => s.recordAnswer);
   const skills = useApp((s) => s.skills);
   const setProbe = useProbe((s) => s.set);
@@ -48,7 +49,8 @@ export function RoundRunner({ items, lives, demo, lessonId, onDone, onExit }: Pr
     if (!item || !def || run.phase === 'review' || run.phase === 'idle') return undefined;
     const level = run.phase === 'demo' ? item.range[0] : clamp(skills[item.game]?.level ?? item.range[0], item.range);
     const seed = item.seed ?? randomSeed();
-    return def.generate(level, createRng(seed));
+    const r = def.generate(level, createRng(seed));
+    return { ...r, seed, level, id: `${def.id}:${level}:${seed}:${run.index}` };
     // regenerate per round, not on every skill change
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [run.index, run.phase === 'demo', attempt, item, def]);
@@ -57,12 +59,15 @@ export function RoundRunner({ items, lives, demo, lessonId, onDone, onExit }: Pr
   const playRound = useCallback(
     async (segment?: number) => {
       if (!round || !def) return;
-      const ev = segment === undefined ? joinSegments(round.segments, def.gap ?? 0.35) : round.segments[segment] ?? [];
+      const segs = segment === undefined ? round.segments : [round.segments[segment] ?? []];
+      const segOf = segs.flatMap((s, i) => s.map(() => (segment === undefined ? i : segment)));
+      const ev = joinSegments(segs, def.gap ?? 0.35);
       setBusy(true);
       try {
-        await playEvents(ev, { dry: scoring });
+        await playEvents(ev, { dry: scoring, onNote: (i) => setSounding(segOf[i] ?? null) });
       } finally {
         setBusy(false);
+        setSounding(null);
       }
     },
     [round, def, scoring],
@@ -78,6 +83,7 @@ export function RoundRunner({ items, lives, demo, lessonId, onDone, onExit }: Pr
     if (!round) return;
     setResult(undefined);
     setProbe({ game: def?.id, level: round.level, seed: round.seed, phase: run.phase, lesson: lessonId });
+    if (def?.autoplay === false) return;
     const t = setTimeout(() => void playRound(), firstPlay.current ? 500 : 350);
     firstPlay.current = false;
     return () => clearTimeout(t);
@@ -151,6 +157,7 @@ export function RoundRunner({ items, lives, demo, lessonId, onDone, onExit }: Pr
             play={playRound}
             playEvents={playAny}
             submit={submit}
+            sounding={sounding}
             result={run.phase === 'demo' ? { correct: true, score: 1 } : result}
             showAnswer={showAnswer}
             disabled={!!result || run.phase === 'demo'}
@@ -161,7 +168,7 @@ export function RoundRunner({ items, lives, demo, lessonId, onDone, onExit }: Pr
       <div className={`rr-detail ${result ? (result.correct ? 'good' : 'bad') : ''}`} aria-live="polite">{result?.detail ?? ''}</div>
 
       <div className="rr-controls">
-        <Pad label="Hear again" tone="grey" onPress={() => void playRound()} glow={busy ? 'white' : undefined}><Icon name="replay" size={24} /></Pad>
+        <Pad label="Hear again" tone="grey" disabled={def.replay === false} onPress={() => void playRound()} glow={busy ? 'white' : undefined}><Icon name="replay" size={24} /></Pad>
         <Pad label="Show keys" tone="black" disabled={!showAnswer} onPress={() => setRoll(true)}><Icon name="keys" size={24} /></Pad>
         <Pad label="Next" tone="red" disabled={!showAnswer} onPress={next}><Icon name="next" size={26} /></Pad>
       </div>

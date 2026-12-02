@@ -7,7 +7,6 @@ import { Pad, Icon, Knob, type IconName } from './hw';
 import { TopBar } from './TopBar';
 import { go } from '../routes';
 
-export const GAME_NAMES: Record<string, string> = {};
 
 export function FreePlay() {
   const st = useApp();
@@ -18,10 +17,10 @@ export function FreePlay() {
       <div className="games">
         {ids.map((id) => (
           <div className="gtile" key={id}>
-            <Pad label={GAME_NAMES[id] ?? id} tone={GAMES[id].body === 'graphite' ? 'black' : GAMES[id].body === 'amber' ? 'amber' : 'cream'} onPress={() => go({ name: 'play', game: id })}>
+            <Pad label={GAMES[id].name} tone={GAMES[id].body === 'graphite' ? 'black' : GAMES[id].body === 'amber' ? 'amber' : 'cream'} onPress={() => go({ name: 'play', game: id })}>
               <Icon name={(GAMES[id].icon as IconName) ?? 'ear'} size={28} />
             </Pad>
-            <span>{GAME_NAMES[id] ?? id}</span>
+            <span>{GAMES[id].name}</span>
           </div>
         ))}
       </div>
@@ -39,7 +38,7 @@ export function FreeGame({ id }: { id: string }) {
   if (!started) {
     return (
       <div className="page">
-        <TopBar title={GAME_NAMES[id] ?? id} back="#/free" />
+        <TopBar title={def.name} back="#/free" />
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 20, marginTop: 40 }}>
           <Knob label="Level" value={level} min={1} max={def.maxLevel} detents={def.maxLevel} onChange={(v) => setLevel(Math.round(v))} size={120} arc />
           <span className="lcd" style={{ fontSize: 40 }}>{level}</span>

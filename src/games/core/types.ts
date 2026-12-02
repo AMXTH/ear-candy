@@ -33,6 +33,8 @@ export interface GadgetProps<A = unknown, R = unknown> {
   /** Plays arbitrary events (dry during scoring). */
   playEvents: (events: NoteEvent[], onNote?: (i: number) => void) => Promise<void>;
   submit: (r: R) => void;
+  /** Index of the segment sounding right now during round playback, else null. */
+  sounding: number | null;
   /** Set once judged (or in demo, with the correct answer shown). */
   result?: Judgement;
   /** True in demo/review or after judging: draw the answer. */
@@ -42,6 +44,7 @@ export interface GadgetProps<A = unknown, R = unknown> {
 
 export interface GameDef<A = unknown, R = unknown> {
   id: string;
+  name: string;
   body: Finish;
   icon: string;
   maxLevel: number;
@@ -49,6 +52,10 @@ export interface GameDef<A = unknown, R = unknown> {
   choice?: boolean;
   /** Short gap between segments when playing all, seconds. */
   gap?: number;
+  /** Play the round automatically when it appears (default true). */
+  autoplay?: boolean;
+  /** Show the shared "hear again" control (default true). */
+  replay?: boolean;
   generate(level: number, rng: Rng): Round<A>;
   judge(round: Round<A>, r: R): Judgement;
   Gadget: FC<GadgetProps<A, R>>;

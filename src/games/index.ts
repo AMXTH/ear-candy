@@ -1,2 +1,3 @@
 // Each game registers itself on import.
-export {};
+import './lift';
+import './echo';

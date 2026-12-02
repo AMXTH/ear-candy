@@ -29,7 +29,11 @@ export function Pad({ label, onPress, tone = 'cream', glow, disabled, className 
       onPointerDown={(e) => {
         if (disabled) return;
         setDown(true);
-        (e.currentTarget as HTMLElement).releasePointerCapture?.(e.pointerId);
+        try {
+          (e.currentTarget as HTMLElement).releasePointerCapture?.(e.pointerId);
+        } catch {
+          /* synthetic or already released */
+        }
         onPress?.();
       }}
       onPointerUp={() => setDown(false)}

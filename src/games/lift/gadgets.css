@@ -1,0 +1,18 @@
+.lift { display: grid; grid-template-columns: 1fr 64px; gap: 14px; }
+.lift .scr { height: 232px; }
+.lift .bar { position: absolute; height: 8px; border-radius: 4px; margin-top: -4px; transition: top .45s cubic-bezier(.3,1.3,.5,1), background .2s, box-shadow .2s, opacity .2s; }
+.lift .bar.a { left: 10%; right: 54%; background: var(--ec-glass-ink); box-shadow: 0 0 10px rgba(255,255,255,.4); }
+.lift .bar.b { left: 54%; right: 10%; background: transparent; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); }
+.lift .bar.on { background: var(--ec-amber); box-shadow: 0 0 16px var(--ec-amber); }
+.lift .bar.good { background: var(--ec-good); box-shadow: 0 0 16px var(--ec-good); }
+.lift .bar.bad { background: var(--ec-bad); box-shadow: 0 0 16px var(--ec-bad); }
+.lift .mid { position: absolute; left: 10px; right: 10px; top: 50%; border-top: 1px dashed rgba(255,255,255,.18); }
+.lift .glyph { position: absolute; right: 10px; font: 600 12px var(--ec-font); color: rgba(255,255,255,.35); }
+.sd .scr { height: 180px; }
+.sd .orb { position: absolute; top: 50%; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; transition: left .5s cubic-bezier(.3,1.3,.5,1), background .2s, box-shadow .2s;
+  background: radial-gradient(circle at 40% 35%, #fff, #cfc8b9 70%); box-shadow: 0 0 14px rgba(255,255,255,.35); }
+.sd .orb.on { background: radial-gradient(circle at 40% 35%, #fff6d6, var(--ec-amber) 70%); box-shadow: 0 0 22px var(--ec-amber); }
+.sd .orb.good { background: radial-gradient(circle at 40% 35%, #f0fff2, var(--ec-good) 70%); box-shadow: 0 0 22px var(--ec-good); }
+.sd .orb.bad { background: radial-gradient(circle at 40% 35%, #fff0ec, var(--ec-bad) 70%); box-shadow: 0 0 22px var(--ec-bad); }
+.sd .ends { display: flex; justify-content: space-between; padding: 8px 18px 0; font: 700 22px var(--ec-display); opacity: .7; }
+.sd .rail { display: grid; place-items: center; margin-top: 14px; }
