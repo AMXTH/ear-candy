@@ -8,3 +8,4 @@ import './edit';
 import './stack';
 import './mood';
 import './anchor';
+import './home';

@@ -68,3 +68,12 @@ addLessons(8, [
   L('u8-l3', 'Any shape', [g('anchor', [5, 8], 8)]),
   L('u8-l4', 'Root and mood', [g('anchor', [6, 8], 5), g('bright-shade', [7, 8], 6, { lives: 3 })]),
 ]);
+
+// Unit 9 · Find home
+addLessons(9, [
+  L('u9-l1', 'Land it', [g('gravity', [1, 3], 8, { guided: 1 })]),
+  L('u9-l2', 'Two lanes', [g('scale-lanes', [1, 3], 8, { guided: 1 })]),
+  L('u9-l3', 'Minor homes', [g('gravity', [4, 6], 8)]),
+  L('u9-l4', 'Lanes in motion', [g('scale-lanes', [4, 8], 8)]),
+  L('u9-l5', 'Shared notes', [g('gravity', [7, 8], 8)]),
+]);
