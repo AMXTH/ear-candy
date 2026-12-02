@@ -2,3 +2,4 @@
 import './lift';
 import './echo';
 import './contour';
+import './rhythm';

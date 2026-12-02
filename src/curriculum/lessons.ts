@@ -16,3 +16,13 @@ addLessons(2, [
   L('u2-l3', 'Find the Twin', [g('find-twin', [1, 5], 8, { guided: 1 })]),
   L('u2-l4', 'Shape pairs', [g('echo-shapes', [1, 6], 2), g('contour', [5, 8], 4), g('find-twin', [5, 8], 4)]),
 ]);
+
+// Unit 3 · Hear the beat
+addLessons(3, [
+  L('u3-l1', 'Tap it back', [g('tap-tape', [1, 2], 6, { guided: 1 })]),
+  L('u3-l2', 'Gaps', [g('rhythm-gaps', [1, 4], 8)]),
+  L('u3-l3', 'Longer, shorter', [g('tap-tape', [2, 5], 8)]),
+  L('u3-l4', 'Feel the one', [g('pendulum', [1, 3], 8, { guided: 1 })]),
+  L('u3-l5', 'Two, three, four', [g('pendulum', [3, 6], 8)]),
+  L('u3-l6', 'Groove mix', [g('tap-tape', [4, 8], 4), g('pendulum', [5, 8], 4), g('echo-rhythm', [2, 6], 1), g('rhythm-gaps', [5, 8], 3)]),
+]);
