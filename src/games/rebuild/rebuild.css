@@ -1,0 +1,10 @@
+.seq { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 5px; }
+.seq .cell { min-width: 0 !important; min-height: 0 !important; height: 30px; border-radius: 6px; }
+.seq .cell.on { background: linear-gradient(170deg, #f46a57, #d83d2c); box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 2px 0 #9e2a1d; }
+.seq .cell.fixed { background: linear-gradient(170deg, #3b4044, #232629); box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 2px 0 #0c0d0e; }
+.seq .cell.ans { outline: 2px solid var(--ec-good); outline-offset: -2px; }
+.seq .cell.off { opacity: .35; }
+.seq .cell.now { filter: brightness(1.25); box-shadow: 0 0 10px rgba(255,255,255,.6); }
+.rb-row { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 10px; margin-top: 12px; }
+.rb-row .hw-pad { height: 52px; }
+.rb-pass { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }

@@ -10,3 +10,4 @@ import './mood';
 import './anchor';
 import './home';
 import './changes';
+import './rebuild';

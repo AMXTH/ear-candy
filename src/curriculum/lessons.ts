@@ -85,3 +85,11 @@ addLessons(10, [
   L('u10-l3', 'Faster changes', [g('switchboard', [3, 6], 6)]),
   L('u10-l4', 'Endings', [g('settled', [4, 8], 6), g('switchboard', [6, 8], 4)]),
 ]);
+
+// Unit 11 · Rebuild a phrase
+addLessons(11, [
+  L('u11-l1', 'Rhythm first', [g('rebuild', [1, 2], 5, { guided: 1 })]),
+  L('u11-l2', 'Then the notes', [g('rebuild', [3, 4], 5)]),
+  L('u11-l3', 'Longer lines', [g('rebuild', [5, 8], 5)]),
+  L('u11-l4', 'Boss: Spot the Edit', [g('spot-edit', [6, 8], 6, { lives: 3 }), g('rebuild', [6, 8], 2)]),
+]);
