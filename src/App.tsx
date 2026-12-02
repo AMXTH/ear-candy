@@ -13,8 +13,18 @@ import { FreePlay, FreeGame } from './ui/FreePlay';
 import { MixPlayer } from './ui/MixPlayer';
 import { TunePage } from './ui/TunePage';
 import { NotationRoute } from './notation/NotationRoute';
+import { NotesTab } from './devnotes/NotesTab';
 
 export default function App() {
+  return (
+    <>
+      <Routes />
+      <NotesTab />
+    </>
+  );
+}
+
+function Routes() {
   const route = useRoute();
   switch (route.name) {
     case 'gallery': return <Gallery />;
