@@ -4,3 +4,4 @@ import './echo';
 import './contour';
 import './rhythm';
 import './ladder';
+import './edit';

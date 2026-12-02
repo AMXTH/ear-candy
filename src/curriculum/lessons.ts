@@ -35,3 +35,11 @@ addLessons(4, [
   L('u4-l4', 'Interval Pairs', [g('interval-pairs', [1, 5], 2), g('fill-gap', [3, 6], 4)]),
   L('u4-l5', 'Names on the rungs', [g('ladder', [5, 8], 6), g('fill-gap', [5, 8], 4)]),
 ]);
+
+// Unit 5 · Sharps and flats
+addLessons(5, [
+  L('u5-l1', 'What moved?', [g('spot-edit', [1, 3], 8, { guided: 1 })]),
+  L('u5-l2', 'Nudge', [g('nudge', [1, 4], 8, { guided: 1 })]),
+  L('u5-l3', 'Spot the Edit', [g('spot-edit', [3, 6], 8)]),
+  L('u5-l4', 'Edits and nudges', [g('spot-edit', [5, 8], 5), g('nudge', [5, 8], 5), g('lift', [7, 8], 4)]),
+]);
