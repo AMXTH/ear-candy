@@ -28,13 +28,20 @@ Give every surface fine grain (SVG `feTurbulence` noise, multiplied in at low op
 | Body, dark (graphite/anodized) | charcoal gradient, faint white top edge, black lip, deeper shadow |
 | Body, color (enamel) | saturated gradient with lighter top-left, darker lip in the same hue |
 | Screen (glass) | near-black radial gradient, 1px scanlines, inner shadow, glass sheen (light diagonal at top-left), light only comes *from* the screen |
-| Rubber pad | soft gradient, 1px white top edge, 2px darker "travel" lip under it, small drop shadow |
-| Knob | radial gradient lit at 35%/28%, knurled ring (repeating conic gradient masked to the rim), indicator line |
+| Rubber pad | soft satin gradient plus a wide faint bloom near the light, 1px lit top edge, 2px darker "travel" lip under it, small drop shadow. Black and white pads use the same rubber |
+| Knob | soft rubber: radial gradient lit at 35%/28% with a wide, faint bloom (no hot spot), knurled ring (repeating conic gradient masked to the rim), indicator line |
 | Slot / fader track | inset black channel with a 3px slot line and tick marks |
 | LED | dim recessed dot when off; when on, a radial core plus a colored glow |
 | Grille | dotted radial-gradient pattern |
 
 The table the gadgets sit on is a material too: textured charcoal or milky rubber/plastic with a broad soft highlight from the light and a vignette away from it. Avoid flat page colors.
+
+- **Charcoal table**: deep and smooth (around #202224), slightly cooler than the graphite bodies on it, light grain, one soft pool of light near the top and a darker vignette at the bottom. Keep it a step darker than graphite bodies so they lift off it; a hairline light rim on dark bodies helps.
+- **Milky table**: a cool, soft off-white (around #e4e3df) with gentle grain and a soft warm-grey vignette, like matte white plastic. Offer both finishes as a setting.
+
+### Soft rubber, not gloss
+
+Rubber should look satin: a wide, faint highlight spread over the top-left of the part, never a small bright hot spot (that reads as glossy plastic). If a user says controls feel "flat", add a little bloom; if they say "too shiny", widen and dim it. Tune in small steps; once the look is close, changes should be tweaks, not redesigns.
 
 Copy-ready CSS for all of these is in `references/recipes.css`. Start from it and retune colors to the project's palette.
 
@@ -77,7 +84,8 @@ When the user shares product renders, extract and state, before building: the li
 ## Checklist before showing work
 
 - [ ] One light direction; every body has lit edge + shaded lip + contact shadow + soft shadow
-- [ ] Grain on bodies and the table
+- [ ] Grain on bodies and the table; table a step darker/lighter than the bodies
+- [ ] Rubber reads satin (wide faint bloom), not glossy (hot spot)
 - [ ] Screens recessed with inner shadow; only screens and LEDs emit light
 - [ ] Pads sink 2px when pressed
 - [ ] Words on controls ≤ 3, icons preferred

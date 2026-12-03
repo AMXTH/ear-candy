@@ -1,5 +1,6 @@
 /* Tactile gadget UI — material and lighting recipes.
-   Light from the upper left. Retune colors to the project; keep the structure of the shadows. */
+   Light from the upper left. Retune colors to the project; keep the structure of the shadows.
+   Rubber should read as soft and satin: a wide, faint bloom near the light, never a hot pinpoint. */
 
 /* Ear Candy hardware kit. One key light from the upper left. */
 :root {
@@ -33,14 +34,14 @@
   background: linear-gradient(158deg, #f6f2ea 0%, #e4ddcf 55%, #d3cbbb 100%);
   box-shadow:
     inset 0 1.5px 0 #fff, inset 0 -4px 0 rgba(120,108,88,.35), inset 2px 0 0 rgba(255,255,255,.5),
-    0 1px 1px rgba(0,0,0,.3), 0 10px 14px -6px rgba(0,0,0,.45), 0 34px 44px -22px rgba(0,0,0,.6);
+    0 1px 1px rgba(0,0,0,.32), 0 10px 14px -6px rgba(0,0,0,.48), 0 34px 44px -22px rgba(0,0,0,.62);
   color: #2b2a27;
 }
 .hw-graphite {
-  background: linear-gradient(158deg, #3a4044 0%, #25292c 55%, #1b1e20 100%);
+  background: radial-gradient(90% 55% at 22% 0%, rgba(255,255,255,.09), rgba(255,255,255,0) 60%), linear-gradient(158deg, #3c4246 0%, #25292c 55%, #1b1e20 100%);
   box-shadow:
     inset 0 1.5px 0 rgba(255,255,255,.14), inset 0 -4px 0 rgba(0,0,0,.45),
-    0 1px 1px rgba(0,0,0,.5), 0 10px 14px -6px rgba(0,0,0,.6), 0 34px 44px -22px rgba(0,0,0,.75);
+    0 0 0 1px rgba(255,255,255,.035), 0 1px 1px rgba(0,0,0,.55), 0 10px 14px -6px rgba(0,0,0,.65), 0 34px 44px -22px rgba(0,0,0,.8);
   color: var(--ec-ink);
 }
 .hw-amber {
@@ -71,16 +72,18 @@
   position: relative; display: grid; place-items: center; min-width: 44px; min-height: 44px;
   border: 0; border-radius: 12px; padding: 0; cursor: pointer; color: #3b3a36;
   font: 600 13px var(--ec-font); -webkit-tap-highlight-color: transparent; touch-action: manipulation;
-  background: linear-gradient(170deg, #f2f0ea, #d6d2c8);
-  box-shadow: inset 0 1px 0 #fff, inset 0 -2px 0 rgba(0,0,0,.08), 0 2px 0 #a8a294, 0 5px 8px -2px rgba(0,0,0,.35);
+  background: radial-gradient(110% 70% at 28% 0%, rgba(255,255,255,.5), rgba(255,255,255,0) 60%), linear-gradient(170deg, #f1efea, #d9d5cc);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), inset 0 -2px 0 rgba(0,0,0,.07), 0 2px 0 #a8a294, 0 5px 9px -2px rgba(0,0,0,.36);
   transition: transform .06s ease, box-shadow .06s ease, filter .2s ease, background .2s ease;
 }
 .hw-pad:focus-visible { outline: 2px solid var(--ec-amber); outline-offset: 3px; }
 .hw-pad.t-grey { background: linear-gradient(170deg, #dfe5e3, #c3cbc8); }
 .hw-pad.t-red { color: #fff; background: linear-gradient(170deg, #f46a57, #d83d2c);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.45), inset 0 -2px 0 rgba(0,0,0,.12), 0 2px 0 #9e2a1d, 0 6px 10px -2px rgba(160,40,20,.55); }
-.hw-pad.t-black { color: #fff; background: linear-gradient(170deg, #3b4044, #232629);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 2px 0 #0c0d0e, 0 5px 8px -2px rgba(0,0,0,.6); }
+.hw-pad.t-black { color: #fff;
+  /* glossy rubber: a soft specular bloom near the light, a crisp lit lip, deeper body */
+  background: radial-gradient(110% 70% at 28% 0%, rgba(255,255,255,.16), rgba(255,255,255,0) 58%), linear-gradient(170deg, #40464a, #25282b 60%, #1c1f21);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), inset 0 -2px 0 rgba(0,0,0,.25), 0 2px 0 #0c0d0e, 0 5px 8px -2px rgba(0,0,0,.6); }
 .hw-pad.t-amber { background: linear-gradient(170deg, #ffd66a, #eaa922);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 2px 0 #a8730d, 0 5px 8px -2px rgba(120,80,0,.45); }
 .hw-pad.is-down, .hw-pad:active:not(:disabled) {
@@ -99,7 +102,7 @@
 /* ---------- knob ---------- */
 .hw-knob {
   position: relative; border-radius: 50%; cursor: grab; touch-action: none; flex: none;
-  background: radial-gradient(circle at 35% 28%, #6a7074, #2a2e31 55%, #151718 100%);
+  background: radial-gradient(circle at 34% 26%, rgba(255,255,255,.11), rgba(255,255,255,0) 42%), radial-gradient(circle at 35% 28%, #5a5f63, #2a2e31 58%, #17191a 100%);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 6px 10px -2px rgba(0,0,0,.6), 0 0 0 3px rgba(0,0,0,.22), 0 14px 20px -10px rgba(0,0,0,.5);
 }
 .hw-knob:focus-visible { outline: 2px solid var(--ec-amber); outline-offset: 4px; }
@@ -108,7 +111,7 @@
   content: ""; position: absolute; left: 50%; top: 9%; width: 3px; height: 24%; margin-left: -1.5px; border-radius: 2px;
   background: #f4efe4; box-shadow: 0 0 4px rgba(255,255,255,.5);
 }
-.hw-knob.k-cream { background: radial-gradient(circle at 35% 28%, #fffdf8, #ddd6c8 55%, #b9b09f 100%);
+.hw-knob.k-cream { background: radial-gradient(circle at 34% 26%, rgba(255,255,255,.55), rgba(255,255,255,0) 45%), radial-gradient(circle at 35% 28%, #f8f6f1, #e2ddd3 58%, #c6bfb1 100%);
   box-shadow: inset 0 1px 0 #fff, 0 6px 10px -2px rgba(0,0,0,.45), 0 0 0 3px rgba(0,0,0,.08), 0 14px 20px -10px rgba(0,0,0,.4); }
 .hw-knob.k-cream .cap::after { background: var(--ec-red); box-shadow: none; }
 .hw-knob .ring { /* knurling */
@@ -163,14 +166,27 @@
   .hw-wave.live i, .hw-led.pulse, .hw-pad.g-bad { animation: none; }
 }
 
-/* Table surface (put on body::before, position:fixed, z-index:-1; keep body background transparent) */
+/* ---------- table ----------
+   Put the surface on body::before (position: fixed, z-index: -1) and keep body transparent.
+   Two finishes: deep charcoal (default) and milky. Each: fine grain + broad mottling + one soft light pool + a vignette.
+   Keep the table a step darker (or lighter) than the bodies on it so they lift off it. */
+:root { --page-ink: #ece7dc; --page-mute: #a3a29d; --page-faint: rgba(255,255,255,.16); --good-text: #9fe0b0; --bad-text: #ffb4a6; --table: #202224; }
+:root[data-surface=milk] { --page-ink: #2b2a27; --page-mute: #6f6a60; --page-faint: rgba(0,0,0,.16); --good-text: #2f7d4a; --bad-text: #b8392a; --table: #e4e3df; }
+html { background: var(--table); }
 body::before {
   content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background-image:
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .16 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23m)'/></svg>"),
-    radial-gradient(120% 70% at 22% -8%, rgba(255,255,255,.07), transparent 60%),
-    radial-gradient(140% 90% at 50% 115%, rgba(0,0,0,.55), transparent 62%);
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .11 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .05 0'/></filter><rect width='100%' height='100%' filter='url(%23m)'/></svg>"),
+    radial-gradient(95% 60% at 40% 8%, rgba(255,255,255,.075), transparent 65%),
+    radial-gradient(150% 95% at 50% 112%, rgba(0,0,0,.6), transparent 64%);
   background-size: 220px 220px, 600px 600px, 100% 100%, 100% 100%;
   mix-blend-mode: normal; opacity: .9;
+}
+:root[data-surface=milk] body::before {
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .33 0 0 0 0 .32 0 0 0 0 .3 0 0 0 .15 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .4 0 0 0 0 .39 0 0 0 0 .37 0 0 0 .08 0'/></filter><rect width='100%' height='100%' filter='url(%23m)'/></svg>"),
+    radial-gradient(100% 65% at 35% -6%, rgba(255,255,255,.9), transparent 62%),
+    radial-gradient(150% 95% at 50% 116%, rgba(60,58,52,.2), transparent 64%);
 }
