@@ -1,7 +1,7 @@
 export type IconName =
   | 'play' | 'stop' | 'pause' | 'replay' | 'pen' | 'dial' | 'pencil' | 'check' | 'x' | 'map' | 'gear' | 'grid'
   | 'back' | 'next' | 'up' | 'down' | 'level' | 'keys' | 'loop' | 'metro' | 'wave' | 'send' | 'copy' | 'trash'
-  | 'sun' | 'moon' | 'ear' | 'plus' | 'minus' | 'lock' | 'home' | 'tape' | 'star';
+  | 'sun' | 'moon' | 'ear' | 'plus' | 'minus' | 'lock' | 'home' | 'tape' | 'star' | 'bug' | 'bulb' | 'question' | 'nail' | 'flag' | 'list' | 'eye';
 
 const P: Record<IconName, JSX.Element> = {
   play: <path d="M8 5l11 7-11 7z" fill="currentColor" stroke="none" />,
@@ -36,6 +36,13 @@ const P: Record<IconName, JSX.Element> = {
   lock: <><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></>,
   home: <path d="M4 11l8-7 8 7M6 10v10h12V10" />,
   tape: <><circle cx="7" cy="12" r="3" /><circle cx="17" cy="12" r="3" /><path d="M3 6h18v12H3z" /></>,
+  bug: <><ellipse cx="12" cy="14" rx="5" ry="6" /><path d="M12 8V20M9 6l1.5 2M15 6l-1.5 2M7 12H4M20 12h-3M7 17l-3 2M17 17l3 2M7 9L4.5 7.5M17 9l2.5-1.5" /></>,
+  bulb: <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.6 1 2.5h6c0-.9.2-1.7 1-2.5A6 6 0 0 0 12 3z" />,
+  question: <><circle cx="12" cy="12" r="9" /><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01" /></>,
+  nail: <path d="M5 4h14M12 4v14l-1.5 3M12 18l1.5 3M9 4v2h6V4" />,
+  flag: <path d="M5 21V4M5 4h11l-2 4 2 4H5" />,
+  list: <path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" />,
+  eye: <><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></>,
   star: <path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" />,
 };
 

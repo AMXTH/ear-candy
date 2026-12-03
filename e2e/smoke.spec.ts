@@ -71,7 +71,7 @@ test('gadgets fit small screens', async ({ browser }) => {
 
 test('dev notes save with context', async ({ page }) => {
   await page.goto('#/play/lift');
-  await page.getByRole('button', { name: 'Dev notes' }).click();
+  await page.getByRole('button', { name: 'Dev tools' }).click();
   await page.getByLabel('Note', { exact: true }).fill('Fader feels heavy');
   await page.getByRole('button', { name: 'Save note' }).dispatchEvent('pointerdown');
   await expect(page.getByText('Fader feels heavy')).toBeVisible();

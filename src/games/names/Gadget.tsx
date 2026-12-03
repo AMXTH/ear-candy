@@ -16,7 +16,7 @@ export function NamesGadget({ round, phase, play, playEvents, submit, showAnswer
   };
   return (
     <div style={{ display: 'grid', gap: 12 }}>
-      <button aria-label="Hear again" onClick={() => void play()} style={{ background: 'none', border: 0, padding: 0 }}>
+      <button aria-label="Hear the notes" onClick={() => void play()} style={{ background: 'none', border: 0, padding: 0 }}>
         <Screen style={{ height: 110, display: 'grid', gridTemplateColumns: '1fr 1fr', alignItems: 'center', justifyItems: 'center' }}>
           <span style={{ display: 'grid', justifyItems: 'center', gap: 8 }}>
             <Led on={sounding === 0} color="green" size={10} />

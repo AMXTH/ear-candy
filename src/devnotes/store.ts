@@ -8,10 +8,20 @@ export type Note = {
   tag: NoteTag;
   at: number;
   context: { route: string; unit?: number; lesson?: string; game?: string; level?: number; seed?: number; phase?: string; exercise?: string; ua: string; viewport: string };
-  sent?: { issue: number };
+  sent?: { issue: number; at?: number };
+  priority?: boolean;
+  updatedAt?: number;
+  /** Follow-up on a reviewed edit (issue number). */
+  re?: number;
 };
 
-type NotesState = { notes: Note[]; add(n: Note): void; markSent(id: string, issue: number): void; remove(id: string): void };
+type NotesState = {
+  notes: Note[];
+  add(n: Note): void;
+  markSent(id: string, issue: number): void;
+  remove(id: string): void;
+  edit(id: string, patch: Partial<Pick<Note, 'text' | 'tag' | 'priority'>>): void;
+};
 
 const storage = createJSONStorage(() => {
   try {
@@ -29,7 +39,8 @@ export const useNotes = create<NotesState>()(
     (set) => ({
       notes: [],
       add: (n) => set((s) => ({ notes: [n, ...s.notes].slice(0, 500) })),
-      markSent: (id, issue) => set((s) => ({ notes: s.notes.map((n) => (n.id === id ? { ...n, sent: { issue } } : n)) })),
+      markSent: (id, issue) => set((s) => ({ notes: s.notes.map((n) => (n.id === id ? { ...n, sent: { issue, at: Date.now() } } : n)) })),
+      edit: (id, patch) => set((s) => ({ notes: s.notes.map((n) => (n.id === id ? { ...n, ...patch, updatedAt: Date.now() } : n)) })),
       remove: (id) => set((s) => ({ notes: s.notes.filter((n) => n.id !== id) })),
     }),
     { name: 'ec.notes.v1', storage },

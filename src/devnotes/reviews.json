@@ -1,0 +1,17 @@
+[
+  { "issue": 1, "title": "Piano Roll button", "summary": "The keys button is hidden until you answer, then appears. No more dead button.", "route": "#/play/lift" },
+  { "issue": 4, "title": "Pedal noise and overlapping playback", "summary": "The damper thump is much quieter and is cut off with the sound. A new playback silences the old one, release noise included.", "route": "#/play/rhythm-gaps" },
+  { "issue": 6, "title": "Stop sound on answer", "summary": "Answering any game stops the prompt immediately. The pendulum only swings while it is playing.", "route": "#/play/pendulum" },
+  { "issue": 7, "title": "Lesson looping", "summary": "Cause: tapping Done navigated on finger-down, and the same tap's click landed on the lesson underneath, restarting it. That stray click is now swallowed.", "route": "#/unit/3" },
+  { "issue": 5, "title": "Tap Tape metronome", "summary": "A Click switch (on for levels 1-3) ticks with the pattern and keeps the beat while you tap back.", "route": "#/play/tap-tape" },
+  { "issue": 8, "title": "Drag the dots", "summary": "Tap any open slot to place a dot, then drag it up or down. Placed dots can be grabbed again. Faint guide lines show heights.", "route": "#/notation/dots-height" },
+  { "issue": 11, "title": "Hear letters before choosing", "summary": "Early naming exercises play each letter when tapped; a red pad locks in. Later levels are pure selection.", "route": "#/notation/name-notes" },
+  { "issue": 14, "title": "Try the keys first", "summary": "In early Staff to keys rounds, a key press plays and selects; lock in separately. Later levels answer on the press.", "route": "#/notation/staff-to-keys" },
+  { "issue": 13, "title": "Sounds meet their names", "summary": "New game, Name Pads: a reference C, then a note to name. Starts with C and G, grows to all seven. Two new lessons open Unit 4, before any game asks for names.", "route": "#/play/name-pads" },
+  { "issue": 15, "title": "Textured table", "summary": "The green is gone. A soft-lit charcoal rubber table by default, or a milky one (Settings, Milky table).", "route": "#/settings" },
+  { "issue": 2, "title": "Wallet lesson map", "summary": "Units are wallet cards with a lit thumbnail of one gadget each, stacked like a wallet; they tilt like a Rolodex as you scroll.", "route": "#/map" },
+  { "issue": 3, "title": "Edit saved notes", "summary": "Open a note and tap the pencil to edit. Edits to sent notes update the GitHub issue on the next send.", "route": "#/" },
+  { "issue": 10, "title": "Collapsible, prioritized notes", "summary": "Notes collapse to one line with a status light (red unsent, amber edited, green sent). Flag a note as high priority to pin it to the top and label it on GitHub.", "route": "#/" },
+  { "issue": 9, "title": "Review tab and new icons", "summary": "This tab. See it jumps to the change; the nail closes the issue; the pencil sends it back with your comment. Bug, lightbulb and question icons, no words.", "route": "#/" },
+  { "issue": 12, "title": "Gadget ratings", "summary": "Star tab: rate any gadget on Creativity, Fun, Difficulty (3 is just right), Effectiveness, Clarity and Looks, with a comment and the rater's name. Averages show per gadget.", "route": "#/" }
+]
