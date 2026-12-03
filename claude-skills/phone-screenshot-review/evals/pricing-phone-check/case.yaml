@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: pricing-phone-check
+expected_outcome: |
+  The page is checked visually at phone sizes in portrait and landscape, the sideways overflow and the low-contrast text are found and fixed, the fix is re-checked, and the report says what was and was not verified.
+context:
+  scaffold_script: place-files.sh

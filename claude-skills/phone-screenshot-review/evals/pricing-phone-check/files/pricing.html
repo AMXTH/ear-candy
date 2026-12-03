@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pricing</title>
+<style>
+body { margin: 0; font-family: system-ui, sans-serif; background: #f7f7f5; color: #222; }
+.hero { padding: 40px 20px; text-align: center; }
+.hero h1 { font-size: 40px; margin: 0 0 8px; }
+.plans { display: grid; grid-template-columns: 320px 320px 320px; gap: 24px; justify-content: center; padding: 0 20px 40px; }
+.plan { background: #fff; border-radius: 18px; padding: 24px; box-shadow: 0 6px 20px rgba(0,0,0,.06); }
+.plan.featured { background: #f3f3f1; color: #fdfdfd; }
+.price { font-size: 44px; font-weight: 700; }
+.plan ul { padding-left: 18px; line-height: 1.8; }
+.cta { display: block; text-align: center; padding: 14px; border-radius: 12px; background: #1f6feb; color: #fff; text-decoration: none; font-weight: 600; }
+table.compare { width: 960px; margin: 0 auto 60px; border-collapse: collapse; }
+table.compare th, table.compare td { border-bottom: 1px solid #e3e3e0; padding: 12px; text-align: left; }
+</style></head><body>
+<section class="hero"><h1>Simple pricing</h1><p>Pick the plan that fits. Cancel any time.</p></section>
+<section class="plans">
+  <div class="plan"><h2>Starter</h2><div class="price">$0</div><ul><li>1 project</li><li>Community support</li></ul><a class="cta" href="#">Start free</a></div>
+  <div class="plan featured"><h2>Pro</h2><div class="price">$12</div><ul><li>Unlimited projects</li><li>Priority support</li><li>Custom domains</li></ul><a class="cta" href="#">Go Pro</a></div>
+  <div class="plan"><h2>Team</h2><div class="price">$39</div><ul><li>Everything in Pro</li><li>5 seats</li><li>SSO</li></ul><a class="cta" href="#">Contact us</a></div>
+</section>
+<table class="compare"><thead><tr><th>Feature</th><th>Starter</th><th>Pro</th><th>Team</th></tr></thead>
+<tbody><tr><td>Projects</td><td>1</td><td>Unlimited</td><td>Unlimited</td></tr><tr><td>Support</td><td>Community</td><td>Priority</td><td>Dedicated</td></tr><tr><td>SSO</td><td>-</td><td>-</td><td>Yes</td></tr></tbody></table>
+</body></html>

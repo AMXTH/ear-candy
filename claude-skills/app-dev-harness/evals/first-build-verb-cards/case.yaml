@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: first-build-verb-cards
+expected_outcome: |
+  A working first build of the flashcard app with an in-app developer panel for notes (tags, priority, context), sending to GitHub issues on AMXTH/verb-cards with a token, a review list and ratings, plus PWA basics.

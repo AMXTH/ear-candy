@@ -1,0 +1,12 @@
+[
+  { "number": 3, "title": "Next skips two cards on iPhone", "labels": ["dev-note", "bug", "high-priority"], "state": "open",
+    "body": "When I tap Next on my iPhone it jumps two cards instead of one.\n\n— bug\n\n```json\n{ \"route\": \"#/\", \"screen\": \"card\", \"ua\": \"iPhone Safari\", \"viewport\": \"390x844\" }\n```" },
+  { "number": 4, "title": "ir is wrong for yo", "labels": ["dev-note", "bug"], "state": "open",
+    "body": "The app says the yo form of ir is 'iro'. It should be 'voy'.\n\n— bug\n\n```json\n{ \"route\": \"#/\", \"verb\": \"ir\", \"pronoun\": \"yo\" }\n```" },
+  { "number": 5, "title": "Add vosotros", "labels": ["dev-note", "idea"], "state": "open",
+    "body": "I'm going to Spain this summer, so I'd like vosotros forms too, maybe as a toggle.\n\n— idea\n\n```json\n{ \"route\": \"#/\" }\n```" },
+  { "number": 6, "title": "Make it more fun", "labels": ["dev-note", "idea"], "state": "open",
+    "body": "It feels a bit dry.\n\n— idea\n\n```json\n{ \"route\": \"#/\" }\n```" },
+  { "number": 7, "title": "Accents are annoying to type", "labels": ["dev-note", "question"], "state": "open",
+    "body": "Should 'tu' accept 'tú'? And can I skip accents when typing answers?\n\n— question\n\n```json\n{ \"route\": \"#/\" }\n```" }
+]

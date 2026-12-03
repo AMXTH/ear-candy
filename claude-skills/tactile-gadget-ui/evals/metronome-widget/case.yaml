@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: metronome-widget
+expected_outcome: |
+  A single metronome.html that works (tempo, start/stop, beat lights, meter choice) and reads as a physical device: consistent top-left lighting, layered shadows, surface grain, recessed screen, pressable pads, few words.

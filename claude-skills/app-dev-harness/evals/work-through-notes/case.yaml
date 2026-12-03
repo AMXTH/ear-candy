@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: work-through-notes
+expected_outcome: |
+  Notes are read and grouped, high priority first; fixes are made in app/; each fixed issue gets a review entry (issue, title, summary, route) in the app's reviews list; issues are not closed by Claude; unclear notes are asked about.
+context:
+  scaffold_script: place-files.sh
