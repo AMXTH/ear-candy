@@ -1,6 +1,6 @@
 ---
 name: web-sampled-instrument
-description: Ship a professional-sounding sampled instrument (piano first, any multi-sample instrument later) in a web app or PWA with the Web Audio API - free multi-velocity samples from npm, a sampler with velocity layers and graceful fallbacks, quiet key-release noise that stops with playback, exclusive playback so prompts never pile up, a reverb send kept dry when accuracy matters, and the iPhone/Android fixes that make sound actually start (gesture unlock, playback audio session). Use this whenever an app needs to play real instrument notes, chords or melodies in the browser - music teaching apps, ear training, games with musical feedback, metronomes with sampled clicks, piano keyboards, practice tools - even if the user only says "add piano sounds", "it should sound like a real piano", "no sound on my iPhone", "notes overlap" or "there's a weird thump". Not for streaming recorded tracks, speech, or synthesizer design.
+description: Ship professional-sounding sampled instruments in a web app or PWA with the Web Audio API - piano, guitar, bass, electric keys, strings, horns and drums, each a short profile (decaying, sustaining with loops, or one-shot hits with hi-hat chokes and round robin) - free licensed samples from npm, velocity layers with fallbacks, quiet release noise that stops with playback, exclusive playback so prompts never pile up, a reverb send kept dry for scoring, and the iPhone/Android fixes that make sound start. Use this whenever an app needs to play real instrument notes, chords or melodies in the browser - music teaching apps, ear training, games with musical feedback, metronomes with sampled clicks, piano keyboards, practice tools - even if the user only says "add piano sounds", "add a drum kit", "a bass line under the melody", "it should sound like a real piano", "no sound on my iPhone", "notes overlap" or "there's a weird thump". Not for streaming recorded tracks, speech, or synthesizer design.
 ---
 
 # Web sampled instrument
@@ -49,8 +49,20 @@ Raw Web Audio is enough; a library is optional. One `AudioBufferSourceNode` per 
 
 ## 6. Testing without speakers
 
-You can't hear from a test runner, so test the engine against a fake AudioContext (`assets/tests/fakeCtx.ts`) that records starts, stops and connections: ready gating, exclusive stop, release samples stopped, dry path skips the reverb, fallbacks, detune math, resume of a suspended context. Then say plainly to the person that sound itself was not listened to, and ask them to check on a real phone with and without headphones.
+You can't hear from a test runner, so test the engine against a fake AudioContext (`assets/tests/fakeCtx.ts`) that records starts, stops and connections: ready gating, exclusive stop, release samples stopped, dry path skips the reverb, fallbacks, detune math, resume of a suspended context. Then say plainly to the person that sound itself was not listened to (and, with several instruments, that their relative loudness needs a listen), and ask them to check on a real phone with and without headphones.
+
+## 7. More instruments: one profile each
+
+The engine plays any number of instruments; each is an `InstrumentProfile` in `assets/engine/profiles.ts`, not new engine code. Three behaviours cover every family:
+
+- **decay**: piano, guitar, bass, electric keys, harp, mallets. The sound fades by itself; a note-off ends it with a short release.
+- **sustain**: strings, horns, winds, organ. Notes hold. When a note outlasts the recording, loop its steady middle (`loop: [0.3, 0.85]`), never the attack.
+- **oneshot**: drums and percussion. The hit rings out whatever the note length; no pitch-shifting. `chokes` groups let a closed hi-hat cut an open one; two or more files per key alternate (round robin) so repeated hits don't sound like a machine gun.
+
+Also per profile: `range` (out-of-range notes fold in by octaves instead of stretching a sample into a chipmunk or a growl), `transpose` (bass parts written an octave up), `gain` (level-match instruments against the piano), `maxSeconds` (trim long tails to save phone memory). Instruments load on first use; `engine.load(id)` preloads, `engine.unload(id)` frees memory. Each note picks its instrument with `inst`, so a single `play()` can carry a band and still stops as one.
+
+`profileFromFiles(id, dir, files, opts)` builds a pitched profile straight from a folder of note-named files (`As3.mp3`, `C#4.mp3`, `Db4v8.mp3`); `drumKit(id, dir, { 36: ['kick1.mp3', 'kick2.mp3'], ... })` builds a kit. Per-family settings, free licensed sources (tonejs-instruments for guitar, bass, strings and horns; TR-808/909 packages; rendering electric keys from a SoundFont) and the phone memory budget are in `references/instruments.md`. Read it before adding an instrument.
 
 ## Adapting the bundled engine
 
-`assets/engine/engine.ts` exports `createEngine(deps)` (testable) and `getEngine()` (the app singleton). Set `baseUrl` to where the samples are served, keep `layers.ts`'s note list in sync with the sample package, and wire `installAudioUnlock(window, () => getEngine().ensureRunning())` at startup. For another instrument, swap the sample roots and layer names; the rest holds.
+`assets/engine/engine.ts` exports `createEngine(deps)` (testable) and `getEngine(profiles?, baseUrl?)` (the app singleton; first profile = default, loaded at start). Samples go under `public/samples/<instrument>/` via `assets/copy-samples.mjs` (uncomment the sets you use). Wire `installAudioUnlock(window, () => getEngine().ensureRunning())` at startup. Piano-only apps need no profiles at all: the default is `PIANO`. Copy `assets/tests/` alongside and add a test per instrument (`references/instruments.md` lists which).
