@@ -36,3 +36,19 @@
 .settings .credits a { color: var(--page-ink); }
 .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .seg .hw-pad { height: 52px; }
+
+.wallet { width: min(380px, 100%); display: flex; flex-direction: column; padding: 8px 0 40vh; }
+.wcard { position: relative; width: 100%; aspect-ratio: 1.586; margin-top: calc(min(380px, 100vw - 32px) / 1.586 * -0.4); border: 0; cursor: pointer; text-align: left; padding: 18px 20px; font: inherit;
+  display: grid; grid-template-rows: auto auto 1fr; transform-origin: 50% 100%; transition: filter .2s; will-change: transform; border-radius: 22px; }
+.wcard:first-child { margin-top: 0; }
+.wcard:disabled { cursor: default; }
+.wcard:disabled .unit-art { opacity: .35; }
+.wcard:focus-visible { outline: 2px solid var(--ec-amber); outline-offset: 3px; }
+.wcard .wtop { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.wcard .n { font: 300 46px/1 var(--ec-display); font-stretch: 78%; letter-spacing: -.02em; }
+.wcard .t { font: 650 19px/1.15 var(--ec-display); font-stretch: 85%; margin-top: 4px; }
+.wcard .unit-art { width: 42%; max-width: 150px; height: auto; border-radius: 9px; box-shadow: 0 1px 0 rgba(255,255,255,.5), inset 0 2px 6px #000; }
+.wcard .wfoot { align-self: end; display: flex; justify-content: space-between; align-items: center; }
+.wcard .leds { display: flex; gap: 4px; flex-wrap: wrap; }
+.wcard .count { font: 500 14px var(--ec-display); opacity: .7; }
+@media (prefers-reduced-motion: reduce) { .wcard { transform: none !important; } }
