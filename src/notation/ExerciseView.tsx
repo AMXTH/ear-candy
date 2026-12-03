@@ -63,6 +63,7 @@ export function ExerciseView({ def, task, taskKey, onJudged, result }: Props) {
           dotsEditFrom={result ? null : task.editFrom ?? 1}
           onDotPlace={(i, m) => setUser((u) => ({ ...u, items: u.items.map((x, k) => (k === i ? { ...x, pitches: [m] } : x)) }))}
           onDotRelease={(_, m) => getEngine().play([{ midi: m, time: 0, dur: 0.6, vel: 0.6 }], { dry: true, exclusive: true })}
+          dotsGhost={result && task.target ? task.target.items.map((x) => x.pitches[0]) : undefined}
           good={result?.correct}
           transport
         />

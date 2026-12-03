@@ -45,3 +45,41 @@ describe('notation exercises', () => {
     expect(NOTATION['dots-height'].check(t, nudged).correct).toBe(true);
   });
 });
+
+describe('dots are graded on closeness', () => {
+  const place = (t: ReturnType<(typeof NOTATION)['dots-height']['generate']>, offset: number): Score => {
+    const sol = t.solution as Score;
+    return { ...sol, items: sol.items.map((it, i) => (i === 0 ? it : { ...it, pitches: [it.pitches[0] + offset] })) };
+  };
+  it('exact is full marks', () => {
+    const t = NOTATION['dots-height'].generate(1, createRng(5));
+    expect(NOTATION['dots-height'].check(t, place(t, 0))).toMatchObject({ correct: true, score: 1 });
+  });
+  it('early levels forgive a near miss, later levels do not', () => {
+    const early = NOTATION['dots-height'].generate(1, createRng(5));
+    const late = NOTATION['dots-height'].generate(3, createRng(5));
+    expect(early.tolerance).toBeGreaterThan(late.tolerance!);
+    const t1 = NOTATION['dots-height'].generate(3, createRng(9));
+    const tgt = (t1.solution as Score).items;
+    const away = Math.sign(tgt[1].pitches[0] - tgt[0].pitches[0]) || 1;
+    expect(NOTATION['dots-height'].check(t1, place(t1, away)).correct).toBe(false);
+  });
+  it('a far miss in the right direction gets partial credit, not a pass', () => {
+    for (let s = 0; s < 10; s++) {
+      const t = NOTATION['dots-height'].generate(1, createRng(s));
+      const tgt = (t.solution as Score).items;
+      const dir = Math.sign(tgt[1].pitches[0] - tgt[0].pitches[0]);
+      if (dir === 0) continue;
+      const j = NOTATION['dots-height'].check(t, place(t, dir * 5));
+      expect(j.correct).toBe(false);
+      expect(j.score).toBeGreaterThan(0);
+      expect(j.score).toBeLessThan(1);
+    }
+  });
+  it('dots-play needs each dot close, not just the shape', () => {
+    const t = NOTATION['dots-play'].generate(3, createRng(2));
+    const sol = t.solution as Score;
+    const spread: Score = { ...sol, items: sol.items.map((it, i) => (i === 0 ? it : { ...it, pitches: [sol.items[0].pitches[0] + (it.pitches[0] - sol.items[0].pitches[0]) * 2] })) };
+    expect(NOTATION['dots-play'].check(t, spread).correct).toBe(false);
+  });
+});

@@ -16,6 +16,8 @@ export type Task = {
   target?: Score;
   solution: Score | number;
   options?: string[];
+  /** dots mode: how many half steps a dot may be off and still count (early levels forgive a little) */
+  tolerance?: number;
   /** name mode: early levels let the learner hear each choice before locking in */
   audition?: boolean;
   /** name mode: the pitch each option sounds when auditioned */
@@ -99,6 +101,12 @@ function melodyScore(rng: Rng, tonic: number, bars: number, level: number, over:
 }
 
 const keysFor = (unit: number) => KEYS_BY_UNIT[unit];
+const dotTolerance = (level: number) => [2, 1, 0][Math.min(level, 3) - 1];
+const closeness = (err: number) => Math.max(0, 1 - err / 8);
+const offBy = (errs: number[]) => {
+  const worst = Math.max(0, ...errs);
+  return worst === 0 ? 'Right on' : `Off by up to ${worst} half step${worst > 1 ? 's' : ''}`;
+};
 const letterOptions = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
 
 // ---------- exercises ----------
@@ -113,13 +121,18 @@ add({
     const gap = [7, 5, 3][Math.min(level, 3) - 1];
     const dir = rng.pick([1, -1, 0]);
     const target = sc([it(a), it(a + dir * gap)], { clef: 'dots' });
-    return { mode: 'dots', play: target, show: sc([it(a), it(null)], { clef: 'dots' }), target, solution: target, keys: [], slots: 2, editFrom: 1 };
+    return { mode: 'dots', play: target, show: sc([it(a), it(null)], { clef: 'dots' }), target, solution: target, keys: [], slots: 2, editFrom: 1, tolerance: dotTolerance(level) };
   },
   check(t, r) {
     const tp = pitchesOf(t.target!), up = (r as Score).items.map((i) => i.pitches[0]);
     if (up[1] === undefined) return ok(false, 0, 'Place the second dot');
     const want = Math.sign(tp[1] - tp[0]), got = Math.sign(up[1] - up[0]);
-    return ok(want === got, want === got ? 1 : 0, want > 0 ? 'Higher' : want < 0 ? 'Lower' : 'The same');
+    const err = Math.abs(up[1] - tp[1]);
+    const dirOk = want === got;
+    const tol = t.tolerance ?? 0;
+    const score = !dirOk ? 0 : err <= tol ? 1 - err * 0.05 : Math.max(0.2, closeness(err));
+    const dirWord = want > 0 ? 'Higher' : want < 0 ? 'Lower' : 'The same';
+    return ok(dirOk && err <= tol, score, dirOk ? `${dirWord}. ${offBy([err])}` : dirWord);
   },
 });
 add({
@@ -128,13 +141,16 @@ add({
     const n = level >= 3 ? 4 : 3;
     const notes = walk(rng, 60, n, 2, rng.int(2, 5));
     const target = sc(notes.map((m) => it(m)), { clef: 'dots' });
-    return { mode: 'dots', play: target, show: sc(notes.map((m, i) => it(i === 0 ? m : null)), { clef: 'dots' }), target, solution: target, keys: [], slots: n, editFrom: 1 };
+    return { mode: 'dots', play: target, show: sc(notes.map((m, i) => it(i === 0 ? m : null)), { clef: 'dots' }), target, solution: target, keys: [], slots: n, editFrom: 1, tolerance: dotTolerance(level) };
   },
   check(t, r) {
-    const tc = contourOf(pitchesOf(t.target!)).join(), uc = contourOf((r as Score).items.map((i) => i.pitches[0] ?? -99)).join();
-    const tp = contourOf(pitchesOf(t.target!)), up = contourOf((r as Score).items.map((i) => i.pitches[0] ?? -99));
-    const same = tp.filter((d, i) => d === up[i]).length / Math.max(1, tp.length);
-    return ok(tc === uc, same, tc === uc ? 'Same shape' : 'Shape differs');
+    const tgt = pitchesOf(t.target!), usr = (r as Score).items.map((i) => i.pitches[0] ?? -99);
+    const shapeOk = contourOf(tgt).join() === contourOf(usr).join();
+    const errs = tgt.slice(1).map((m, i) => Math.abs((usr[i + 1] ?? -99) - m));
+    const tol = t.tolerance ?? 0;
+    const close = errs.reduce((a, e) => a + closeness(e), 0) / Math.max(1, errs.length);
+    const correct = shapeOk && errs.every((e) => e <= tol);
+    return ok(correct, correct ? 1 - Math.max(...errs) * 0.05 : shapeOk ? Math.max(0.2, close) : close * 0.5, shapeOk ? `Same shape. ${offBy(errs)}` : 'Shape differs');
   },
 });
 

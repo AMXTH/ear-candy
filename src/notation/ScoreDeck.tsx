@@ -26,6 +26,7 @@ type Props = {
   dotSlots?: number;
   onDotPlace?: (index: number, midi: number) => void;
   onDotRelease?: (index: number, midi: number) => void;
+  dotsGhost?: number[];
   transport?: boolean;
   resetKey?: string;
   highlight?: number | null;
@@ -34,7 +35,7 @@ type Props = {
   rhythmPitch?: number;
 };
 
-export function ScoreDeck({ score, onChange, keys = [], editable, target, marks, good, piano, placeOnStaff, dotsEditFrom, dotSlots, onDotPlace, onDotRelease, transport = true, resetKey, highlight, onNoteTap, rhythmPitch }: Props) {
+export function ScoreDeck({ score, onChange, keys = [], editable, target, marks, good, piano, placeOnStaff, dotsEditFrom, dotSlots, onDotPlace, onDotRelease, dotsGhost, transport = true, resetKey, highlight, onNoteTap, rhythmPitch }: Props) {
   const [ed, setEd] = useState<EditorState>(() => initEditor(score));
   const [head, setHead] = useState<number | null>(null);
   useEffect(() => setEd(initEditor(score)), [resetKey]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -48,7 +49,7 @@ export function ScoreDeck({ score, onChange, keys = [], editable, target, marks,
     <Body finish="graphite" className="sdeck" style={{ width: '100%' }}>
       <Screen className="screen">
         {cur.clef === 'dots' ? (
-          <DotsView score={cur} highlight={head ?? highlight} slots={dotSlots} editableFrom={dotsEditFrom} onPlace={onDotPlace} onRelease={onDotRelease} good={good} marks={marks?.map((m) => m.index)} />
+          <DotsView score={cur} highlight={head ?? highlight} slots={dotSlots} editableFrom={dotsEditFrom} onPlace={onDotPlace} onRelease={onDotRelease} ghost={dotsGhost} good={good} marks={marks?.map((m) => m.index)} />
         ) : (
           <StaffView
             score={cur}

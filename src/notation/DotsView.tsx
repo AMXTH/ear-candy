@@ -28,10 +28,12 @@ type Props = {
   onRelease?: (index: number, midi: number) => void;
   good?: boolean;
   marks?: number[];
+  /** After checking: where the notes really were, drawn as pink orbs under the learner's dots. */
+  ghost?: number[];
 };
 
 /** Unit 1: glowing dots, no staff. Tap a slot to place, drag to adjust. */
-export function DotsView({ score, highlight, slots, editableFrom, onPlace, onRelease, good, marks = [] }: Props) {
+export function DotsView({ score, highlight, slots, editableFrom, onPlace, onRelease, good, marks = [], ghost }: Props) {
   const n = Math.max(slots ?? score.items.length, 1);
   const xs = xsFor(n);
   const drag = useRef<{ index: number; midi: number } | null>(null);
@@ -71,6 +73,12 @@ export function DotsView({ score, highlight, slots, editableFrom, onPlace, onRel
       {[0, 1, 2, 3, 4].map((k) => <line key={`h${k}`} x1="6" x2="94" y1={TOPY + (k * (BOTY - TOPY)) / 4} y2={TOPY + (k * (BOTY - TOPY)) / 4} stroke="rgba(255,255,255,.07)" strokeWidth="0.5" />)}
       {xs.map((x, i) => <line key={`g${i}`} x1={x} x2={x} y1="6" y2="94" stroke="rgba(255,255,255,.06)" strokeWidth="0.6" />)}
       {editable && xs.map((x, i) => (i >= editableFrom! ? <rect key={`e${i}`} x={x - 6} y="6" width="12" height="88" rx="3" fill={i === next ? 'rgba(122,92,240,.18)' : 'rgba(122,92,240,.06)'} stroke={i === next ? '#7a5cf0' : 'rgba(122,92,240,.35)'} strokeWidth="0.6" /> : null))}
+      {ghost?.map((m, i) => (
+        <g key={`gh${i}`}>
+          <ellipse cx={xs[i]} cy={yOf(m)} rx="6" ry="9" fill="rgba(255,120,190,.18)" />
+          <ellipse cx={xs[i]} cy={yOf(m)} rx="3.6" ry="5.4" fill="#ff8fc8" style={{ filter: 'drop-shadow(0 0 3px #ff6fb8)' }} opacity=".85" />
+        </g>
+      ))}
       {score.items.map((it, i) =>
         it.pitches.length ? (
           <ellipse
