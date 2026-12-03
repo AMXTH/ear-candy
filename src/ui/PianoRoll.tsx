@@ -63,15 +63,15 @@ export function PianoRoll({ events, open, onClose, autoplay = true, labels = fal
   }, [open]);
 
   if (!open) return null;
-  const long = portrait ? h : w;
-  const short = portrait ? w : h;
-  const width = Math.min(long - 48, 1100);
-  const height = Math.min(short - 140, 280);
-  const ww = width / whites.length;
+  // Native layout in both orientations: no rotation, controls always on screen.
+  const width = Math.min(w - 32, 1100);
+  const height = Math.round(portrait ? Math.min(h * 0.36, 300) : Math.min(h - 120, 280));
+  const ww = Math.max(width / whites.length, 22);
+  const keysWidth = ww * whites.length;
 
   return (
     <div className="pr-overlay" role="dialog" aria-label="Piano roll" onClick={onClose}>
-      <div className="pr-rot" style={portrait ? { transform: 'rotate(90deg)', width } : { width }} onClick={(e) => e.stopPropagation()}>
+      <div className="pr-rot" style={{ width }} onClick={(e) => e.stopPropagation()}>
         <div style={{ display: 'flex', gap: 10, justifyContent: 'space-between' }}>
           <Pad label="Close" tone="black" onPress={onClose} style={{ width: 52, height: 44 }}><Icon name="x" /></Pad>
           <div style={{ display: 'flex', gap: 10 }}>
@@ -80,7 +80,8 @@ export function PianoRoll({ events, open, onClose, autoplay = true, labels = fal
           </div>
         </div>
         <Body finish="graphite" className={`finish-${finish}`} style={{ padding: 12 }}>
-          <div className="pr-keys" style={{ height }}>
+          <div className="pr-scroll">
+          <div className="pr-keys" style={{ height, width: keysWidth }}>
             {whites.map((k) => (
               <div key={k} className={`pr-w ${lit.has(k) ? 'lit' : ''}`}>
                 {(labels || pc(k) === 0) && <span className="pr-label">{noteName(k)}</span>}
@@ -90,6 +91,7 @@ export function PianoRoll({ events, open, onClose, autoplay = true, labels = fal
               const leftWhites = whites.filter((x) => x < k).length;
               return <div key={k} className={`pr-b ${lit.has(k) ? 'lit' : ''}`} style={{ left: leftWhites * ww - ww * 0.3, width: ww * 0.6 }} />;
             })}
+          </div>
           </div>
         </Body>
       </div>

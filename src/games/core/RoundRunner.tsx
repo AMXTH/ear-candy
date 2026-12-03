@@ -10,6 +10,7 @@ import { PianoRoll } from '../../ui/PianoRoll';
 import { cueEvents, joinSegments } from '../../audio/cues';
 import { getEngine, type NoteEvent } from '../../audio/engine';
 import { playEvents } from './play';
+import { promptSegments } from './prompt';
 import { ReviewPanel } from './ReviewPanel';
 import { useProbe } from '../../devnotes/probe';
 
@@ -59,8 +60,9 @@ export function RoundRunner({ items, lives, demo, lessonId, onDone, onExit }: Pr
   const playRound = useCallback(
     async (segment?: number) => {
       if (!round || !def) return;
-      const segs = segment === undefined ? round.segments : [round.segments[segment] ?? []];
-      const segOf = segs.flatMap((s, i) => s.map(() => (segment === undefined ? i : segment)));
+      const which = segment === undefined ? promptSegments(def, round) : [segment];
+      const segs = which.map((k) => round.segments[k] ?? []);
+      const segOf = segs.flatMap((s, i) => s.map(() => which[i]));
       const ev = joinSegments(segs, def.gap ?? 0.35);
       setBusy(true);
       try {

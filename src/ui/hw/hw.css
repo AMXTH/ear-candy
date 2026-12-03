@@ -34,7 +34,7 @@
   color: #2b2a27;
 }
 .hw-graphite {
-  background: linear-gradient(158deg, #3a4044 0%, #25292c 55%, #1b1e20 100%);
+  background: radial-gradient(90% 55% at 22% 0%, rgba(255,255,255,.09), rgba(255,255,255,0) 60%), linear-gradient(158deg, #3c4246 0%, #25292c 55%, #1b1e20 100%);
   box-shadow:
     inset 0 1.5px 0 rgba(255,255,255,.14), inset 0 -4px 0 rgba(0,0,0,.45),
     0 1px 1px rgba(0,0,0,.5), 0 10px 14px -6px rgba(0,0,0,.6), 0 34px 44px -22px rgba(0,0,0,.75);
@@ -76,8 +76,10 @@
 .hw-pad.t-grey { background: linear-gradient(170deg, #dfe5e3, #c3cbc8); }
 .hw-pad.t-red { color: #fff; background: linear-gradient(170deg, #f46a57, #d83d2c);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.45), inset 0 -2px 0 rgba(0,0,0,.12), 0 2px 0 #9e2a1d, 0 6px 10px -2px rgba(160,40,20,.55); }
-.hw-pad.t-black { color: #fff; background: linear-gradient(170deg, #3b4044, #232629);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 2px 0 #0c0d0e, 0 5px 8px -2px rgba(0,0,0,.6); }
+.hw-pad.t-black { color: #fff;
+  /* glossy rubber: a soft specular bloom near the light, a crisp lit lip, deeper body */
+  background: radial-gradient(110% 70% at 28% 0%, rgba(255,255,255,.16), rgba(255,255,255,0) 58%), linear-gradient(170deg, #40464a, #25282b 60%, #1c1f21);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), inset 0 -2px 0 rgba(0,0,0,.25), 0 2px 0 #0c0d0e, 0 5px 8px -2px rgba(0,0,0,.6); }
 .hw-pad.t-amber { background: linear-gradient(170deg, #ffd66a, #eaa922);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 2px 0 #a8730d, 0 5px 8px -2px rgba(120,80,0,.45); }
 .hw-pad.is-down, .hw-pad:active:not(:disabled) {
@@ -96,7 +98,7 @@
 /* ---------- knob ---------- */
 .hw-knob {
   position: relative; border-radius: 50%; cursor: grab; touch-action: none; flex: none;
-  background: radial-gradient(circle at 35% 28%, #6a7074, #2a2e31 55%, #151718 100%);
+  background: radial-gradient(circle at 33% 24%, rgba(255,255,255,.28) 0 6%, rgba(255,255,255,0) 22%), radial-gradient(circle at 35% 28%, #6a7074, #2a2e31 55%, #151718 100%);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 6px 10px -2px rgba(0,0,0,.6), 0 0 0 3px rgba(0,0,0,.22), 0 14px 20px -10px rgba(0,0,0,.5);
 }
 .hw-knob:focus-visible { outline: 2px solid var(--ec-amber); outline-offset: 4px; }

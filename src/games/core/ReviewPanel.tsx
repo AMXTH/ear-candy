@@ -5,6 +5,7 @@ import { Body, Pad, Icon, Led } from '../../ui/hw';
 import { PianoRoll } from '../../ui/PianoRoll';
 import { joinSegments } from '../../audio/cues';
 import { playEvents } from './play';
+import { promptSegments } from './prompt';
 import { GAMES } from '../registry';
 import type { NoteEvent } from '../../audio/engine';
 
@@ -36,7 +37,7 @@ export function ReviewPanel({ run, onDone, onAgain }: { run: RunState; onDone: (
               <div className="review-row" key={i}>
                 <span className="lcd muted" style={{ textAlign: 'center' }}>{i + 1}</span>
                 <span style={{ fontSize: 14 }}>{h.judgement.detail ?? ''}</span>
-                <Pad label="Hear again" tone="grey" onPress={() => void playEvents(joinSegments(r.segments, def?.gap ?? 0.35))}><Icon name="replay" /></Pad>
+                <Pad label="Hear again" tone="grey" onPress={() => void playEvents(joinSegments(def ? promptSegments(def, r).map((k) => r.segments[k] ?? []) : r.segments, def?.gap ?? 0.35))}><Icon name="replay" /></Pad>
                 <Pad label="Show keys" tone="black" onPress={() => setRoll(r.reveal)}><Icon name="keys" /></Pad>
               </div>
             );

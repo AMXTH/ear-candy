@@ -52,6 +52,8 @@ export interface GameDef<A = unknown, R = unknown> {
   choice?: boolean;
   /** Short gap between segments when playing all, seconds. */
   gap?: number;
+  /** Segments the round plays by itself; the rest are choices heard on tap (default: all). */
+  prompt?: number[];
   /** Play the round automatically when it appears (default true). */
   autoplay?: boolean;
   /** Show the shared "hear again" control (default true). */

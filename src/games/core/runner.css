@@ -22,7 +22,8 @@
 .review-list { display: flex; flex-direction: column; gap: 10px; }
 .review-row { display: grid; grid-template-columns: 44px 1fr auto auto; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 14px; background: rgba(0,0,0,.18); }
 .review-row .hw-pad { width: 48px; height: 44px; }
-.pr-overlay { position: fixed; inset: 0; z-index: 50; background: rgba(6,12,12,.82); backdrop-filter: blur(6px); display: grid; place-items: center; }
+.pr-overlay { position: fixed; inset: 0; z-index: 50; background: rgba(6,10,12,.84); backdrop-filter: blur(6px); display: grid; place-items: center; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); overflow: auto; }
+.pr-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 6px; }
 .pr-rot { display: flex; flex-direction: column; gap: 12px; align-items: stretch; }
 .pr-keys { position: relative; display: flex; height: 100%; border-radius: 6px; overflow: hidden; box-shadow: inset 0 3px 6px rgba(0,0,0,.6); }
 .pr-w { flex: 1; position: relative; border-right: 1px solid #b9b2a3; background: linear-gradient(#fbf9f3, #e4ddcf); box-shadow: inset 0 -8px 0 rgba(0,0,0,.07), inset 0 2px 3px rgba(0,0,0,.25); transition: background .08s; }
