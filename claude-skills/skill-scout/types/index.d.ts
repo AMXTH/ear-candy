@@ -1,5 +1,5 @@
 export type CandidateKind = 'skill' | 'mod' | 'improvement'
-export type CandidateStatus = 'new' | 'saved' | 'building'
+export type CandidateStatus = 'new' | 'saved' | 'building' | 'done'
 export type Candidate = {
   id: string
   title: string
@@ -17,7 +17,7 @@ declare module 'claude-code' {
     'skill-scout': {
       candidates: Shaped<Candidate[]>
       openId: string | null
-      filter: 'new' | 'saved' | 'all'
+      filter: 'new' | 'saved' | 'done' | 'all'
     }
   }
 }

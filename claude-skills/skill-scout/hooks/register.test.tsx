@@ -18,14 +18,14 @@ test('first start seeds ideas and the pane lists them on every surface', async (
   })
   on('clock.now', () => ({ value: 1000 }))
   on('command.register', () => ({ value: { command: 'skill-scout' } }))
-  on('tool.register', () => ({ value: { tool: 'mcp__skill-scout__flag_candidate', dispose: async () => {} } }))
+  on('tool.register', () => ({ value: { tool: 'mcp__skill-scout__flag_candidate' } }))
   on('ui.open', () => ({ value: { isPlaced: true } }))
   on('session.start', (_, e) => ({ cwd: e.cwd }))
   await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
   expect(Array.isArray(store.get('candidates'))).toBe(true)
   for (const surface of ['terminal', 'desktop', 'mobile'] as const) {
     const ui = await $.ui.mount({ ...PANE, surface })
-    expect(await ui.find({ type: 'Button', text: /Phone screenshot review loop/ })).toBeTruthy()
+    expect(await ui.find({ type: 'Button', text: /Procedural ear-training/ })).toBeTruthy()
     await ui.unmount()
   }
 })

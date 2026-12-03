@@ -11,7 +11,10 @@ const STORE_KEY = 'candidates'
 // Change a shape tag when its fields change: an older stored value is then read as absent.
 const candidates = atom({ plugin: 'skill-scout', key: 'candidates' } as const, [] as Candidate[], { shape: 'candidates-1' })
 const openId = atom({ plugin: 'skill-scout', key: 'openId' } as const, null as string | null)
-const filter = atom({ plugin: 'skill-scout', key: 'filter' } as const, 'new' as 'new' | 'saved' | 'all')
+const filter = atom({ plugin: 'skill-scout', key: 'filter' } as const, 'new' as 'new' | 'saved' | 'done' | 'all')
+
+/** Ideas already built in the conversation that made this mod: marked done once. */
+const BUILT = ['Phone screenshot review loop', 'Web Audio sampled-instrument engine']
 
 /** Seeds from the conversation that created this mod, so the pane is useful on first open. */
 const SEEDS: Omit<Candidate, 'id' | 'at' | 'status'>[] = [
@@ -58,6 +61,10 @@ export const register: Register = on => {
       const now = await $.clock.now()
       list = [...SEEDS.map((s, i) => ({ ...s, id: `seed-${i}`, at: now, status: 'new' as const })), ...list]
       await $.store.set('seeded', true)
+    }
+    if (!(await $.store.get('built-1'))) {
+      list = list.map(c => (BUILT.includes(c.title) ? { ...c, status: 'done' as const } : c))
+      await $.store.set('built-1', true)
     }
     await save($, list)
 
@@ -127,8 +134,9 @@ export const register: Register = on => {
     const list = await read($, candidates)
     const open = await read($, openId)
     const view = await read($, filter)
-    const shown = list.filter(c => (view === 'all' ? true : view === 'saved' ? c.status === 'saved' : c.status !== 'saved'))
-    const count = (s: 'new' | 'saved') => list.filter(c => (s === 'saved' ? c.status === 'saved' : c.status !== 'saved')).length
+    const bucket = (c: Candidate) => (c.status === 'saved' ? 'saved' : c.status === 'done' ? 'done' : 'new')
+    const shown = list.filter(c => view === 'all' || bucket(c) === view)
+    const count = (s: 'new' | 'saved' | 'done') => list.filter(c => bucket(c) === s).length
     const tag = (k: CandidateKind) => (k === 'skill' ? 'Skill' : k === 'mod' ? 'Mod' : 'Improve')
 
     return (
@@ -136,13 +144,14 @@ export const register: Register = on => {
         <Box flexDirection="row" gap={1}>
           <Button key="f-new" variant={view === 'new' ? 'primary' : undefined} onPress={() => update($, filter, () => 'new' as const)}>New {count('new')}</Button>
           <Button key="f-saved" variant={view === 'saved' ? 'primary' : undefined} onPress={() => update($, filter, () => 'saved' as const)}>Later {count('saved')}</Button>
+          <Button key="f-done" variant={view === 'done' ? 'primary' : undefined} onPress={() => update($, filter, () => 'done' as const)}>Done {count('done')}</Button>
           <Button key="f-all" variant={view === 'all' ? 'primary' : undefined} onPress={() => update($, filter, () => 'all' as const)}>All</Button>
         </Box>
         {shown.length === 0 && <Text dimColor>Nothing here yet. Candidates appear as repeated work or new discoveries come up.</Text>}
         {shown.map(c => (
           <Box key={c.id} flexDirection="column" borderStyle="round" paddingX={1}>
             <Button key={`t-${c.id}`} onPress={() => update($, openId, cur => (cur === c.id ? null : c.id))}>
-              {tag(c.kind)} · {c.title}{c.status === 'building' ? ' (building)' : ''}
+              {tag(c.kind)} · {c.title}{c.status === 'building' ? ' (building)' : c.status === 'done' ? ' ✓' : ''}
             </Button>
             {open === c.id && (
               <Box flexDirection="column" gap={1}>
@@ -172,6 +181,9 @@ export const register: Register = on => {
                   >
                     Discuss
                   </Button>
+                  {c.status !== 'done' ? (
+                    <Button key={`done-${c.id}`} onPress={() => save($, cache.map(x => (x.id === c.id ? { ...x, status: 'done' as const } : x)))}>Done</Button>
+                  ) : null}
                   {c.status !== 'saved' ? (
                     <Button key={`save-${c.id}`} onPress={() => save($, cache.map(x => (x.id === c.id ? { ...x, status: 'saved' as const } : x)))}>Later</Button>
                   ) : (

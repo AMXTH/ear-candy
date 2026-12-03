@@ -1,0 +1,7 @@
+{
+  "name": "session-gauge",
+  "version": "0.1.0",
+  "description": "Shows how full and costly the conversation is, recommends moving to a fresh session when it gets long, and writes the handoff.",
+  "types": "./types/index.d.ts",
+  "license": "MIT"
+}
