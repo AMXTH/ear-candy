@@ -1,14 +1,30 @@
 import { useEffect, useRef, useState } from 'react';
 import './rhythm.css';
 import type { GadgetProps } from '../core/types';
-import { Screen, Pad, Icon } from '../../ui/hw';
+import { Screen, Pad, Icon, Switch } from '../../ui/hw';
+import { getEngine } from '../../audio/engine';
 import { Pick } from '../core/Pick';
 import { alignTaps, type TapAnswer } from './logic';
 
 export function TapGadget({ round, phase, submit, showAnswer, disabled, sounding }: GadgetProps<TapAnswer, number[]>) {
   const [taps, setTaps] = useState<number[]>([]);
   const timer = useRef<ReturnType<typeof setTimeout>>();
-  const { hitsMs } = round.answer;
+  const { hitsMs, bpm } = round.answer;
+  const [metro, setMetro] = useState(round.level <= 3);
+  const ticker = useRef<ReturnType<typeof setInterval>>();
+  const stopTicks = () => { clearInterval(ticker.current); ticker.current = undefined; };
+  // Click along with the pattern and keep the beat going while the learner taps back.
+  useEffect(() => {
+    if (!metro || showAnswer) { stopTicks(); return; }
+    if (sounding === 0 && !ticker.current) {
+      let k = 0;
+      const tick = () => { getEngine().click(getEngine().now() + 0.02, k % 4 === 0); k++; };
+      tick();
+      ticker.current = setInterval(tick, 60000 / bpm);
+      setTimeout(stopTicks, 30000);
+    }
+  }, [sounding, metro, showAnswer, bpm]);
+  useEffect(() => stopTicks, []);
   const span = Math.max(1, hitsMs[hitsMs.length - 1] - hitsMs[0]);
   const pos = (ms: number) => `${6 + (ms / span) * 88}%`;
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -33,6 +49,10 @@ export function TapGadget({ round, phase, submit, showAnswer, disabled, sounding
       <div className="tape" aria-hidden="true">
         {showHits && hitsMs.map((h, i) => <i key={`h${i}`} className="hit" style={{ left: pos(h - hitsMs[0]) }} />)}
         {rel.map((t, i) => <i key={`t${i}`} className={`tap ${errs.length && errs.every((e) => e <= 150) ? 'good' : ''}`} style={{ left: pos(t) }} />)}
+      </div>
+      <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: 8, margin: '-4px 2px 10px' }}>
+        <Icon name="metro" size={16} />
+        <Switch label="Click" on={metro} onToggle={(v) => { setMetro(v); if (!v) stopTicks(); }} />
       </div>
       <Pad label="Tap" tone="red" className="tappad" style={{ width: "100%" }} onPress={tap} disabled={disabled || sounding !== null} glow={sounding !== null ? undefined : taps.length ? 'red' : undefined}>
         <Icon name="tape" size={30} />

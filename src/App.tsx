@@ -3,7 +3,9 @@ import './ui/app.css';
 import './ui/shell.css';
 import './games';
 import './curriculum/lessons';
+import { useEffect } from 'react';
 import { useRoute } from './routes';
+import { useApp } from './state/store';
 import { Gallery } from './ui/Gallery';
 import { Deck } from './ui/Deck';
 import { UnitMap, UnitView } from './ui/UnitMap';
@@ -16,6 +18,11 @@ import { NotationRoute } from './notation/NotationRoute';
 import { NotesTab } from './devnotes/NotesTab';
 
 export default function App() {
+  const surface = useApp((s) => s.settings.surface);
+  useEffect(() => {
+    document.documentElement.dataset.surface = surface;
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content', surface === 'milk' ? '#e7e3dc' : '#27292b');
+  }, [surface]);
   return (
     <>
       <Routes />

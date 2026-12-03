@@ -117,3 +117,15 @@ describe('store', () => {
     expect(b.useApp.getState().settings.reverb).toBe(0.4);
   });
 });
+
+describe('surface setting', () => {
+  beforeEach(() => { localStorage.clear(); vi.resetModules(); });
+  it('defaults to charcoal and remembers milk', async () => {
+    const a = await import('../../src/state/store');
+    expect(a.useApp.getState().settings.surface).toBe('charcoal');
+    a.useApp.getState().setSetting('surface', 'milk');
+    vi.resetModules();
+    const b = await import('../../src/state/store');
+    expect(b.useApp.getState().settings.surface).toBe('milk');
+  });
+});

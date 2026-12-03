@@ -45,6 +45,10 @@ export function Settings() {
             <Switch label="All-black keys" on={st.settings.keyFinish === 'black'} onToggle={(v) => st.setSetting('keyFinish', v ? 'black' : 'ivory')} />
           </div>
           <div className="srow" style={{ marginTop: 14 }}>
+            <span className="lab">Milky table</span>
+            <Switch label="Milky table" on={st.settings.surface === 'milk'} onToggle={(v) => st.setSetting('surface', v ? 'milk' : 'charcoal')} />
+          </div>
+          <div className="srow" style={{ marginTop: 14 }}>
             <span className="lab">Unlock everything</span>
             <Switch label="Unlock everything" on={st.settings.unlockAll} onToggle={(v) => st.setSetting('unlockAll', v)} />
           </div>

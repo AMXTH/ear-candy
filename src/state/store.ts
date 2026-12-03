@@ -4,7 +4,7 @@ import { step, type Skill } from './adaptive';
 import { schedule, type ReviewItem } from './review';
 
 export type LearnMode = 'listen' | 'write' | 'both';
-export type Settings = { reverb: number; keyFinish: 'ivory' | 'black'; ghToken: string; unlockAll: boolean };
+export type Settings = { reverb: number; keyFinish: 'ivory' | 'black'; ghToken: string; unlockAll: boolean; surface: 'charcoal' | 'milk' };
 export type SavedPiece = { id: string; title: string; at: number; score: unknown };
 export type LessonRecord = { best: number; done: boolean };
 
@@ -38,7 +38,7 @@ export const DEFAULTS: AppState = {
   skills: {},
   lessons: {},
   reviews: [],
-  settings: { reverb: 0, keyFinish: 'ivory', ghToken: '', unlockAll: false },
+  settings: { reverb: 0, keyFinish: 'ivory', ghToken: '', unlockAll: false, surface: 'charcoal' },
   pieces: [],
   streak: { days: 0, last: '' },
 };
