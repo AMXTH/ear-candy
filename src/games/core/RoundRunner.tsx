@@ -13,6 +13,8 @@ import { playEvents } from './play';
 import { promptSegments } from './prompt';
 import { ReviewPanel } from './ReviewPanel';
 import { useProbe } from '../../devnotes/probe';
+import { HelpButton, RateButton } from '../../ui/WidgetTools';
+import { gameHelp } from '../../ui/help';
 
 export type RunResult = { accuracy: number; score: number; run: RunState };
 
@@ -135,11 +137,13 @@ export function RoundRunner({ items, lives, demo, lessonId, onDone, onExit }: Pr
     <div className="rr">
       <div className="rr-strip">
         <button className="ghost" aria-label="Exit" onClick={() => { getEngine().stopAll(); onExit(); }}><Icon name="x" /></button>
+        <HelpButton name={def.name} help={gameHelp(def.id)} />
         <div className="rr-chip"><span className="lcd">{run.score}</span></div>
         {run.multiplier > 1 && <div className="rr-chip mult"><span className="lcd">×{run.multiplier}</span></div>}
         {run.lives !== null && (
           <div className="rr-chip" aria-label={`${run.lives} lives`}>{Array.from({ length: lives ?? 3 }, (_, i) => <Led key={i} on={i < (run.lives ?? 0)} color="red" />)}</div>
         )}
+        <RateButton gadget={def.id} name={def.name} />
         <div className="rr-dots" aria-hidden="true">
           {Array.from({ length: run.total }, (_, i) => {
             const h = run.history[i];

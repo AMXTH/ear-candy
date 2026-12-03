@@ -28,9 +28,30 @@ async function gh<T = unknown>(path: string, method: string, token: string, body
   return (await res.json()) as T;
 }
 
-export async function sendNote(n: Note, token: string, fetchImpl: typeof fetch = fetch): Promise<{ issue: number }> {
+/** Commits a screenshot into dev-notes/ (needs the token's Contents permission) and returns a link to it. */
+export async function uploadImage(name: string, dataUrl: string, token: string, fetchImpl: typeof fetch = fetch): Promise<string> {
+  const content = dataUrl.replace(/^data:[^,]*,/, '');
+  const data = await gh<{ content: { download_url: string } }>(`/contents/dev-notes/${name}.jpg`, 'PUT', token, { message: `Dev note screenshot ${name}`, content }, fetchImpl);
+  return data.content.download_url;
+}
+
+export async function sendNote(n: Note, token: string, fetchImpl: typeof fetch = fetch, onLinks?: (links: string[]) => void): Promise<{ issue: number }> {
   const labels = ['dev-note', n.tag, ...(n.priority ? ['high-priority'] : [])];
-  const data = await gh<{ number: number }>('/issues', 'POST', token, { title: titleOf(n), body: issueBody(n), labels }, fetchImpl);
+  let links = n.imageLinks ?? [];
+  let imageNote = '';
+  if (n.images?.length) {
+    try {
+      links = [];
+      for (let i = 0; i < n.images.length; i++) links.push(await uploadImage(`${n.id}-${i + 1}`, n.images[i], token, fetchImpl));
+      onLinks?.(links);
+    } catch {
+      links = [];
+      imageNote = `\n\n_${n.images.length} screenshot(s) could not be uploaded: the token needs the Contents permission (read and write)._`;
+    }
+  }
+  const pics = links.map((u, i) => `![screenshot ${i + 1}](${u})`).join('\n');
+  const body = issueBody(n) + (pics ? `\n\n${pics}` : '') + imageNote;
+  const data = await gh<{ number: number }>('/issues', 'POST', token, { title: titleOf(n), body, labels }, fetchImpl);
   return { issue: data.number };
 }
 
@@ -61,7 +82,7 @@ export async function sendRating(r: Rating, gadgetName: string, token: string, f
   return { issue: data.number };
 }
 
-export async function sendQueued(notes: Note[], token: string, mark: (id: string, issue: number) => void, fetchImpl: typeof fetch = fetch): Promise<{ sent: number; failed?: string }> {
+export async function sendQueued(notes: Note[], token: string, mark: (id: string, issue: number) => void, fetchImpl: typeof fetch = fetch, onLinks?: (id: string, links: string[]) => void): Promise<{ sent: number; failed?: string }> {
   let sent = 0;
   for (const n of notes.filter((x) => !x.sent || needsUpdate(x)).sort((a, b) => a.at - b.at)) {
     try {
@@ -69,7 +90,7 @@ export async function sendQueued(notes: Note[], token: string, mark: (id: string
         await updateNoteIssue(n, token, fetchImpl);
         mark(n.id, n.sent.issue);
       } else {
-        const r = await sendNote(n, token, fetchImpl);
+        const r = await sendNote(n, token, fetchImpl, (links) => onLinks?.(n.id, links));
         mark(n.id, r.issue);
       }
       sent++;

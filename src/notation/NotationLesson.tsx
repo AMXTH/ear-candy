@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { Lesson } from '../curriculum/units';
 import { NOTATION, type Task } from './exercises';
 import { ExerciseView } from './ExerciseView';
@@ -7,6 +7,8 @@ import type { Judgement } from '../games/core/types';
 import { Body, Pad, Icon, Led } from '../ui/hw';
 import { useApp } from '../state/store';
 import { useProbe } from '../devnotes/probe';
+import { HelpButton, RateButton } from '../ui/WidgetTools';
+import { exerciseHelp } from '../ui/help';
 import '../games/core/runner.css';
 
 type Item = { id: string; task: Task; key: string };
@@ -31,7 +33,9 @@ export function NotationLesson({ lesson, onDone, onExit }: { lesson: Lesson; onD
   const setProbe = useProbe((s) => s.set);
   const cur = items[i];
   const res = results[i];
-  if (cur) setTimeout(() => setProbe({ exercise: cur.id, lesson: lesson.id, phase: res ? 'review' : 'scored' }), 0);
+  useEffect(() => {
+    if (cur) setProbe({ exercise: cur.id, lesson: lesson.id, phase: res ? 'review' : 'scored' });
+  }, [cur?.key, res, lesson.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!cur) {
     const acc = results.length ? results.reduce((a, r) => a + (r.correct ? Math.max(0.75, r.score) : r.score * 0.5), 0) / results.length : 0;
@@ -55,6 +59,8 @@ export function NotationLesson({ lesson, onDone, onExit }: { lesson: Lesson; onD
       <div className="rr" style={{ maxWidth: 560 }}>
         <div className="rr-strip">
           <button className="ghost" aria-label="Exit" onClick={onExit}><Icon name="x" /></button>
+          <HelpButton name={NOTATION[cur.id].name} help={exerciseHelp(cur.id, cur.task)} />
+          <RateButton gadget={`n:${cur.id}`} name={NOTATION[cur.id].name} />
           <div className="rr-dots">{items.map((_, k) => <i key={k} className={results[k] ? (results[k].correct ? 'done' : 'miss') : k === i ? 'now' : ''} />)}</div>
         </div>
         <ExerciseView

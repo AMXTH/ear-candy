@@ -29,3 +29,16 @@
 .nt-leds button.on.mid { background: radial-gradient(circle at 40% 35%, #f0fff2, #6fd68a 60%); box-shadow: 0 0 10px 2px rgba(111,214,138,.55); }
 .nt-bar { height: 6px; border-radius: 3px; background: rgba(255,255,255,.1); overflow: hidden; }
 .nt-bar i { display: block; height: 100%; background: var(--ec-amber); }
+.nt-h { font: 700 20px var(--ec-display); font-stretch: 85%; }
+.nt-item.rv { box-shadow: inset 3px 0 0 #9fd8ff, inset 0 1px 0 rgba(255,255,255,.05); }
+.nt-round { font: 600 11px var(--ec-font); color: #9fd8ff; }
+.nt-folder { display: flex; align-items: center; gap: 8px; width: 100%; padding: 10px 12px; border: 0; border-radius: 12px; cursor: pointer; color: var(--ec-mute); font: 600 14px var(--ec-font);
+  background: rgba(0,0,0,.18); box-shadow: inset 0 1px 0 rgba(255,255,255,.04); }
+.nt-folder span { margin-left: auto; }
+.nt-archive { opacity: .8; }
+.nt-thumbs { display: flex; gap: 8px; flex-wrap: wrap; }
+.nt-thumb { position: relative; width: 64px; height: 64px; border-radius: 10px; overflow: hidden; border: 0; padding: 0; background: #000; box-shadow: 0 2px 6px rgba(0,0,0,.5); }
+.nt-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.nt-thumb .ico { position: absolute; top: 3px; right: 3px; color: #fff; background: rgba(0,0,0,.6); border-radius: 50%; padding: 1px; }
+.nt-markup { position: fixed; inset: 0; z-index: 70; background: rgba(6,10,12,.92); display: flex; flex-direction: column; gap: 12px; padding: max(16px, env(safe-area-inset-top)) 16px 16px; }
+.nt-markup canvas { display: block; margin: 0 auto; max-width: 100%; max-height: calc(100dvh - 120px); border-radius: 12px; background: #000; }

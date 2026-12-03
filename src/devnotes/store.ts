@@ -13,6 +13,10 @@ export type Note = {
   updatedAt?: number;
   /** Follow-up on a reviewed edit (issue number). */
   re?: number;
+  /** Marked-up screenshots (JPEG data URLs) until sent; then their links on GitHub. */
+  images?: string[];
+  imageLinks?: string[];
+  archived?: boolean;
 };
 
 type NotesState = {
@@ -21,13 +25,25 @@ type NotesState = {
   markSent(id: string, issue: number): void;
   remove(id: string): void;
   edit(id: string, patch: Partial<Pick<Note, 'text' | 'tag' | 'priority'>>): void;
+  archive(id: string, archived: boolean): void;
+  setImageLinks(id: string, links: string[]): void;
 };
 
 const storage = createJSONStorage(() => {
   try {
     localStorage.setItem('ec.probe', '1');
     localStorage.removeItem('ec.probe');
-    return localStorage;
+    return {
+      getItem: (k: string) => localStorage.getItem(k),
+      setItem: (k: string, v: string) => {
+        try {
+          localStorage.setItem(k, v);
+        } catch {
+          /* storage full: keep working from memory */
+        }
+      },
+      removeItem: (k: string) => localStorage.removeItem(k),
+    };
   } catch {
     const m = new Map<string, string>();
     return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => void m.set(k, v), removeItem: (k: string) => void m.delete(k) };
@@ -40,6 +56,9 @@ export const useNotes = create<NotesState>()(
       notes: [],
       add: (n) => set((s) => ({ notes: [n, ...s.notes].slice(0, 500) })),
       markSent: (id, issue) => set((s) => ({ notes: s.notes.map((n) => (n.id === id ? { ...n, sent: { issue, at: Date.now() } } : n)) })),
+      archive: (id, archived) => set((s) => ({ notes: s.notes.map((n) => (n.id === id ? { ...n, archived } : n)) })),
+      // Once uploaded, keep only the links so the device doesn't fill up with images.
+      setImageLinks: (id, links) => set((s) => ({ notes: s.notes.map((n) => (n.id === id ? { ...n, imageLinks: links, images: undefined } : n)) })),
       edit: (id, patch) => set((s) => ({ notes: s.notes.map((n) => (n.id === id ? { ...n, ...patch, updatedAt: Date.now() } : n)) })),
       remove: (id) => set((s) => ({ notes: s.notes.filter((n) => n.id !== id) })),
     }),
