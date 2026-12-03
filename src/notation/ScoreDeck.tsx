@@ -6,7 +6,7 @@ import { StaffView } from './render';
 import { DotsView } from './DotsView';
 import { Keypad, MiniKeys } from './Keypad';
 import { Transport } from './Transport';
-import { applyKey, initEditor, insertPitch, type EditorState, type KeyId } from './keypad';
+import { applyKey, initEditor, insertPitch, keySound, type EditorState, type KeyId } from './keypad';
 import type { Diff, Score } from './model';
 import { getEngine } from '../audio/engine';
 
@@ -84,7 +84,12 @@ export function ScoreDeck({ score, onChange, keys = [], editable, target, marks,
           <KeyGlyph k={ed.dur} />
         </Pad>
       )}
-      {editable && keys.length > 0 && <Keypad keys={keys} dur={ed.dur} chord={ed.chord} onKey={(k) => update(applyKey(ed, k))} />}
+      {editable && keys.length > 0 && <Keypad keys={keys} dur={ed.dur} chord={ed.chord} onKey={(k) => {
+        const next = applyKey(ed, k);
+        const ev = keySound(k, ed, next, rhythmPitch);
+        if (ev.length) getEngine().play(ev, { dry: true, exclusive: true });
+        update(next);
+      }} />}
     </Body>
   );
 }

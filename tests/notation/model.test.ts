@@ -105,3 +105,25 @@ describe('keypad editor', () => {
     expect(KEYS_BY_UNIT[6]).toContain('chord');
   });
 });
+
+import { keySound } from '../../src/notation/keypad';
+describe('keypad sounds', () => {
+  const start = initEditor(score([]));
+  it('a note-length key plays a note that long', () => {
+    const after = applyKey(start, 'h');
+    const ev = keySound('h', start, after, 71);
+    expect(ev).toHaveLength(1);
+    expect(ev[0].midi).toBe(71);
+    expect(ev[0].dur).toBeGreaterThan(keySound('q', start, applyKey(start, 'q'), 71)[0].dur);
+  });
+  it('a letter plays the note it entered, a sharp the raised note', () => {
+    const a = applyKey(start, 'C');
+    expect(keySound('C', start, a).map((e) => e.midi)).toEqual([60]);
+    const b = applyKey(a, 'sharp');
+    expect(keySound('sharp', a, b).map((e) => e.midi)).toEqual([61]);
+  });
+  it('rests and navigation are silent', () => {
+    expect(keySound('rest', start, applyKey(start, 'rest'), 71)).toEqual([]);
+    expect(keySound('left', start, applyKey(start, 'left'))).toEqual([]);
+  });
+});

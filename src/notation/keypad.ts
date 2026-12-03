@@ -98,3 +98,23 @@ const U6: KeyId[] = [...U5, 'chord'];
 const U7: KeyId[] = [...U6, 'tie'];
 
 export const KEYS_BY_UNIT: Record<number, KeyId[]> = { 1: U1, 2: U1, 3: U3, 4: U4, 5: U5, 6: U6, 7: U7, 8: U7, 9: U7, 10: U7, 11: U7, 12: U7, 13: U7 };
+
+const SILENT: KeyId[] = ['rest', 'left', 'right', 'del', 'undo', 'chord', 'tie'];
+
+/** What a key press sounds like: a length key plays a note that long, pitch keys play the note they made. */
+export function keySound(k: KeyId, before: EditorState, after: EditorState, rhythmPitch?: number): { midi: number; time: number; dur: number; vel: number }[] {
+  if (SILENT.includes(k)) return [];
+  const sec = (beatsLen: number) => Math.min(2.4, beatsLen * 0.5);
+  if ((DURS as string[]).includes(k)) {
+    const last = after.score.items[after.cursor - 1];
+    const pitch = rhythmPitch ?? last?.pitches[last.pitches.length - 1] ?? 71;
+    const b = { w: 4, h: 2, q: 1, '8': 0.5, '16': 0.25 }[k as Dur];
+    return [{ midi: pitch, time: 0, dur: sec(b), vel: 0.6 }];
+  }
+  const item = after.score.items[after.cursor - 1];
+  if (!item || !item.pitches.length) return [];
+  if (k === 'dot') return [{ midi: item.pitches[item.pitches.length - 1], time: 0, dur: sec(item.dots ? 1.5 : 1), vel: 0.6 }];
+  const changed = item.pitches.filter((p, i) => before.score.items[after.cursor - 1]?.pitches[i] !== p || before.score.items.length !== after.score.items.length);
+  const ps = changed.length ? changed : [item.pitches[item.pitches.length - 1]];
+  return ps.map((p) => ({ midi: p, time: 0, dur: 0.6, vel: 0.6 }));
+}
