@@ -13,3 +13,4 @@ import './changes';
 import './rebuild';
 import './crate';
 import './tune';
+import './names';

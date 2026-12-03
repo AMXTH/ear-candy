@@ -102,7 +102,7 @@ export function createEngine(deps: EngineDeps): AudioEngine {
     return null;
   }
 
-  type Voice = { src: AudioBufferSourceNode; gain: GainNode; root: Midi; midi: Midi };
+  type Voice = { src: AudioBufferSourceNode; gain: GainNode; root: Midi; midi: Midi; rel?: { src: AudioBufferSourceNode; gain: GainNode } };
   const rate = (midi: Midi, root: Midi, cents: number) => 2 ** ((midi - root + cents / 100) / 12);
 
   function voice(midi: Midi, vel: number, start: number, dur: number | null, cents: number, dry: boolean): Voice | null {
@@ -125,14 +125,15 @@ export function createEngine(deps: EngineDeps): AudioEngine {
       src.stop(end + RELEASE + 0.02);
       const rel = releases.get(midi);
       if (rel) {
+        // The damper thump: a touch of realism, kept very quiet (it reads as "pedal noise" on headphones).
         const r = ctx.createBufferSource();
         r.buffer = rel;
         const rg = ctx.createGain();
-        rg.gain.value = 0.25 * level;
+        rg.gain.value = 0.06 * level;
         r.connect(rg);
         rg.connect(master);
-        if (!dry) rg.connect(send);
         r.start(end);
+        return { src, gain, root: hit.root, midi, rel: { src: r, gain: rg } };
       }
     }
     return { src, gain, root: hit.root, midi };
@@ -164,6 +165,14 @@ export function createEngine(deps: EngineDeps): AudioEngine {
             v.src.stop(t + 0.06);
           } catch {
             /* already stopped */
+          }
+          if (v.rel) {
+            try {
+              v.rel.gain.gain.value = 0;
+              v.rel.src.stop(t);
+            } catch {
+              /* already stopped */
+            }
           }
         }
         active.delete(handle);

@@ -1,5 +1,25 @@
 import { useState, type CSSProperties, type ReactNode } from 'react';
 
+/**
+ * Pads act on pointerdown. If that swaps the screen, the browser still sends the
+ * tap's click to whatever is now under the finger. Swallow that one ghost click.
+ */
+let guardUntil = 0;
+let guardEl: Element | null = null;
+if (typeof document !== 'undefined') {
+  document.addEventListener(
+    'click',
+    (e) => {
+      if (e.detail > 0 && performance.now() < guardUntil && !(guardEl && guardEl.isConnected && guardEl.contains(e.target as Node))) {
+        e.preventDefault();
+        e.stopPropagation();
+        guardUntil = 0;
+      }
+    },
+    true,
+  );
+}
+
 export type PadTone = 'cream' | 'grey' | 'red' | 'black' | 'amber';
 export type Glow = 'amber' | 'red' | 'white' | 'good' | 'bad' | null | undefined;
 
@@ -28,6 +48,8 @@ export function Pad({ label, onPress, tone = 'cream', glow, disabled, className 
       style={style}
       onPointerDown={(e) => {
         if (disabled) return;
+        guardUntil = performance.now() + 380;
+        guardEl = e.currentTarget;
         setDown(true);
         try {
           (e.currentTarget as HTMLElement).releasePointerCapture?.(e.pointerId);

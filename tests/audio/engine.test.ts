@@ -125,4 +125,26 @@ describe('engine', () => {
     expect(src.playbackRate.value).toBeCloseTo(2 ** (-1 / 12), 4);
     s.stop();
   });
+
+  it('stop() also silences scheduled key-release samples', async () => {
+    const { ctx, engine } = setup();
+    await engine.ready;
+    await engine.allLoaded;
+    const h = engine.play([ev(60), { midi: 64, time: 1, dur: 0.5, vel: 0.6 }]);
+    await flush();
+    const started = ctx.sources.filter((s) => s.started !== null);
+    expect(started.length).toBeGreaterThan(2); // notes plus release samples
+    h.stop();
+    started.forEach((s) => expect(s.stopped).not.toBeNull());
+  });
+
+  it('key-release samples are quiet', async () => {
+    const { ctx, engine } = setup();
+    await engine.ready;
+    await engine.allLoaded;
+    engine.play([ev(60, 1)]);
+    await flush();
+    const rel = ctx.sources.filter((s) => s.started !== null)[1] as unknown as { connections: { kind: string; gain: { value: number } }[] };
+    expect(rel.connections[0].gain.value).toBeLessThanOrEqual(0.08);
+  });
 });

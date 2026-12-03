@@ -21,10 +21,11 @@ type Props = {
   piano?: boolean;
   /** Tap the staff to place a note at that line/space. */
   placeOnStaff?: boolean;
-  /** Dots mode: which slot the tap places into. */
-  dotsEdit?: number | null;
+  /** Dots mode: slots at or after this index can be placed and dragged. */
+  dotsEditFrom?: number | null;
   dotSlots?: number;
   onDotPlace?: (index: number, midi: number) => void;
+  onDotRelease?: (index: number, midi: number) => void;
   transport?: boolean;
   resetKey?: string;
   highlight?: number | null;
@@ -33,7 +34,7 @@ type Props = {
   rhythmPitch?: number;
 };
 
-export function ScoreDeck({ score, onChange, keys = [], editable, target, marks, good, piano, placeOnStaff, dotsEdit, dotSlots, onDotPlace, transport = true, resetKey, highlight, onNoteTap, rhythmPitch }: Props) {
+export function ScoreDeck({ score, onChange, keys = [], editable, target, marks, good, piano, placeOnStaff, dotsEditFrom, dotSlots, onDotPlace, onDotRelease, transport = true, resetKey, highlight, onNoteTap, rhythmPitch }: Props) {
   const [ed, setEd] = useState<EditorState>(() => initEditor(score));
   const [head, setHead] = useState<number | null>(null);
   useEffect(() => setEd(initEditor(score)), [resetKey]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -47,7 +48,7 @@ export function ScoreDeck({ score, onChange, keys = [], editable, target, marks,
     <Body finish="graphite" className="sdeck" style={{ width: '100%' }}>
       <Screen className="screen">
         {cur.clef === 'dots' ? (
-          <DotsView score={cur} highlight={head ?? highlight} slots={dotSlots} editIndex={dotsEdit} onPlace={onDotPlace} good={good} marks={marks?.map((m) => m.index)} />
+          <DotsView score={cur} highlight={head ?? highlight} slots={dotSlots} editableFrom={dotsEditFrom} onPlace={onDotPlace} onRelease={onDotRelease} good={good} marks={marks?.map((m) => m.index)} />
         ) : (
           <StaffView
             score={cur}

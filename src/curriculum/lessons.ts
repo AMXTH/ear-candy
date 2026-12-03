@@ -28,12 +28,17 @@ addLessons(3, [
 ]);
 
 // Unit 4 · Steps, skips, names
+// Sounds meet their names before any game asks for them.
+addLessons(4, [
+  L('u4-n1', 'Meet the notes', [g('name-pads', [1, 2], 8, { guided: 3 })]),
+  L('u4-n2', 'Name that note', [g('name-pads', [2, 5], 10)]),
+], 0);
 addLessons(4, [
   L('u4-l1', 'Step or skip', [g('ladder', [1, 3], 8, { guided: 2 })]),
   L('u4-l2', 'Fill the Gap', [g('fill-gap', [1, 3], 8, { guided: 1 })]),
   L('u4-l3', 'Wider', [g('ladder', [3, 6], 8)]),
   L('u4-l4', 'Interval Pairs', [g('interval-pairs', [1, 5], 2), g('fill-gap', [3, 6], 4)]),
-  L('u4-l5', 'Names on the rungs', [g('ladder', [5, 8], 6), g('fill-gap', [5, 8], 4)]),
+  L('u4-l5', 'Names on the rungs', [g('ladder', [5, 8], 6), g('fill-gap', [5, 8], 4), g('name-pads', [5, 8], 4)]),
 ]);
 
 // Unit 5 · Sharps and flats
@@ -120,7 +125,7 @@ const N = (unit: number, rows: [string, string, [string, number, number][]][]) =
 N(1, [['u1-w1', 'Dots: up or down', [['dots-height', 1, 6]]], ['u1-w2', 'Dot shapes', [['dots-play', 1, 5]]], ['u1-w3', 'Closer dots', [['dots-height', 3, 5], ['dots-play', 3, 3]]]]);
 N(2, [['u2-w1', 'On the staff', [['place-three', 1, 5]]], ['u2-w2', 'Follow along', [['follow-along', 1, 5]]], ['u2-w3', 'Fix one', [['fix-one', 1, 5]]]]);
 N(3, [['u3-w1', 'Notes and rests', [['rhythm-write', 1, 5]]], ['u3-w2', 'Meters', [['count-meter', 1, 6], ['rhythm-write', 2, 3]]], ['u3-w3', 'Two bars', [['rhythm-write', 3, 4]]]]);
-N(4, [['u4-w1', 'Name it', [['name-notes', 1, 8]]], ['u4-w2', 'Staff to keys', [['staff-to-keys', 1, 8]]], ['u4-w3', 'Bass clef', [['name-notes', 3, 8]]], ['u4-w4', 'Write from the first', [['write-from-first', 1, 4]]]]);
+N(4, [['u4-w1', 'Name it', [['name-notes', 1, 8]]], ['u4-w2', 'Staff to keys', [['staff-to-keys', 1, 8]]], ['u4-w3', 'Bass clef', [['name-notes', 3, 6], ['staff-to-keys', 3, 4]]], ['u4-w4', 'Write from the first', [['write-from-first', 1, 4]]]]);
 N(5, [['u5-w1', 'Accidentals', [['accidentals', 1, 5]]], ['u5-w2', 'Two names, one key', [['enharmonic', 1, 6]]], ['u5-w3', 'Altered lines', [['accidentals', 2, 4], ['write-from-first', 2, 2]]]]);
 N(6, [['u6-w1', 'Two at once', [['stack-two', 1, 5]]], ['u6-w2', 'Three at once', [['stack-three', 1, 5]]], ['u6-w3', 'Top of the stack', [['inspect-stack', 1, 6]]]]);
 N(7, [['u7-w1', 'Build major', [['build-major', 1, 5]]], ['u7-w2', 'Major to minor', [['lower-third', 1, 5]]], ['u7-w3', 'Repair', [['repair-chord', 1, 5]]]]);

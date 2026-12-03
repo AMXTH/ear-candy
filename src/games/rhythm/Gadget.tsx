@@ -49,7 +49,7 @@ export function PendulumGadget({ round, submit, showAnswer, disabled, sounding, 
   return (
     <div>
       <Screen className="pend">
-        <div className={`arm ${sounding !== null || showAnswer ? 'swing' : ''}`} style={{ ['--beat' as string]: `${showAnswer ? (round.answer === 6 ? 3 : round.answer) * (60 / bpm) : beat}s` }} />
+        <div className={`arm ${sounding !== null ? 'swing' : ''}`} style={{ ['--beat' as string]: `${beat}s` }} />
         <div className="pivot" />
       </Screen>
       <div className="lamps" style={{ gridTemplateColumns: `repeat(${options.length}, 1fr)` }}>

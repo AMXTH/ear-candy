@@ -36,6 +36,7 @@ export function ExerciseView({ def, task, taskKey, onJudged, result }: Props) {
     onJudged(j, resp);
   };
 
+  const tryFirst = !!task.audition || !!task.optionPlays;
   const marks = result && task.mode === 'write' && task.target && !task.freeform ? diff(task.target, user) : [];
   const showScore = result && task.mode === 'write' && !task.freeform ? task.target! : user;
   const ready = task.mode === 'dots' ? editIndex === null : task.mode === 'pick-note' ? sel !== null : task.mode === 'write' ? user.items.length > 0 : false;
@@ -59,11 +60,9 @@ export function ExerciseView({ def, task, taskKey, onJudged, result }: Props) {
         <ScoreDeck
           score={user}
           dotSlots={task.slots}
-          dotsEdit={result ? null : editIndex}
-          onDotPlace={(i, m) => {
-            getEngine().play([{ midi: m, time: 0, dur: 0.6, vel: 0.6 }], { dry: true, exclusive: false });
-            setUser((u) => ({ ...u, items: u.items.map((x, k) => (k === i ? { ...x, pitches: [m] } : x)) }));
-          }}
+          dotsEditFrom={result ? null : task.editFrom ?? 1}
+          onDotPlace={(i, m) => setUser((u) => ({ ...u, items: u.items.map((x, k) => (k === i ? { ...x, pitches: [m] } : x)) }))}
+          onDotRelease={(_, m) => getEngine().play([{ midi: m, time: 0, dur: 0.6, vel: 0.6 }], { dry: true, exclusive: true })}
           good={result?.correct}
           transport
         />
@@ -94,7 +93,15 @@ export function ExerciseView({ def, task, taskKey, onJudged, result }: Props) {
         <>
           {task.showTarget !== false ? <ScoreDeck score={task.show} transport={!task.optionPlays} /> : <Screen style={{ height: 80, display: 'grid', placeItems: 'center' }}><span className="lcd" style={{ fontSize: 30 }}>?</span></Screen>}
           {task.options?.[0] === 'keys' ? (
-            <MiniKeys lit={result ? (task.solution as number) : null} onKey={(p) => { getEngine().play([{ midi: 60 + p, time: 0, dur: 0.6, vel: 0.6 }], { dry: true, exclusive: false }); check(p); }} />
+            <MiniKeys
+              lit={result ? (task.solution as number) : task.audition ? sel : null}
+              onKey={(p) => {
+                getEngine().play([{ midi: 60 + p, time: 0, dur: 0.6, vel: 0.6 }], { dry: true, exclusive: true });
+                if (result) return;
+                if (task.audition) setSel(p);
+                else check(p);
+              }}
+            />
           ) : (
             <div style={{ display: 'grid', gridTemplateColumns: `repeat(${Math.min(task.options?.length ?? 1, 7)}, minmax(0,1fr))`, gap: 8 }}>
               {task.options?.map((o, i) => (
@@ -103,12 +110,14 @@ export function ExerciseView({ def, task, taskKey, onJudged, result }: Props) {
                   label={o}
                   tone="cream"
                   style={{ height: 60, minWidth: 0, font: '400 22px var(--ec-display)' }}
-                  glow={result ? (i === task.solution ? 'good' : i === sel ? 'bad' : undefined) : undefined}
+                  glow={result ? (i === task.solution ? 'good' : i === sel ? 'bad' : undefined) : tryFirst && sel === i ? 'amber' : undefined}
+                  pressed={tryFirst && sel === i && !result}
                   onPress={() => {
                     if (task.optionPlays) hear(task.optionPlays[i]);
-                    if (task.optionPlays && sel !== i) { setSel(i); return; }
+                    else if (task.audition && task.optionPitches) getEngine().play([{ midi: task.optionPitches[i], time: 0, dur: 0.7, vel: 0.6 }], { dry: true, exclusive: true });
+                    if (result) return;
                     setSel(i);
-                    check(i);
+                    if (!tryFirst) check(i);
                   }}
                 >
                   {o}
@@ -116,7 +125,7 @@ export function ExerciseView({ def, task, taskKey, onJudged, result }: Props) {
               ))}
             </div>
           )}
-          {task.optionPlays && !result && <Pad label="Lock in" tone="red" style={{ height: 52 }} disabled={sel === null} onPress={() => sel !== null && check(sel)}><Icon name="check" /></Pad>}
+          {tryFirst && !result && <Pad label="Lock in" tone="red" style={{ height: 52 }} disabled={sel === null} onPress={() => sel !== null && check(sel)}><Icon name="check" /></Pad>}
         </>
       )}
     </div>

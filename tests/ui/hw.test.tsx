@@ -59,3 +59,25 @@ describe('Knob with detents', () => {
     expect(onChange).toHaveBeenCalledWith(2);
   });
 });
+
+import { useState } from 'react';
+describe('ghost clicks', () => {
+  it('a pad press that swaps the screen does not click what appears under the finger', () => {
+    const opened = vi.fn();
+    function Flow() {
+      const [page, setPage] = useState<'a' | 'b'>('a');
+      return page === 'a' ? <Pad label="Done" onPress={() => setPage('b')} /> : <button onClick={opened}>Lesson</button>;
+    }
+    const { getByRole } = render(<Flow />);
+    fireEvent.pointerDown(getByRole('button', { name: 'Done' }));
+    fireEvent.click(getByRole('button', { name: 'Lesson' }), { detail: 1 });
+    expect(opened).not.toHaveBeenCalled();
+  });
+  it('a later, separate tap still works', async () => {
+    const opened = vi.fn();
+    render(<button onClick={opened}>Lesson</button>);
+    await new Promise((r) => setTimeout(r, 450));
+    fireEvent.click(document.querySelector('button')!, { detail: 1 });
+    expect(opened).toHaveBeenCalled();
+  });
+});

@@ -4,7 +4,7 @@ import type { Dur } from '../music/rhythm';
 import { degreeNote, diatonicTriad, spellingFor, scaleNotes } from '../music/scale';
 import { buildChord, qualityOf, rootOf, type Quality } from '../music/chord';
 import { contourOf } from '../music/contour';
-import { pc, pcName, noteName } from '../music/pitch';
+import { pc, pcName, noteName, parseNote } from '../music/pitch';
 import { diff, fillsMeter, itemBeats, barBeats, keyName, type NItem, type Score, type Clef } from './model';
 import { KEYS_BY_UNIT, type KeyId } from './keypad';
 
@@ -16,6 +16,10 @@ export type Task = {
   target?: Score;
   solution: Score | number;
   options?: string[];
+  /** name mode: early levels let the learner hear each choice before locking in */
+  audition?: boolean;
+  /** name mode: the pitch each option sounds when auditioned */
+  optionPitches?: number[];
   /** name mode: each option plays its own score */
   optionPlays?: Score[];
   keys: KeyId[];
@@ -220,7 +224,8 @@ add({
     const pool = clef === 'treble' ? scaleNotes(60, 'major', level >= 2 ? 15 : 8) : scaleNotes(43, 'major', 10);
     const m = rng.pick(pool);
     const show = sc([it(m, 'w', { staff: clef === 'bass' ? 'bass' : 'treble' })], { clef, meter: [4, 4] });
-    return { mode: 'name', play: show, show, solution: letterOptions.indexOf(noteName(m)[0]), options: letterOptions, keys: [], showTarget: true };
+    const oct = Math.floor(m / 12) - 1;
+    return { mode: 'name', play: show, show, solution: letterOptions.indexOf(noteName(m)[0]), options: letterOptions, keys: [], showTarget: true, audition: level <= 2, optionPitches: letterOptions.map((l) => parseNote(`${l}${oct}`)) };
   },
   check(t, r) {
     const c = r === t.solution;
@@ -232,7 +237,7 @@ add({
   generate(level, rng) {
     const m = rng.pick(scaleNotes(60, 'major', 8));
     const show = sc([it(m, 'w')]);
-    return { mode: 'name', play: show, show, solution: pc(m), options: ['keys'], keys: [], showTarget: true };
+    return { mode: 'name', play: show, show, solution: pc(m), options: ['keys'], keys: [], showTarget: true, audition: level <= 2 };
   },
   check(t, r) {
     const c = r === t.solution;
@@ -307,7 +312,7 @@ add({
   generate(level, rng) {
     const notes = diatonicTriad(60, 'major', rng.pick([1, 2, 4, 5, 6])).notes;
     const show = sc([it(notes, 'w')]);
-    return { mode: 'name', play: show, show, solution: letterOptions.indexOf(noteName(notes[2])[0]), options: letterOptions, keys: [], showTarget: true };
+    return { mode: 'name', play: show, show, solution: letterOptions.indexOf(noteName(notes[2])[0]), options: letterOptions, keys: [], showTarget: true, audition: level <= 2, optionPitches: letterOptions.map((l) => parseNote(`${l}5`)) };
   },
   check(t, r) {
     const c = r === t.solution;

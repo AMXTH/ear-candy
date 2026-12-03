@@ -98,6 +98,7 @@ export function RoundRunner({ items, lives, demo, lessonId, onDone, onExit }: Pr
       dispatch({ type: 'judged', j, round });
       if (run.phase === 'scored') recordAnswer(def.id, round.level, round.seed, j.correct, def.maxLevel);
       const engine = getEngine();
+      engine.stopAll(); // answering ends the prompt at once
       engine.play(cueEvents(j.correct ? 'good' : 'bad'), { dry: true, exclusive: false });
     },
     [round, def, result, run.phase, recordAnswer],
@@ -169,7 +170,11 @@ export function RoundRunner({ items, lives, demo, lessonId, onDone, onExit }: Pr
 
       <div className="rr-controls">
         <Pad label="Hear again" tone="grey" disabled={def.replay === false} onPress={() => void playRound()} glow={busy ? 'white' : undefined}><Icon name="replay" size={24} /></Pad>
-        <Pad label="Show keys" tone="black" disabled={!showAnswer} onPress={() => setRoll(true)}><Icon name="keys" size={24} /></Pad>
+        {showAnswer ? (
+          <Pad label="Show keys" tone="black" onPress={() => setRoll(true)}><Icon name="keys" size={24} /></Pad>
+        ) : (
+          <span aria-hidden="true" />
+        )}
         <Pad label="Next" tone="red" disabled={!showAnswer} onPress={next}><Icon name="next" size={26} /></Pad>
       </div>
       <PianoRoll events={round.reveal} open={roll} onClose={() => setRoll(false)} />

@@ -28,9 +28,11 @@ export const UNITS: Unit[] = [
 ];
 
 /** Lessons are added per unit as games and exercises land. */
-export function addLessons(unit: number, lessons: Lesson[]): void {
+export function addLessons(unit: number, lessons: Lesson[], at?: number): void {
   const u = UNITS[unit - 1];
-  for (const l of lessons) if (!u.lessons.some((x) => x.id === l.id)) u.lessons.push(l);
+  const fresh = lessons.filter((l) => !u.lessons.some((x) => x.id === l.id));
+  if (at === undefined) u.lessons.push(...fresh);
+  else u.lessons.splice(at, 0, ...fresh);
 }
 
 export { L, W };
