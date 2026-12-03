@@ -4,7 +4,8 @@ import { makeImpulse } from './reverb';
 
 export type NoteEvent = { midi: Midi; time: number; dur: number; vel: number };
 export type PlaybackHandle = { done: Promise<void>; stop(): void };
-export type PlayOpts = { dry?: boolean; exclusive?: boolean; detuneCents?: number; onNote?: (i: number) => void };
+/** onNote / onNoteEnd fire when a note is actually heard: they follow the audio clock, less the device's output delay. */
+export type PlayOpts = { dry?: boolean; exclusive?: boolean; detuneCents?: number; onNote?: (i: number) => void; onNoteEnd?: (i: number) => void };
 export type Sustained = { setDetune(c: number): void; stop(): void };
 
 export interface EngineDeps {
@@ -139,11 +140,37 @@ export function createEngine(deps: EngineDeps): AudioEngine {
     return { src, gain, root: hit.root, midi };
   }
 
+  /** Seconds between the audio clock and the speaker (large on Android and Bluetooth). */
+  const outDelay = () => {
+    const c = ctx as AudioContext & { outputLatency?: number };
+    return (c.outputLatency || 0) + (c.baseLatency || 0);
+  };
+  const frame = (f: () => void) => (typeof requestAnimationFrame === 'function' && typeof document !== 'undefined' && !document.hidden ? requestAnimationFrame(f) : setTimeout(f, 16));
+
+  /** Fires note callbacks against the audio clock rather than wall-clock timers, so lights stay on the sound. */
+  function followClock(events: NoteEvent[], t0: number, stopped: () => boolean, onNote?: (i: number) => void, onNoteEnd?: (i: number) => void) {
+    const on = new Array(events.length).fill(false);
+    const off = new Array(events.length).fill(false);
+    const startWall = Date.now();
+    const end = events.reduce((m, e) => Math.max(m, e.time + e.dur), 0);
+    const tick = () => {
+      if (stopped()) return;
+      // A suspended or fake clock never moves: fall back to the wall clock so callbacks still arrive.
+      const heard = ctx.currentTime > t0 - LEAD ? ctx.currentTime - outDelay() - t0 : (Date.now() - startWall) / 1000 - LEAD;
+      events.forEach((e, i) => {
+        if (!on[i] && heard >= e.time) { on[i] = true; onNote?.(i); }
+        if (on[i] && !off[i] && heard >= e.time + e.dur) { off[i] = true; onNoteEnd?.(i); }
+      });
+      if (heard < end + 0.05) frame(tick);
+    };
+    frame(tick);
+  }
+
   const active = new Set<{ stop(): void }>();
   let lastExclusive: PlaybackHandle | null = null;
 
   function play(events: NoteEvent[], opts: PlayOpts = {}): PlaybackHandle {
-    const { dry = false, exclusive = true, detuneCents = 0, onNote } = opts;
+    const { dry = false, exclusive = true, detuneCents = 0, onNote, onNoteEnd } = opts;
     if (exclusive && lastExclusive) lastExclusive.stop();
     let cancelled = false;
     const voices: Voice[] = [];
@@ -191,8 +218,8 @@ export function createEngine(deps: EngineDeps): AudioEngine {
       events.forEach((e, i) => {
         const v = voice(e.midi, e.vel, t0 + e.time, e.dur, detuneCents, dry);
         if (v) voices.push(v);
-        if (onNote) timers.push(setTimeout(() => !cancelled && onNote(i), (LEAD + e.time) * 1000));
       });
+      if (onNote || onNoteEnd) followClock(events, t0, () => cancelled, onNote, onNoteEnd);
       const end = events.reduce((m, e) => Math.max(m, e.time + e.dur), 0);
       timers.push(
         setTimeout(() => {

@@ -64,6 +64,7 @@ export function NotationLesson({ lesson, onDone, onExit }: { lesson: Lesson; onD
           <div className="rr-dots">{items.map((_, k) => <i key={k} className={results[k] ? (results[k].correct ? 'done' : 'miss') : k === i ? 'now' : ''} />)}</div>
         </div>
         <ExerciseView
+          key={cur.key}
           def={NOTATION[cur.id]}
           task={cur.task}
           taskKey={cur.key}

@@ -32,7 +32,6 @@ export function PianoRoll({ events, open, onClose, autoplay = true, labels = fal
   const finish = useApp((s) => s.settings.keyFinish);
   const setSetting = useApp((s) => s.setSetting);
   const [lit, setLit] = useState<Map<number, number>>(new Map());
-  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   const { w, h } = useViewport();
   const portrait = h > w;
   const [lo, hi] = useMemo(() => keyRange(events), [events]);
@@ -40,25 +39,21 @@ export function PianoRoll({ events, open, onClose, autoplay = true, labels = fal
   const whites = keys.filter((k) => !isBlack(k));
 
   const play = () => {
-    timers.current.forEach(clearTimeout);
     setLit(new Map());
+    const bump = (midi: number, d: number) => setLit((m) => {
+      const n = new Map(m);
+      const c = (n.get(midi) ?? 0) + d;
+      if (c <= 0) n.delete(midi); else n.set(midi, c);
+      return n;
+    });
     void playEvents(events, {
-      onNote: (i) => {
-        const e = events[i];
-        setLit((m) => new Map(m).set(e.midi, (m.get(e.midi) ?? 0) + 1));
-        timers.current.push(setTimeout(() => setLit((m) => {
-          const n = new Map(m);
-          const c = (n.get(e.midi) ?? 1) - 1;
-          if (c <= 0) n.delete(e.midi); else n.set(e.midi, c);
-          return n;
-        }), e.dur * 1000));
-      },
+      onNote: (i) => bump(events[i].midi, 1),
+      onNoteEnd: (i) => bump(events[i].midi, -1),
     });
   };
 
   useEffect(() => {
     if (open && autoplay) play();
-    return () => timers.current.forEach(clearTimeout);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 

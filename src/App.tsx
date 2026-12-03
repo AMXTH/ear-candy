@@ -21,7 +21,7 @@ export default function App() {
   const surface = useApp((s) => s.settings.surface);
   useEffect(() => {
     document.documentElement.dataset.surface = surface;
-    document.querySelector('meta[name=theme-color]')?.setAttribute('content', surface === 'milk' ? '#e7e3dc' : '#27292b');
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content', surface === 'milk' ? '#e4e3df' : '#202224');
   }, [surface]);
   return (
     <>

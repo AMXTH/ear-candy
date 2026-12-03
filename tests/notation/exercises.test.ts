@@ -83,3 +83,23 @@ describe('dots are graded on closeness', () => {
     expect(NOTATION['dots-play'].check(t, spread).correct).toBe(false);
   });
 });
+
+import { midiToStaffPos } from '../../src/notation/model';
+import '../../src/curriculum/lessons';
+import { UNITS } from '../../src/curriculum/units';
+describe('first steps on the staff', () => {
+  it('lines and spaces follow the treble staff (E line, F space, top F line)', () => {
+    expect(midiToStaffPos(64, 'treble') % 2).toBe(0);
+    expect(Math.abs(midiToStaffPos(65, 'treble') % 2)).toBe(1);
+    expect(midiToStaffPos(77, 'treble') % 2).toBe(0);
+  });
+  it('the write track teaches reading before placing notes or writing rhythms', () => {
+    const order = UNITS.flatMap((u) => u.lessons.filter((l) => l.track === 'write').flatMap((l) => l.steps.map((s) => (s.kind === 'notation' ? s.exercise : ''))));
+    const first = (id: string) => order.indexOf(id);
+    expect(first('line-or-space')).toBeLessThan(first('name-notes'));
+    expect(first('name-notes')).toBeLessThan(first('place-three'));
+    expect(first('name-notes')).toBeLessThan(first('follow-along'));
+    expect(first('how-long')).toBeLessThan(first('rhythm-write'));
+    expect(first('beats-in-bar')).toBeLessThan(first('rhythm-write'));
+  });
+});

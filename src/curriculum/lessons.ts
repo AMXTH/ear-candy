@@ -123,10 +123,10 @@ const N = (unit: number, rows: [string, string, [string, number, number][]][]) =
   addLessons(unit, rows.map(([id, title, steps]) => W(id, title, steps.map(([e, lv, c]) => ex(e, lv, c)))));
 
 N(1, [['u1-w1', 'Dots: up or down', [['dots-height', 1, 6]]], ['u1-w2', 'Dot shapes', [['dots-play', 1, 5]]], ['u1-w3', 'Closer dots', [['dots-height', 3, 5], ['dots-play', 3, 3]]]]);
-N(2, [['u2-w1', 'On the staff', [['place-three', 1, 5]]], ['u2-w2', 'Follow along', [['follow-along', 1, 5]]], ['u2-w3', 'Fix one', [['fix-one', 1, 5]]]]);
-N(3, [['u3-w1', 'Notes and rests', [['rhythm-write', 1, 5]]], ['u3-w2', 'Meters', [['count-meter', 1, 6], ['rhythm-write', 2, 3]]], ['u3-w3', 'Two bars', [['rhythm-write', 3, 4]]]]);
-N(4, [['u4-w1', 'Name it', [['name-notes', 1, 8]]], ['u4-w2', 'Staff to keys', [['staff-to-keys', 1, 8]]], ['u4-w3', 'Bass clef', [['name-notes', 3, 6], ['staff-to-keys', 3, 4]]], ['u4-w4', 'Write from the first', [['write-from-first', 1, 4]]]]);
-N(5, [['u5-w1', 'Accidentals', [['accidentals', 1, 5]]], ['u5-w2', 'Two names, one key', [['enharmonic', 1, 6]]], ['u5-w3', 'Altered lines', [['accidentals', 2, 4], ['write-from-first', 2, 2]]]]);
+N(2, [['u2-w4', 'Lines and spaces', [['line-or-space', 1, 8]]], ['u2-w5', 'Up or down', [['staff-steps', 1, 6]]], ['u2-w6', 'Smaller steps', [['staff-steps', 3, 5], ['line-or-space', 3, 3]]]]);
+N(3, [['u3-w4', 'How long?', [['how-long', 1, 6]]], ['u3-w5', 'Silence', [['how-long', 2, 6]]], ['u3-w6', 'Beats in a bar', [['beats-in-bar', 1, 4], ['count-meter', 1, 4]]], ['u3-w1', 'Notes and rests', [['rhythm-write', 1, 5]]]]);
+N(4, [['u4-w1', 'Name it', [['name-notes', 1, 8]]], ['u4-w2', 'Staff to keys', [['staff-to-keys', 1, 8]]], ['u2-w1', 'On the staff', [['place-three', 1, 5]]], ['u2-w2', 'Follow along', [['follow-along', 1, 5]]], ['u4-w3', 'Bass clef', [['name-notes', 3, 6], ['staff-to-keys', 3, 4]]], ['u2-w3', 'Fix one', [['fix-one', 1, 5]]], ['u4-w4', 'Write from the first', [['write-from-first', 1, 4]]]]);
+N(5, [['u5-w1', 'Accidentals', [['accidentals', 1, 5]]], ['u3-w2', 'Meters', [['count-meter', 2, 4], ['rhythm-write', 2, 3]]], ['u5-w2', 'Two names, one key', [['enharmonic', 1, 6]]], ['u3-w3', 'Two bars', [['rhythm-write', 3, 4]]], ['u5-w3', 'Altered lines', [['accidentals', 2, 4], ['write-from-first', 2, 2]]]]);
 N(6, [['u6-w1', 'Two at once', [['stack-two', 1, 5]]], ['u6-w2', 'Three at once', [['stack-three', 1, 5]]], ['u6-w3', 'Top of the stack', [['inspect-stack', 1, 6]]]]);
 N(7, [['u7-w1', 'Build major', [['build-major', 1, 5]]], ['u7-w2', 'Major to minor', [['lower-third', 1, 5]]], ['u7-w3', 'Repair', [['repair-chord', 1, 5]]]]);
 N(8, [['u8-w1', 'Inversions', [['inversions', 1, 5]]], ['u8-w2', 'Find the root', [['mark-root-bass', 1, 6]]], ['u8-w3', 'Grand staff', [['grand-staff-split', 1, 3]]]]);

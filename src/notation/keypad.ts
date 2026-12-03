@@ -32,6 +32,15 @@ export function insertPitch(st: EditorState, pitch: number): EditorState {
   return commit(st, items, st.cursor + 1);
 }
 
+/** Move a written single note to another pitch; keeps the cursor where it is. */
+export function movePitch(st: EditorState, index: number, pitch: number): EditorState {
+  const at = st.score.items[index];
+  if (!at || at.pitches.length !== 1 || at.pitches[0] === pitch) return st;
+  const items = [...st.score.items];
+  items[index] = { ...at, pitches: [pitch], spell: undefined, staff: staffFor(st.score, pitch) };
+  return commit(st, items, st.cursor);
+}
+
 export function applyKey(st: EditorState, k: KeyId): EditorState {
   const items = [...st.score.items];
   const last = st.cursor - 1;

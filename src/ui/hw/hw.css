@@ -30,14 +30,14 @@
   background: linear-gradient(158deg, #f6f2ea 0%, #e4ddcf 55%, #d3cbbb 100%);
   box-shadow:
     inset 0 1.5px 0 #fff, inset 0 -4px 0 rgba(120,108,88,.35), inset 2px 0 0 rgba(255,255,255,.5),
-    0 1px 1px rgba(0,0,0,.3), 0 10px 14px -6px rgba(0,0,0,.45), 0 34px 44px -22px rgba(0,0,0,.6);
+    0 1px 1px rgba(0,0,0,.32), 0 10px 14px -6px rgba(0,0,0,.48), 0 34px 44px -22px rgba(0,0,0,.62);
   color: #2b2a27;
 }
 .hw-graphite {
   background: radial-gradient(90% 55% at 22% 0%, rgba(255,255,255,.09), rgba(255,255,255,0) 60%), linear-gradient(158deg, #3c4246 0%, #25292c 55%, #1b1e20 100%);
   box-shadow:
     inset 0 1.5px 0 rgba(255,255,255,.14), inset 0 -4px 0 rgba(0,0,0,.45),
-    0 1px 1px rgba(0,0,0,.5), 0 10px 14px -6px rgba(0,0,0,.6), 0 34px 44px -22px rgba(0,0,0,.75);
+    0 0 0 1px rgba(255,255,255,.035), 0 1px 1px rgba(0,0,0,.55), 0 10px 14px -6px rgba(0,0,0,.65), 0 34px 44px -22px rgba(0,0,0,.8);
   color: var(--ec-ink);
 }
 .hw-amber {
@@ -68,8 +68,8 @@
   position: relative; display: grid; place-items: center; min-width: 44px; min-height: 44px;
   border: 0; border-radius: 12px; padding: 0; cursor: pointer; color: #3b3a36;
   font: 600 13px var(--ec-font); -webkit-tap-highlight-color: transparent; touch-action: manipulation;
-  background: linear-gradient(170deg, #f2f0ea, #d6d2c8);
-  box-shadow: inset 0 1px 0 #fff, inset 0 -2px 0 rgba(0,0,0,.08), 0 2px 0 #a8a294, 0 5px 8px -2px rgba(0,0,0,.35);
+  background: radial-gradient(110% 70% at 28% 0%, rgba(255,255,255,.5), rgba(255,255,255,0) 60%), linear-gradient(170deg, #f1efea, #d9d5cc);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), inset 0 -2px 0 rgba(0,0,0,.07), 0 2px 0 #a8a294, 0 5px 9px -2px rgba(0,0,0,.36);
   transition: transform .06s ease, box-shadow .06s ease, filter .2s ease, background .2s ease;
 }
 .hw-pad:focus-visible { outline: 2px solid var(--ec-amber); outline-offset: 3px; }
@@ -98,7 +98,7 @@
 /* ---------- knob ---------- */
 .hw-knob {
   position: relative; border-radius: 50%; cursor: grab; touch-action: none; flex: none;
-  background: radial-gradient(circle at 33% 24%, rgba(255,255,255,.28) 0 6%, rgba(255,255,255,0) 22%), radial-gradient(circle at 35% 28%, #6a7074, #2a2e31 55%, #151718 100%);
+  background: radial-gradient(circle at 34% 26%, rgba(255,255,255,.11), rgba(255,255,255,0) 42%), radial-gradient(circle at 35% 28%, #5a5f63, #2a2e31 58%, #17191a 100%);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 6px 10px -2px rgba(0,0,0,.6), 0 0 0 3px rgba(0,0,0,.22), 0 14px 20px -10px rgba(0,0,0,.5);
 }
 .hw-knob:focus-visible { outline: 2px solid var(--ec-amber); outline-offset: 4px; }
@@ -107,7 +107,7 @@
   content: ""; position: absolute; left: 50%; top: 9%; width: 3px; height: 24%; margin-left: -1.5px; border-radius: 2px;
   background: #f4efe4; box-shadow: 0 0 4px rgba(255,255,255,.5);
 }
-.hw-knob.k-cream { background: radial-gradient(circle at 35% 28%, #fffdf8, #ddd6c8 55%, #b9b09f 100%);
+.hw-knob.k-cream { background: radial-gradient(circle at 34% 26%, rgba(255,255,255,.55), rgba(255,255,255,0) 45%), radial-gradient(circle at 35% 28%, #f8f6f1, #e2ddd3 58%, #c6bfb1 100%);
   box-shadow: inset 0 1px 0 #fff, 0 6px 10px -2px rgba(0,0,0,.45), 0 0 0 3px rgba(0,0,0,.08), 0 14px 20px -10px rgba(0,0,0,.4); }
 .hw-knob.k-cream .cap::after { background: var(--ec-red); box-shadow: none; }
 .hw-knob .ring { /* knurling */

@@ -5,7 +5,7 @@ import { degreeNote, diatonicTriad, spellingFor, scaleNotes } from '../music/sca
 import { buildChord, qualityOf, rootOf, type Quality } from '../music/chord';
 import { contourOf } from '../music/contour';
 import { pc, pcName, noteName, parseNote } from '../music/pitch';
-import { diff, fillsMeter, itemBeats, barBeats, keyName, type NItem, type Score, type Clef } from './model';
+import { diff, fillsMeter, itemBeats, barBeats, keyName, midiToStaffPos, type NItem, type Score, type Clef } from './model';
 import { KEYS_BY_UNIT, type KeyId } from './keypad';
 
 export type ExMode = 'dots' | 'write' | 'pick-note' | 'name';
@@ -154,9 +154,75 @@ add({
   },
 });
 
-// Unit 2
+// Unit 2: first steps on the staff (before any writing)
+const STAFF_WHITES = [64, 65, 67, 69, 71, 72, 74, 76, 77]; // E4..F5: the five lines and four spaces
+const LEDGER_WHITES = [60, 62, 79, 81]; // C4, D4, G5, A5
 add({
-  id: 'place-three', unit: 2, name: 'Three on the staff',
+  id: 'line-or-space', unit: 2, name: 'Line or space',
+  generate(level, rng) {
+    const m = rng.pick(level >= 3 ? [...STAFF_WHITES, ...LEDGER_WHITES] : STAFF_WHITES);
+    const show = sc([it(m, 'w')]);
+    const onLine = midiToStaffPos(m, 'treble') % 2 === 0;
+    return { mode: 'name', play: show, show, solution: onLine ? 0 : 1, options: ['Line', 'Space'], keys: [], showTarget: true };
+  },
+  check(t, r) {
+    const c = r === t.solution;
+    return ok(c, c ? 1 : 0, t.solution === 0 ? 'On a line' : 'In a space');
+  },
+});
+add({
+  id: 'staff-steps', unit: 2, name: 'Up or down',
+  generate(level, rng) {
+    const gaps = level >= 3 ? [1, 2] : level >= 2 ? [2, 3] : [3, 4];
+    const i = rng.int(0, STAFF_WHITES.length - 1);
+    const dir = rng.pick([1, -1, 0, 1, -1]);
+    const j = dir === 0 ? i : Math.max(0, Math.min(STAFF_WHITES.length - 1, i + dir * rng.pick(gaps)));
+    const a = STAFF_WHITES[i], b = STAFF_WHITES[j];
+    const show = sc([it(a, 'h'), it(b, 'h')]);
+    return { mode: 'name', play: show, show, solution: b > a ? 0 : b < a ? 1 : 2, options: ['↑', '↓', '='], keys: [], showTarget: true };
+  },
+  check(t, r) {
+    const c = r === t.solution;
+    return ok(c, c ? 1 : 0, ['Higher on the staff, higher in sound', 'Lower on the staff, lower in sound', 'Same place, same note'][t.solution as number]);
+  },
+});
+
+// Unit 3: what notes, rests and meters mean (before writing rhythms)
+const LENGTHS: { dur: Dur; beats: string }[] = [{ dur: '8', beats: '½' }, { dur: 'q', beats: '1' }, { dur: 'h', beats: '2' }, { dur: 'w', beats: '4' }];
+add({
+  id: 'how-long', unit: 3, name: 'How long?',
+  generate(level, rng) {
+    const k = rng.int(0, LENGTHS.length - 1);
+    const rest = level >= 2 && rng.chance(0.5);
+    const show = sc([it(rest ? null : 71, LENGTHS[k].dur)]);
+    // Each answer sounds a note that long, so the learner can match by ear while learning the shapes.
+    const optionPlays = level <= 2 ? LENGTHS.map((l) => sc([it(71, l.dur)])) : undefined;
+    return { mode: 'name', play: rest ? undefined : show, show, solution: k, options: LENGTHS.map((l) => l.beats), optionPlays, keys: [], showTarget: true };
+  },
+  check(t, r) {
+    const c = r === t.solution;
+    const b = LENGTHS[t.solution as number].beats;
+    const rest = t.show.items[0]?.pitches.length === 0;
+    return ok(c, c ? 1 : 0, `${b} beat${b === '1' || b === '½' ? '' : 's'}${rest ? ' of silence' : ''}`);
+  },
+});
+add({
+  id: 'beats-in-bar', unit: 3, name: 'Beats in a bar',
+  generate(level, rng) {
+    const n = rng.pick([2, 3, 4]);
+    const meter: [number, number] = [n, 4];
+    const show = level >= 2 ? melodyScore(rng, 60, 1, level >= 3 ? 2 : 1, { meter }) : sc(Array.from({ length: n }, () => it(71)), { meter });
+    return { mode: 'name', play: show, show, solution: n - 2, options: ['2', '3', '4'], keys: [], showTarget: true };
+  },
+  check(t, r) {
+    const c = r === t.solution;
+    return ok(c, c ? 1 : 0, `The top number: ${(t.solution as number) + 2} beats in each bar`);
+  },
+});
+
+// Unit 4: writing on the staff, once the letters are known
+add({
+  id: 'place-three', unit: 4, name: 'Three on the staff',
   generate(level, rng) {
     const notes = walk(rng, 60, 3, level >= 2 ? 2 : 1, rng.int(1, 5));
     const target = sc([...notes.map((m) => it(m)), it(null)]);
@@ -171,7 +237,7 @@ add({
   },
 });
 add({
-  id: 'follow-along', unit: 2, name: 'Follow along',
+  id: 'follow-along', unit: 4, name: 'Follow along',
   generate(level, rng) {
     const n = level >= 3 ? 6 : 4;
     const notes = walk(rng, 60, n, 2, rng.int(1, 5));
@@ -187,7 +253,7 @@ add({
   },
 });
 add({
-  id: 'fix-one', unit: 2, name: 'Fix one note',
+  id: 'fix-one', unit: 4, name: 'Fix one note',
   generate(level, rng) {
     const notes = walk(rng, 60, 4, 2, rng.int(1, 5));
     const target = sc(notes.map((m) => it(m)));

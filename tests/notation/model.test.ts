@@ -127,3 +127,23 @@ describe('keypad sounds', () => {
     expect(keySound('left', start, applyKey(start, 'left'))).toEqual([]);
   });
 });
+
+import { insertPitch, movePitch } from '../../src/notation/keypad';
+describe('moving a placed note', () => {
+  const blank: Score = { clef: 'treble', keyFifths: 0, meter: [4, 4], items: [], bpm: 84 };
+  it('changes only that note and keeps the cursor', () => {
+    let st = initEditor(blank);
+    st = insertPitch(insertPitch(insertPitch(st, 60), 64), 67);
+    const moved = movePitch(st, 0, 62);
+    expect(moved.score.items.map((i) => i.pitches[0])).toEqual([62, 64, 67]);
+    expect(moved.cursor).toBe(3);
+    expect(moved.score.items).toHaveLength(3);
+    expect(applyKey(moved, 'undo').score.items[0].pitches).toEqual([60]);
+  });
+  it('leaves chords and same-pitch moves alone', () => {
+    const st = insertPitch(initEditor(blank), 60);
+    expect(movePitch(st, 0, 60)).toBe(st);
+    const chord = { ...st, score: { ...st.score, items: [{ ...st.score.items[0], pitches: [60, 64] }] } };
+    expect(movePitch(chord, 0, 62)).toBe(chord);
+  });
+});

@@ -12,8 +12,8 @@ export default defineConfig({
       manifest: {
         name: 'Ear Candy',
         short_name: 'Ear Candy',
-        theme_color: '#27292b',
-        background_color: '#27292b',
+        theme_color: '#202224',
+        background_color: '#202224',
         display: 'standalone',
         orientation: 'any',
         icons: [

@@ -1,13 +1,104 @@
 [
-  { "issue": 1, "round": 2, "title": "Piano Roll upright and sideways", "summary": "No more rotating: the keyboard lays out natively in portrait and landscape, with close, finish and play always on screen. If there are more keys than fit, they scroll sideways.", "route": "#/play/lift" },
-  { "issue": 4, "round": 2, "title": "Only the question plays at the start", "summary": "Games with choices now play just the question when a round starts (and on Hear again). Each choice sounds only when you tap it.", "route": "#/play/rhythm-gaps" },
-  { "issue": 15, "round": 2, "title": "Glossier black rubber", "summary": "Black pads, graphite bodies and knobs get a soft sheen near the light and a crisper lit edge. Still rubber, just less flat.", "route": "#/play/echo-match" },
-  { "issue": 3, "round": 2, "title": "Notes area decluttered", "summary": "No tabs. One list: edits to review on top as collapsible cards (see it, nail, pencil), then your notes, then the Archive folder.", "route": "#/" },
-  { "issue": 10, "round": 2, "title": "Reviews in the main list, plus archive", "summary": "Nailed edits move to the Archive automatically. Notes get an archive button (and restore from the Archive folder).", "route": "#/" },
-  { "issue": 12, "round": 2, "title": "Rating on each gadget", "summary": "A star chip sits in every gadget's top strip and shows its rating once rated. Tap it to rate that gadget; the Rate tab is gone.", "route": "#/play/lift" },
-  { "issue": 16, "title": "Dots graded on closeness", "summary": "Dots now count only when close: level 1 forgives 2 half steps, level 2 forgives 1, then exact. Near misses get partial credit. After you check, pink orbs show where the notes really were.", "route": "#/notation/dots-play" },
-  { "issue": 17, "title": "A ? on every gadget", "summary": "Every game and writing exercise has a ? in its top strip with two or three lines on what to do.", "route": "#/notation/rhythm-write" },
-  { "issue": 18, "title": "Note keys make a sound", "summary": "Length keys play a note that long; letters, sharps, flats and octave keys play the note they make. Rests and arrows stay silent.", "route": "#/notation/rhythm-write" },
-  { "issue": 19, "title": "Archive folder", "summary": "Archive any note from its card; nailed edits archive themselves. The Archive folder at the bottom of Notes holds them, with restore.", "route": "#/" },
-  { "issue": 20, "title": "Screenshots on notes", "summary": "Tap the picture button, choose a screenshot, draw on it in red, and attach. Sending uploads it to the repo's dev-notes folder and shows it in the GitHub issue. Needs one more token permission (see the message from Claude).", "route": "#/" }
+  {
+    "issue": 1,
+    "round": 3,
+    "title": "Piano Roll timing",
+    "summary": "Keys now light from the audio clock and allow for the phone's speaker delay, so a key lights when you hear it, not before. Lights go out when the note ends.",
+    "route": "#/lesson/u1-l1"
+  },
+  {
+    "issue": 4,
+    "round": 2,
+    "title": "Only the question plays at the start",
+    "summary": "Games with choices now play just the question when a round starts (and on Hear again). Each choice sounds only when you tap it.",
+    "route": "#/play/rhythm-gaps"
+  },
+  {
+    "issue": 15,
+    "round": 3,
+    "title": "Tables and softer knobs",
+    "summary": "Charcoal table is a little deeper and smoother with one soft light pool, so the devices stand out a touch more. Milky table is a bit cooler and smoother. Knob shine is softer on the black knobs; white knobs and pads get the same soft rubber. Switch tables in Settings.",
+    "route": "#/gallery"
+  },
+  {
+    "issue": 3,
+    "round": 2,
+    "title": "Notes area decluttered",
+    "summary": "No tabs. One list: edits to review on top as collapsible cards (see it, nail, pencil), then your notes, then the Archive folder.",
+    "route": "#/"
+  },
+  {
+    "issue": 10,
+    "round": 2,
+    "title": "Reviews in the main list, plus archive",
+    "summary": "Nailed edits move to the Archive automatically. Notes get an archive button (and restore from the Archive folder).",
+    "route": "#/"
+  },
+  {
+    "issue": 12,
+    "round": 2,
+    "title": "Rating on each gadget",
+    "summary": "A star chip sits in every gadget's top strip and shows its rating once rated. Tap it to rate that gadget; the Rate tab is gone.",
+    "route": "#/play/lift"
+  },
+  {
+    "issue": 16,
+    "title": "Dots graded on closeness",
+    "summary": "Dots now count only when close: level 1 forgives 2 half steps, level 2 forgives 1, then exact. Near misses get partial credit. After you check, pink orbs show where the notes really were.",
+    "route": "#/notation/dots-play"
+  },
+  {
+    "issue": 17,
+    "title": "A ? on every gadget",
+    "summary": "Every game and writing exercise has a ? in its top strip with two or three lines on what to do.",
+    "route": "#/notation/rhythm-write"
+  },
+  {
+    "issue": 18,
+    "title": "Note keys make a sound",
+    "summary": "Length keys play a note that long; letters, sharps, flats and octave keys play the note they make. Rests and arrows stay silent.",
+    "route": "#/notation/rhythm-write"
+  },
+  {
+    "issue": 19,
+    "title": "Archive folder",
+    "summary": "Archive any note from its card; nailed edits archive themselves. The Archive folder at the bottom of Notes holds them, with restore.",
+    "route": "#/"
+  },
+  {
+    "issue": 20,
+    "title": "Screenshots on notes",
+    "summary": "Tap the picture button, choose a screenshot, draw on it in red, and attach. Sending uploads it to the repo's dev-notes folder and shows it in the GitHub issue. Needs one more token permission (see the message from Claude).",
+    "route": "#/"
+  },
+  {
+    "issue": 21,
+    "title": "Soft rubber from the reference photos",
+    "summary": "Same change as the tables note: softer knob shine, soft white rubber, and a charcoal table modeled on your dark photo. Small tweaks only.",
+    "route": "#/gallery"
+  },
+  {
+    "issue": 22,
+    "title": "Move a placed note",
+    "summary": "Press a note on the staff and drag it up or down to move it. Tapping empty staff still adds a new note.",
+    "route": "#/notation/place-three"
+  },
+  {
+    "issue": 23,
+    "title": "Staff clears on the next challenge",
+    "summary": "Each new challenge starts with an empty staff. This affected every writing exercise, not just rhythms.",
+    "route": "#/notation/rhythm-write"
+  },
+  {
+    "issue": 24,
+    "title": "Placing notes comes later",
+    "summary": "On the staff, Follow along and Fix one now sit in unit 4, after Name it and Staff to keys teach where notes live.",
+    "route": "#/unit/4"
+  },
+  {
+    "issue": 25,
+    "title": "Intro games for notation",
+    "summary": "Four new games come first. Unit 2: Line or space, Up or down. Unit 3: How long? (notes and rests in beats; tap a number to hear it) and Beats in a bar (the top number of the meter). Writing rhythms comes after them.",
+    "route": "#/unit/2"
+  }
 ]

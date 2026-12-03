@@ -42,6 +42,10 @@ export function gameHelp(id: string): Help {
 }
 
 const EX: Record<string, string[]> = {
+  'line-or-space': ['The staff has five lines and four spaces between them.', 'Is the note sitting on a line, or in a space?'],
+  'staff-steps': ['Two notes play.', 'Higher on the staff means higher in sound. Up, down, or the same?'],
+  'how-long': ['Each note shape lasts a number of beats. Rests are silences that last too.', 'Tap a number to hear a note that long, then lock in.'],
+  'beats-in-bar': ['The two numbers at the start are the meter.', 'The top one says how many beats fill each bar.'],
   'rhythm-write': ['Listen to the rhythm.', 'Pick a note length on the black keys, then tap the red note pad to add it.', 'The rest key adds a silence. Check when the bar is full.'],
   'count-meter': ['Listen for the strong beat.', 'Pick how many beats are in each bar.'],
   enharmonic: ['The key is shown at the top.', 'Pick the name this black key takes in that key.'],
@@ -54,7 +58,7 @@ const EX: Record<string, string[]> = {
 
 const MODE: Record<Task['mode'], string[]> = {
   dots: ['Listen to the notes.', 'Tap a column to place a dot, drag it up or down to match the height.', 'Pink orbs show the real notes after you check.'],
-  write: ['Listen with the ear pad.', 'Tap the staff or the keyboard to add notes; the keys set length, sharps and more.', 'Check to compare with the recording.'],
+  write: ['Listen with the ear pad.', 'Tap the staff or the keyboard to add notes; drag a note up or down to move it.', 'Check to compare with the recording.'],
   'pick-note': ['Listen while you read.', 'Tap the note on the staff you are asked to find, then check.'],
   name: ['Read what is on the screen.', 'Tap your answer. Early levels let you hear each choice first, then lock in.'],
 };

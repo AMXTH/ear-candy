@@ -19,6 +19,8 @@ type Props = {
   onTap?: (midi: number, staff: 'treble' | 'bass', x: number) => void;
   /** Tap a written note (nearest by x). */
   onNoteTap?: (index: number) => void;
+  /** Press on a written note and drag it up or down to move it to another line or space. */
+  onMoveNote?: (index: number, midi: number) => void;
   minHeight?: number;
 };
 
@@ -53,8 +55,9 @@ function makeNotes(items: { it: NItem; idx: number }[], s: Score, clef: 'treble'
 }
 
 /** Engraved staff on the hardware screen. */
-export function StaffView({ score, highlight, cursor, marks = [], good, onTap, onNoteTap, minHeight }: Props) {
+export function StaffView({ score, highlight, cursor, marks = [], good, onTap, onNoteTap, onMoveNote, minHeight }: Props) {
   const host = useRef<HTMLDivElement>(null);
+  const grab = useRef<{ index: number; midi: number; staff: 'treble' | 'bass' } | null>(null);
   const [w, setW] = useState(320);
   const layout = useRef<Layout | null>(null);
 
@@ -172,13 +175,45 @@ export function StaffView({ score, highlight, cursor, marks = [], good, onTap, o
           if (best >= 0 && dist < 40) onNoteTap(best);
           return;
         }
-        if (!onTap) return;
         const st = L.staves.reduce((best, s) => (Math.abs(y - (s.top + 2 * s.spacing)) < Math.abs(y - (best.top + 2 * best.spacing)) ? s : best));
-        const pos = Math.round((y - st.top) / (st.spacing / 2));
-        onTap(staffYToMidi(Math.max(-6, Math.min(14, pos)), st.staff), st.staff, x);
+        const midi = staffYToMidi(Math.max(-6, Math.min(14, Math.round((y - st.top) / (st.spacing / 2)))), st.staff);
+        if (onMoveNote) {
+          // A press on a single written note grabs it; anywhere else adds a new one.
+          const hit = nearestNote(L, score, x, st.staff);
+          if (hit >= 0) {
+            grab.current = { index: hit, midi, staff: st.staff };
+            (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
+            onMoveNote(hit, midi);
+            return;
+          }
+        }
+        onTap?.(midi, st.staff, x);
       }}
+      onPointerMove={(e) => {
+        const g = grab.current, L = layout.current;
+        if (!g || !L || !onMoveNote) return;
+        const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
+        const st = L.staves.find((s) => s.staff === g.staff) ?? L.staves[0];
+        const midi = staffYToMidi(Math.max(-6, Math.min(14, Math.round((e.clientY - r.top - st.top) / (st.spacing / 2)))), g.staff);
+        if (midi !== g.midi) { g.midi = midi; onMoveNote(g.index, midi); }
+      }}
+      onPointerUp={() => { grab.current = null; }}
+      onPointerCancel={() => { grab.current = null; }}
     />
   );
+}
+
+/** The single-pitch note under x (within reach of a fingertip), or -1. */
+function nearestNote(L: Layout, score: Score, x: number, staff: 'treble' | 'bass'): number {
+  let best = -1, dist = Infinity;
+  L.noteX.forEach((nx, i) => {
+    const it = score.items[i];
+    if (!it || it.pitches.length !== 1) return;
+    if (score.clef === 'grand' && it.staff !== staff) return;
+    const d = Math.abs(nx + 6 - x);
+    if (d < dist) { dist = d; best = i; }
+  });
+  return dist <= 16 ? best : -1;
 }
 
 export { midiToStaffPos };

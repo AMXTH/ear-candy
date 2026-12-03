@@ -1,6 +1,6 @@
 # Handoff: Ear Candy and its Claude skills
 
-Read this first when continuing in a fresh session. Last updated 2026-12-03.
+Read this first when continuing in a fresh session. Last updated 2026-12-03 (round 4).
 
 ## Opening message for a new session
 
@@ -25,7 +25,8 @@ Read this first when continuing in a fresh session. Last updated 2026-12-03.
   - Notes go to GitHub issues, with screenshots and markup.
   - Review cards (`src/devnotes/reviews.json`, keyed `issue:round`): the owner nails or revises each one.
   - Ratings per gadget.
-- **History:** branches `first-build`, `round-2` and `round-3` are merged history. Rounds 2 and 3 of dev notes are all implemented and deployed.
+- **History:** branches `first-build`, `round-2` and `round-3` are merged history. Rounds 2 to 4 of dev notes are implemented and deployed. Round 4 (#1, #15, #21–#25): audio-clock note lights, table/knob tweak from the owner's reference photos, drag-to-move notes, staff clears per challenge, notation intro games (`line-or-space`, `staff-steps`, `how-long`, `beats-in-bar`) with placement moved to unit 4.
+- **Notation lesson ids** are kept with their content when moved (e.g. `u2-w1` now lives in unit 4), so progress follows the lesson.
 
 ## How the owner works (preferences and corrections)
 
@@ -72,7 +73,7 @@ To install a mod in a new cloud session, load the plugin-authoring skill and cop
 ## Open items, in priority order
 
 1. **New dev notes:** check GitHub for any the owner sent since round 3.
-2. **Screenshot uploads in dev notes:** the owner's fine-grained token needs **Contents: Read and write** (in addition to Issues). Uploads fail until it has that.
+2. **Screenshot uploads work** (token fixed in round 4). Pictures land in `dev-notes/` and show in the issue; read them with `gh api repos/AMXTH/ear-candy/contents/dev-notes/<file> --jq .content | base64 -d`.
 3. **Ear Candy is still piano-only.** Adopt the multi-instrument engine from the skill when guitar mode or other instruments come up.
 4. **Skill improvements flagged in Skill Scout:**
    - "Press vs release in scroll areas" (tactile-gadget-ui).
@@ -86,3 +87,5 @@ To install a mod in a new cloud session, load the plugin-authoring skill and cop
 - **Pointer-down pads:** they must swallow the ghost click (`src/ui/hw/Pad.tsx`), or the screen underneath gets the tap.
 - **Seeding localStorage in Playwright:** reload after writing it. Changing the hash alone doesn't re-read storage.
 - **Sound:** tests use a fake AudioContext; nobody has listened in CI. The owner checks on a real phone.
+- **Note lights:** `onNote`/`onNoteEnd` follow `ctx.currentTime` minus `outputLatency + baseLatency` (`followClock` in `src/audio/engine.ts`), falling back to the wall clock when the audio clock isn't moving.
+- **GitHub API in the cloud:** `gh` needs the repo added to the session first; GraphQL is blocked, so use `gh api repos/...` (REST).

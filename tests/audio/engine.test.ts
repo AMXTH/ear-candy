@@ -147,4 +147,26 @@ describe('engine', () => {
     const rel = ctx.sources.filter((s) => s.started !== null)[1] as unknown as { connections: { kind: string; gain: { value: number } }[] };
     expect(rel.connections[0].gain.value).toBeLessThanOrEqual(0.08);
   });
+
+  it('note lights follow the audio clock less the output delay', async () => {
+    const { ctx, engine } = setup();
+    (ctx as unknown as { outputLatency: number }).outputLatency = 0.1;
+    await engine.ready;
+    const on: number[] = [];
+    const off: number[] = [];
+    engine.play([{ midi: 60, time: 0, dur: 0.2, vel: 0.6 }, { midi: 64, time: 0.5, dur: 0.2, vel: 0.6 }], { onNote: (i) => on.push(i), onNoteEnd: (i) => off.push(i) });
+    await flush();
+    const at = async (t: number) => { ctx.currentTime = t; await new Promise((r) => setTimeout(r, 40)); };
+    await at(0.1); // audio clock at first note, but the speaker is 0.1s behind
+    expect(on).toEqual([]);
+    await at(0.15);
+    expect(on).toEqual([0]);
+    await at(0.6);
+    expect(on).toEqual([0]);
+    expect(off).toEqual([0]);
+    await at(0.65);
+    expect(on).toEqual([0, 1]);
+    await at(0.9);
+    expect(off).toEqual([0, 1]);
+  });
 });
