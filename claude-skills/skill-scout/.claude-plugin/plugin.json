@@ -1,0 +1,7 @@
+{
+  "name": "skill-scout",
+  "version": "0.1.0",
+  "description": "Flags repeated work and new discoveries in a conversation as candidate skills or mods, listed in a side pane to build, refine, save or delete.",
+  "types": "./types/index.d.ts",
+  "license": "MIT"
+}
